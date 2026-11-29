@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "sh -c 'exec next dev -H 0.0.0.0 -p 3000'",
     "start": "next start -H 0.0.0.0 -p 3000",
-    "build": "next build && rm -rf dist && cp -r out dist",
+    "build": "next build",
     "clean": "rm -rf .next out dist",
     "lint": "tsc --noEmit"
   },

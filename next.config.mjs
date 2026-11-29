@@ -10,6 +10,7 @@ const nextConfig = {
     '0.0.0.0',
   ],
   output: 'export',
+  distDir: 'dist',
   images: {
     unoptimized: true,
   },

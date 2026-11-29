@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { PageRoute, ROUTE_PATHS } from '../types/routing';
 
@@ -191,10 +193,26 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </div>
               <div>
-                <p className="text-[12px] text-white/50">Engagement Model</p>
-                <p className="mt-0.5 text-white/80">One-time projects &amp; modular scopes</p>
+                <p className="text-[12px] text-white/50">Service Pillars</p>
+                <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-1 text-[13px] text-white/75">
+                  <a href="/pricing#graphic-design" className="hover:text-[#ff5512] transition-colors">
+                    Ad Creatives
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a href="/pricing#video-production" className="hover:text-[#ff5512] transition-colors">
+                    Reels Ads
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a href="/pricing#digital-marketing" className="hover:text-[#ff5512] transition-colors">
+                    Paid Ads &amp; SEO
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a href="/pricing#website-development" className="hover:text-[#ff5512] transition-colors">
+                    Conversion Funnels
+                  </a>
+                </div>
               </div>
-              <div className="pt-1 flex items-center gap-3 text-[12px] font-mono text-white/55">
+              <div className="pt-1 flex flex-wrap items-center gap-3 text-[12px] font-mono text-white/55">
                 <a
                   href="/sitemap.xml"
                   target="_blank"
@@ -211,6 +229,14 @@ export function Footer({ onNavigate }: FooterProps) {
                   className="hover:text-[#ff5512] transition-colors"
                 >
                   robots.txt
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href="/admin/login"
+                  rel="nofollow"
+                  className="hover:text-[#ff5512] transition-colors"
+                >
+                  Staff Portal
                 </a>
               </div>
             </div>

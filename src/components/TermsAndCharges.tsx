@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowRight, Plus, Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import {

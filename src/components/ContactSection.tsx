@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Send, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';

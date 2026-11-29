@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -25,7 +27,7 @@ import { PageRoute } from '../types/routing';
 import { AfterEffectsStudio } from './AfterEffectsStudio';
 import { ResponsiveWebStudio } from './ResponsiveWebStudio';
 
-import sneakerPhoto from '../assets/images/campaign_sneaker_ad_1794926293703.jpg';
+const sneakerPhoto = '/assets/images/campaign_sneaker_ad_1794926293703.jpg';
 
 const FASHION_POST = '/assets/aistudio/images_7ecd594a.jpg';
 const NAUGHTEE_NIGHTS_POST = '/assets/aistudio/Naughtee_Cafe__Brighter_Nights_79b3bddb.png';

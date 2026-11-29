@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowRight, Check, Layers, Palette, Video, Code, TrendingUp } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PageRoute } from '../types/routing';

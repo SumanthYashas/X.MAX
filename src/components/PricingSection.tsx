@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowRight, Check, PackageCheck, Sparkles, Tag } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BUNDLED_PACKAGES, formatINR } from '../data/xmaxCatalogue';

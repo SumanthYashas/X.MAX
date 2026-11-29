@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Super Admin or permission-scoped Admin user backed by Firebase Auth.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "revoked"] },
+        "permissions": { "type": "object", "description": "Map of the 13 module keys to {view, create, edit, delete} booleans." },
+        "invitedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "status", "permissions", "createdAt", "updatedAt"]
+    },
+    "AdminInvitation": {
+      "title": "AdminInvitation",
+      "description": "Expiring single-use invite token hash created by a Super Admin.",
+      "type": "object",
+      "properties": {
+        "tokenHash": { "type": "string", "minLength": 16, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "targetRole": { "type": "string", "enum": ["super_admin", "admin"] },
+        "presetPermissions": { "type": "object" },
+        "invitedByUid": { "type": "string", "maxLength": 128 },
+        "invitedByEmail": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "revoked"] },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tokenHash", "email", "targetRole", "presetPermissions", "invitedByUid", "status", "expiresAt", "createdAt"]
+    },
+    "SuperAdminRegistry": {
+      "title": "SuperAdminRegistry",
+      "description": "Singleton governance document tracking active Super Admin UIDs to prevent deleting or demoting the last Super Admin.",
+      "type": "object",
+      "properties": {
+        "activeUids": { "type": "object" },
+        "activeCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activeUids", "activeCount", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable append-only audit trail for role changes, permissions, and CRUD operations.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorRole": { "type": "string", "enum": ["super_admin", "admin"] },
+        "moduleKey": { "type": "string", "maxLength": 64 },
+        "action": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "moduleKey", "action", "summary", "createdAt"]
+    },
+    "ServiceItemRecord": {
+      "title": "ServiceItemRecord",
+      "description": "Modular digital marketing service synced with public Rate Card and Quote Builder.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "categoryId": { "type": "string", "maxLength": 80 },
+        "categoryTitle": { "type": "string", "maxLength": 120 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "price": { "type": "number" },
+        "onwards": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "categoryId", "name", "price", "isActive", "updatedAt"]
+    },
+    "PricingPackageRecord": {
+      "title": "PricingPackageRecord",
+      "description": "Bundled growth packages and commercial add-ons.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["package", "addon"] },
+        "name": { "type": "string", "maxLength": 160 },
+        "price": { "type": "number" },
+        "audience": { "type": "string", "maxLength": 400 },
+        "deliverables": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "kind", "name", "price", "isActive", "updatedAt"]
+    },
+    "CustomerRecord": {
+      "title": "CustomerRecord",
+      "description": "Client brand CRM record.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "industry": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["lead", "active", "paused", "completed"] },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "status", "updatedAt"]
+    },
+    "InquiryRecord": {
+      "title": "InquiryRecord",
+      "description": "Public lead/quote inquiry submitted by prospective clients.",
+      "type": "object",
+      "properties": {
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contactEmail": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "sourceRoute": { "type": "string", "maxLength": 80 },
+        "quoteCode": { "type": "string", "maxLength": 40 },
+        "estimatedTotal": { "type": "number" },
+        "message": { "type": "string", "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "qualified", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contactName", "contactEmail", "sourceRoute", "status", "createdAt", "updatedAt"]
+    },
+    "QuotationRecord": {
+      "title": "QuotationRecord",
+      "description": "Commercial quotation linked to public quote scopes or inquiries.",
+      "type": "object",
+      "properties": {
+        "quoteNumber": { "type": "string", "maxLength": 40 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "clientEmail": { "type": "string", "maxLength": 160 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "packageName": { "type": "string", "maxLength": 160 },
+        "itemsSummary": { "type": "string", "maxLength": 2000 },
+        "subtotal": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["submitted", "draft", "sent", "approved", "expired"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quoteNumber", "clientName", "clientEmail", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Confirmed client commercial order and milestone payment tracker.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "clientEmail": { "type": "string", "maxLength": 160 },
+        "scopeTitle": { "type": "string", "maxLength": 200 },
+        "totalAmount": { "type": "number" },
+        "advancePaid": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["pending", "partial", "paid"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "in_progress", "completed", "cancelled"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "clientName", "scopeTitle", "totalAmount", "paymentStatus", "orderStatus", "updatedAt"]
+    },
+    "ProjectRecord": {
+      "title": "ProjectRecord",
+      "description": "Active digital marketing execution project and delivery stage.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "clientName": { "type": "string", "maxLength": 160 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "stage": { "type": "string", "enum": ["onboarding", "production", "review", "launched", "completed"] },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "clientName", "stage", "updatedAt"]
+    },
+    "ReportSnapshot": {
+      "title": "ReportSnapshot",
+      "description": "Saved performance, revenue, and conversion report snapshot.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "periodLabel": { "type": "string", "maxLength": 80 },
+        "revenueTotal": { "type": "number" },
+        "leadCount": { "type": "integer" },
+        "conversionNotes": { "type": "string", "maxLength": 1500 },
+        "createdBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "periodLabel", "revenueTotal", "leadCount", "updatedAt"]
+    },
+    "WebsiteContentBlock": {
+      "title": "WebsiteContentBlock",
+      "description": "Editable public storefront copy and page-level SEO overrides.",
+      "type": "object",
+      "properties": {
+        "sectionKey": { "type": "string", "maxLength": 80 },
+        "routePath": { "type": "string", "maxLength": 80 },
+        "headline": { "type": "string", "maxLength": 240 },
+        "subheadline": { "type": "string", "maxLength": 600 },
+        "seoTitle": { "type": "string", "maxLength": 140 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sectionKey", "routePath", "headline", "updatedAt"]
+    },
+    "SystemSettingRecord": {
+      "title": "SystemSettingRecord",
+      "description": "Public SEO/brand configuration and internal agency workflow settings.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 80 },
+        "agencyName": { "type": "string", "maxLength": 120 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "seoBaseTitle": { "type": "string", "maxLength": 140 },
+        "seoDefaultDescription": { "type": "string", "maxLength": 320 },
+        "requireQuoteApproval": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "agencyName", "isPublic", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admin_users/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Protected administrator accounts and per-module permissions."
+    },
+    "/admin_invitations/{tokenHash}": {
+      "schema": { "$ref": "#/entities/AdminInvitation" },
+      "description": "Signed single-use invitation links for Super Admins and Admins."
+    },
+    "/system_governance/{docId}": {
+      "schema": { "$ref": "#/entities/SuperAdminRegistry" },
+      "description": "Tracks active Super Admin UIDs so the final active Super Admin can never be deleted or demoted."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable append-only audit log of sensitive platform operations."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItemRecord" },
+      "description": "Digital marketing services catalogue."
+    },
+    "/pricing_packages/{packageId}": {
+      "schema": { "$ref": "#/entities/PricingPackageRecord" },
+      "description": "Bundled growth packages and pricing add-ons."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerRecord" },
+      "description": "CRM customer records."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/InquiryRecord" },
+      "description": "Inbound marketing and quotation inquiries."
+    },
+    "/quotations/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuotationRecord" },
+      "description": "Commercial quotations generated via Quote Builder or Admin Console."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Client campaign orders and advance/balance records."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectRecord" },
+      "description": "Campaign delivery projects and stage tracking."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportSnapshot" },
+      "description": "Saved performance & financial report snapshots."
+    },
+    "/website_content/{sectionId}": {
+      "schema": { "$ref": "#/entities/WebsiteContentBlock" },
+      "description": "Dynamic public copy & SEO metadata overrides."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSettingRecord" },
+      "description": "Agency SEO, WhatsApp desk, and workflow settings."
+    }
+  }
+}

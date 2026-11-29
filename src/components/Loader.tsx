@@ -127,7 +127,7 @@ export function Loader({ ready3D, skip3DWait = false, onStartExit }: LoaderProps
     <div
       ref={overlayRef}
       aria-hidden="true"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[#f4f7fb] px-6"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[#F1ECEA] px-6"
       style={{ clipPath: 'inset(0 0 0 0)' }}
     >
       <div ref={logoWrapRef} className="overflow-hidden">

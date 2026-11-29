@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Loader } from './components/Loader';
 import { Header } from './components/Header';
-import { HeroKeychain } from './components/HeroKeychain';
+import { HeroMotionSection } from './components/HeroMotionSection';
 import { MarqueeTicker } from './components/MarqueeTicker';
 import { TimelineStatement } from './components/TimelineStatement';
 import { StudioProductionShowcase } from './components/StudioProductionShowcase';
@@ -197,10 +197,11 @@ export default function App() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
               >
-                <HeroKeychain
+                <HeroMotionSection
                   entranceStarted={entranceStarted}
                   onReady3D={handleReady3D}
                   onExploreClick={() => navigateTo('pricing')}
+                  onTestToolsClick={() => navigateTo('demos')}
                 />
                 <MarqueeTicker />
                 <TimelineStatement />

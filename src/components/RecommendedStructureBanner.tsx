@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, Compass, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';

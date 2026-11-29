@@ -1,3 +1,5 @@
+'use client';
+
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -17,9 +19,10 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import skincarePhoto from '../assets/images/layout_editorial_skincare_1794926294213.jpg';
-import sneakerPhoto from '../assets/images/campaign_sneaker_ad_1794926293703.jpg';
 import { PageRoute } from '../types/routing';
+
+const skincarePhoto = '/assets/images/layout_editorial_skincare_1794926294213.jpg';
+const sneakerPhoto = '/assets/images/campaign_sneaker_ad_1794926293703.jpg';
 
 const WATCH_BG = '/assets/aistudio/watch_c20cf811.webp';
 const SHOE_BG = '/assets/aistudio/shoe_547d4516.webp';

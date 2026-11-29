@@ -1,3 +1,5 @@
+'use client';
+
 import { useMemo, useState } from 'react';
 import { Copy, Download, RotateCcw, Search, Sliders } from 'lucide-react';
 import { PageRoute } from '../types/routing';

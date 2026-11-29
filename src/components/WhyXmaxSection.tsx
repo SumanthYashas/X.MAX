@@ -1,3 +1,5 @@
+'use client';
+
 import { CheckCircle2, Cpu, Sparkles, Target, Zap, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PageRoute } from '../types/routing';

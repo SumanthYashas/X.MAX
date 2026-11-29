@@ -1,8 +1,10 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import RAPIER from '@dimforge/rapier3d-compat';
+import type RAPIER from '@dimforge/rapier3d-compat';
 import gsap from 'gsap';
 
 interface HeroKeychainProps {
@@ -295,7 +297,9 @@ export function HeroKeychain({ entranceStarted, onReady3D, onExploreClick }: Her
     const isSoftwareGl = detectSoftwareGl();
 
     const init = async () => {
+      let RAPIER: typeof import('@dimforge/rapier3d-compat').default;
       try {
+        RAPIER = (await import('@dimforge/rapier3d-compat')).default;
         await RAPIER.init();
       } catch {
         readyCallbackRef.current();

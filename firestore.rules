@@ -1,0 +1,482 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedInVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapOwner() {
+      return isSignedInVerified() && request.auth.token.email == 'hydrayashas@gmail.com';
+    }
+
+    function hasAdminDoc() {
+      return isSignedInVerified() && exists(/databases/$(database)/documents/admin_users/$(request.auth.uid));
+    }
+
+    function callerAdmin() {
+      return get(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data;
+    }
+
+    function isActiveSuperAdmin() {
+      return hasAdminDoc() && callerAdmin().role == 'super_admin' && callerAdmin().status == 'active';
+    }
+
+    function isActiveAdminOrSuper() {
+      return hasAdminDoc() && callerAdmin().status == 'active';
+    }
+
+    function hasModulePerm(modKey, op) {
+      return isActiveSuperAdmin() || (
+        isActiveAdminOrSuper() &&
+        modKey != 'admin_management' &&
+        callerAdmin().permissions[modKey][op] == true
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidPermEntry(entry) {
+      return entry is map
+        && entry.keys().hasAll(['view', 'create', 'edit', 'delete'])
+        && entry.keys().hasOnly(['view', 'create', 'edit', 'delete'])
+        && entry.view is bool
+        && entry.create is bool
+        && entry.edit is bool
+        && entry.delete is bool;
+    }
+
+    function isValidPermissionsMap(perms) {
+      return perms is map
+        && perms.keys().hasAll([
+          'dashboard', 'services', 'pricing', 'customers', 'inquiries',
+          'orders', 'quotations', 'projects', 'reports', 'website_content',
+          'admin_management', 'activity_logs', 'settings'
+        ])
+        && perms.keys().hasOnly([
+          'dashboard', 'services', 'pricing', 'customers', 'inquiries',
+          'orders', 'quotations', 'projects', 'reports', 'website_content',
+          'admin_management', 'activity_logs', 'settings'
+        ])
+        && isValidPermEntry(perms.dashboard)
+        && isValidPermEntry(perms.services)
+        && isValidPermEntry(perms.pricing)
+        && isValidPermEntry(perms.customers)
+        && isValidPermEntry(perms.inquiries)
+        && isValidPermEntry(perms.orders)
+        && isValidPermEntry(perms.quotations)
+        && isValidPermEntry(perms.projects)
+        && isValidPermEntry(perms.reports)
+        && isValidPermEntry(perms.website_content)
+        && isValidPermEntry(perms.admin_management)
+        && isValidPermEntry(perms.activity_logs)
+        && isValidPermEntry(perms.settings);
+    }
+
+    function isValidAdminUser(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'fullName', 'role', 'status', 'permissions', 'invitedBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'fullName', 'role', 'status', 'permissions', 'invitedBy', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.role in ['super_admin', 'admin']
+        && data.status in ['active', 'suspended', 'revoked']
+        && isValidPermissionsMap(data.permissions)
+        && data.invitedBy is string && data.invitedBy.size() <= 160
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInvitation(data, tokenHash) {
+      return data.keys().hasAll(['tokenHash', 'email', 'targetRole', 'presetPermissions', 'invitedByUid', 'invitedByEmail', 'status', 'expiresAt', 'createdAt'])
+        && data.keys().hasOnly(['tokenHash', 'email', 'targetRole', 'presetPermissions', 'invitedByUid', 'invitedByEmail', 'status', 'expiresAt', 'createdAt'])
+        && data.tokenHash == tokenHash && isValidId(tokenHash)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.targetRole in ['super_admin', 'admin']
+        && isValidPermissionsMap(data.presetPermissions)
+        && data.invitedByUid is string && data.invitedByUid.size() <= 128
+        && data.invitedByEmail is string && data.invitedByEmail.size() <= 160
+        && data.status in ['pending', 'accepted', 'revoked']
+        && data.expiresAt is timestamp
+        && data.createdAt is timestamp;
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll(['actorUid', 'actorEmail', 'actorRole', 'moduleKey', 'action', 'targetId', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['actorUid', 'actorEmail', 'actorRole', 'moduleKey', 'action', 'targetId', 'summary', 'createdAt'])
+        && data.actorUid is string && data.actorUid == request.auth.uid
+        && data.actorEmail is string && data.actorEmail.size() <= 160
+        && data.actorRole in ['super_admin', 'admin']
+        && data.moduleKey is string && data.moduleKey.size() <= 64
+        && data.action is string && data.action.size() <= 64
+        && data.targetId is string && data.targetId.size() <= 128
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 500
+        && data.createdAt == request.time;
+    }
+
+    function isValidService(data, serviceId) {
+      return data.keys().hasAll(['id', 'categoryId', 'categoryTitle', 'name', 'price', 'onwards', 'isActive', 'sortOrder', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'categoryId', 'categoryTitle', 'name', 'price', 'onwards', 'isActive', 'sortOrder', 'updatedAt'])
+        && data.id == serviceId && isValidId(serviceId)
+        && data.categoryId is string && data.categoryId.size() <= 80
+        && data.categoryTitle is string && data.categoryTitle.size() <= 120
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 160
+        && data.price is number && data.price >= 0 && data.price <= 10000000
+        && data.onwards is bool
+        && data.isActive is bool
+        && data.sortOrder is int
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPricingItem(data, pkgId) {
+      return data.keys().hasAll(['id', 'kind', 'name', 'price', 'audience', 'deliverables', 'featured', 'isActive', 'sortOrder', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'kind', 'name', 'price', 'audience', 'deliverables', 'featured', 'isActive', 'sortOrder', 'updatedAt'])
+        && data.id == pkgId && isValidId(pkgId)
+        && data.kind in ['package', 'addon']
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 160
+        && data.price is number && data.price >= 0 && data.price <= 10000000
+        && data.audience is string && data.audience.size() <= 400
+        && data.deliverables is list && data.deliverables.size() <= 20
+        && data.featured is bool
+        && data.isActive is bool
+        && data.sortOrder is int
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomer(data) {
+      return data.keys().hasAll(['fullName', 'companyName', 'email', 'phone', 'industry', 'status', 'notes', 'updatedAt'])
+        && data.keys().hasOnly(['fullName', 'companyName', 'email', 'phone', 'industry', 'status', 'notes', 'updatedAt'])
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && data.companyName is string && data.companyName.size() <= 160
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() <= 40
+        && data.industry is string && data.industry.size() <= 120
+        && data.status in ['lead', 'active', 'paused', 'completed']
+        && data.notes is string && data.notes.size() <= 1500
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['contactName', 'contactEmail', 'contactPhone', 'companyName', 'sourceRoute', 'quoteCode', 'estimatedTotal', 'message', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['contactName', 'contactEmail', 'contactPhone', 'companyName', 'sourceRoute', 'quoteCode', 'estimatedTotal', 'message', 'status', 'createdAt', 'updatedAt'])
+        && data.contactName is string && data.contactName.size() >= 2 && data.contactName.size() <= 120
+        && data.contactEmail is string && data.contactEmail.size() >= 5 && data.contactEmail.size() <= 160
+        && data.contactPhone is string && data.contactPhone.size() <= 40
+        && data.companyName is string && data.companyName.size() <= 160
+        && data.sourceRoute is string && data.sourceRoute.size() <= 80
+        && data.quoteCode is string && data.quoteCode.size() <= 40
+        && data.estimatedTotal is number && data.estimatedTotal >= 0 && data.estimatedTotal <= 50000000
+        && data.message is string && data.message.size() <= 3000
+        && data.status in ['new', 'contacted', 'qualified', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuotation(data) {
+      return data.keys().hasAll(['quoteNumber', 'clientName', 'clientEmail', 'companyName', 'packageName', 'itemsSummary', 'subtotal', 'totalAmount', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['quoteNumber', 'clientName', 'clientEmail', 'companyName', 'packageName', 'itemsSummary', 'subtotal', 'totalAmount', 'status', 'createdAt', 'updatedAt'])
+        && data.quoteNumber is string && data.quoteNumber.size() >= 3 && data.quoteNumber.size() <= 40
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 120
+        && data.clientEmail is string && data.clientEmail.size() >= 5 && data.clientEmail.size() <= 160
+        && data.companyName is string && data.companyName.size() <= 160
+        && data.packageName is string && data.packageName.size() <= 160
+        && data.itemsSummary is string && data.itemsSummary.size() <= 2000
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 50000000
+        && data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 50000000
+        && data.status in ['submitted', 'draft', 'sent', 'approved', 'expired']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['orderNumber', 'clientName', 'clientEmail', 'scopeTitle', 'totalAmount', 'advancePaid', 'paymentStatus', 'orderStatus', 'updatedAt'])
+        && data.keys().hasOnly(['orderNumber', 'clientName', 'clientEmail', 'scopeTitle', 'totalAmount', 'advancePaid', 'paymentStatus', 'orderStatus', 'updatedAt'])
+        && data.orderNumber is string && data.orderNumber.size() >= 3 && data.orderNumber.size() <= 40
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 120
+        && data.clientEmail is string && data.clientEmail.size() <= 160
+        && data.scopeTitle is string && data.scopeTitle.size() >= 2 && data.scopeTitle.size() <= 200
+        && data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 50000000
+        && data.advancePaid is number && data.advancePaid >= 0 && data.advancePaid <= 50000000
+        && data.paymentStatus in ['pending', 'partial', 'paid']
+        && data.orderStatus in ['pending', 'in_progress', 'completed', 'cancelled']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['title', 'clientName', 'orderNumber', 'stage', 'dueDate', 'notes', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'clientName', 'orderNumber', 'stage', 'dueDate', 'notes', 'updatedAt'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 200
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 160
+        && data.orderNumber is string && data.orderNumber.size() <= 40
+        && data.stage in ['onboarding', 'production', 'review', 'launched', 'completed']
+        && data.dueDate is string && data.dueDate.size() <= 40
+        && data.notes is string && data.notes.size() <= 2000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReport(data) {
+      return data.keys().hasAll(['title', 'periodLabel', 'revenueTotal', 'leadCount', 'conversionNotes', 'createdBy', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'periodLabel', 'revenueTotal', 'leadCount', 'conversionNotes', 'createdBy', 'updatedAt'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+        && data.periodLabel is string && data.periodLabel.size() <= 80
+        && data.revenueTotal is number && data.revenueTotal >= 0
+        && data.leadCount is int && data.leadCount >= 0
+        && data.conversionNotes is string && data.conversionNotes.size() <= 1500
+        && data.createdBy is string && data.createdBy.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWebsiteContent(data, sectionId) {
+      return data.keys().hasAll(['sectionKey', 'routePath', 'headline', 'subheadline', 'seoTitle', 'seoDescription', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['sectionKey', 'routePath', 'headline', 'subheadline', 'seoTitle', 'seoDescription', 'updatedBy', 'updatedAt'])
+        && data.sectionKey == sectionId && isValidId(sectionId)
+        && data.routePath is string && data.routePath.size() <= 80
+        && data.headline is string && data.headline.size() >= 2 && data.headline.size() <= 240
+        && data.subheadline is string && data.subheadline.size() <= 600
+        && data.seoTitle is string && data.seoTitle.size() <= 140
+        && data.seoDescription is string && data.seoDescription.size() <= 320
+        && data.updatedBy is string && data.updatedBy.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSetting(data, settingId) {
+      return data.keys().hasAll(['key', 'agencyName', 'whatsappNumber', 'contactEmail', 'seoBaseTitle', 'seoDefaultDescription', 'requireQuoteApproval', 'isPublic', 'updatedAt'])
+        && data.keys().hasOnly(['key', 'agencyName', 'whatsappNumber', 'contactEmail', 'seoBaseTitle', 'seoDefaultDescription', 'requireQuoteApproval', 'isPublic', 'updatedAt'])
+        && data.key == settingId && isValidId(settingId)
+        && data.agencyName is string && data.agencyName.size() <= 120
+        && data.whatsappNumber is string && data.whatsappNumber.size() <= 30
+        && data.contactEmail is string && data.contactEmail.size() <= 160
+        && data.seoBaseTitle is string && data.seoBaseTitle.size() <= 140
+        && data.seoDefaultDescription is string && data.seoDefaultDescription.size() <= 320
+        && data.requireQuoteApproval is bool
+        && data.isPublic is bool
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Admin Users & Permissions
+    match /admin_users/{uid} {
+      allow get: if isSignedInVerified() && isValidId(uid) && (request.auth.uid == uid || isActiveSuperAdmin());
+      allow list: if isActiveSuperAdmin();
+
+      // Creation allowed ONLY for verified bootstrap owner OR verified invitee claiming an unexpired invite atomically in the same batch/transaction
+      allow create: if isSignedInVerified() && isValidId(uid) && isValidAdminUser(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && request.auth.uid == uid
+        && (
+          (isBootstrapOwner() && incoming().role == 'super_admin' && incoming().status == 'active')
+          || (
+            isValidId(incoming().invitedBy)
+            && exists(/databases/$(database)/documents/admin_invitations/$(incoming().invitedBy))
+            && get(/databases/$(database)/documents/admin_invitations/$(incoming().invitedBy)).data.status == 'pending'
+            && get(/databases/$(database)/documents/admin_invitations/$(incoming().invitedBy)).data.email == request.auth.token.email
+            && get(/databases/$(database)/documents/admin_invitations/$(incoming().invitedBy)).data.expiresAt > request.time
+            && incoming().email == request.auth.token.email
+            && incoming().role == get(/databases/$(database)/documents/admin_invitations/$(incoming().invitedBy)).data.targetRole
+            && incoming().permissions == get(/databases/$(database)/documents/admin_invitations/$(incoming().invitedBy)).data.presetPermissions
+            && incoming().status == 'active'
+            && getAfter(/databases/$(database)/documents/admin_invitations/$(incoming().invitedBy)).data.status == 'accepted'
+          )
+          || isActiveSuperAdmin()
+        );
+
+      // Updates allowed ONLY by active Super Admin (Admins can NEVER modify own role/permissions)
+      // Protects last active Super Admin via atomic governance doc check
+      allow update: if isActiveSuperAdmin() && isValidId(uid) && isValidAdminUser(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          !(existing().role == 'super_admin' && existing().status == 'active' && (incoming().role != 'super_admin' || incoming().status != 'active'))
+          || getAfter(/databases/$(database)/documents/system_governance/super_admin_registry).data.activeCount >= 1
+        );
+
+      // Deletes allowed ONLY by active Super Admin and NEVER for the last active Super Admin
+      allow delete: if isActiveSuperAdmin() && isValidId(uid)
+        && (
+          !(existing().role == 'super_admin' && existing().status == 'active')
+          || getAfter(/databases/$(database)/documents/system_governance/super_admin_registry).data.activeCount >= 1
+        );
+    }
+
+    // 2. Super Admin Governance Registry
+    match /system_governance/{docId} {
+      allow get: if isSignedInVerified() && isValidId(docId) && (docId == 'super_admin_registry' || isBootstrapOwner() || isActiveSuperAdmin());
+      allow create: if isSignedInVerified() && docId == 'super_admin_registry'
+        && incoming().keys().hasAll(['activeUids', 'activeCount', 'updatedAt'])
+        && incoming().keys().hasOnly(['activeUids', 'activeCount', 'updatedAt'])
+        && incoming().activeUids is map
+        && incoming().activeCount is int && incoming().activeCount >= 1
+        && incoming().updatedAt == request.time
+        && (isBootstrapOwner() || isActiveSuperAdmin());
+      allow update: if isSignedInVerified() && docId == 'super_admin_registry'
+        && incoming().keys().hasAll(['activeUids', 'activeCount', 'updatedAt'])
+        && incoming().keys().hasOnly(['activeUids', 'activeCount', 'updatedAt'])
+        && incoming().activeUids is map
+        && incoming().activeCount is int && incoming().activeCount >= 1
+        && incoming().updatedAt == request.time
+        && (
+          isActiveSuperAdmin()
+          || (
+            incoming().activeCount >= existing().activeCount
+            && getAfter(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data.role == 'super_admin'
+            && getAfter(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data.status == 'active'
+          )
+        );
+      allow delete: if false;
+    }
+
+    // 3. Signed Admin Invitations
+    match /admin_invitations/{tokenHash} {
+      allow get: if isSignedInVerified() && isValidId(tokenHash) && (isActiveSuperAdmin() || resource.data.email == request.auth.token.email);
+      allow list: if isActiveSuperAdmin();
+      allow create: if isActiveSuperAdmin() && isValidId(tokenHash) && isValidInvitation(incoming(), tokenHash)
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time;
+      allow update: if isSignedInVerified() && isValidId(tokenHash) && isValidInvitation(incoming(), tokenHash)
+        && incoming().tokenHash == existing().tokenHash
+        && incoming().email == existing().email
+        && incoming().targetRole == existing().targetRole
+        && incoming().createdAt == existing().createdAt
+        && (
+          isActiveSuperAdmin()
+          || (
+            existing().status == 'pending'
+            && existing().email == request.auth.token.email
+            && existing().expiresAt > request.time
+            && incoming().status == 'accepted'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+            && existsAfter(/databases/$(database)/documents/admin_users/$(request.auth.uid))
+          )
+        );
+      allow delete: if isActiveSuperAdmin() && isValidId(tokenHash);
+    }
+
+    // 4. Immutable Activity Audit Logs
+    match /activity_logs/{logId} {
+      allow get, list: if isActiveSuperAdmin() || hasModulePerm('activity_logs', 'view');
+      allow create: if isActiveAdminOrSuper() && isValidId(logId) && isValidActivityLog(incoming());
+      allow update, delete: if false;
+    }
+
+    // 5. Public Startup Probe & Public Storefront Catalogs
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId) && (resource.data.isActive == true || hasModulePerm('services', 'view'));
+      allow list: if resource.data.isActive == true || hasModulePerm('services', 'view');
+      allow create: if isValidId(serviceId) && hasModulePerm('services', 'create') && isValidService(incoming(), serviceId) && incoming().updatedAt == request.time;
+      allow update: if isValidId(serviceId) && hasModulePerm('services', 'edit') && isValidService(incoming(), serviceId) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(serviceId) && hasModulePerm('services', 'delete');
+    }
+
+    match /pricing_packages/{packageId} {
+      allow get: if isValidId(packageId) && (resource.data.isActive == true || hasModulePerm('pricing', 'view'));
+      allow list: if resource.data.isActive == true || hasModulePerm('pricing', 'view');
+      allow create: if isValidId(packageId) && hasModulePerm('pricing', 'create') && isValidPricingItem(incoming(), packageId) && incoming().updatedAt == request.time;
+      allow update: if isValidId(packageId) && hasModulePerm('pricing', 'edit') && isValidPricingItem(incoming(), packageId) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(packageId) && hasModulePerm('pricing', 'delete');
+    }
+
+    match /website_content/{sectionId} {
+      allow get, list: if true;
+      allow create: if isValidId(sectionId) && hasModulePerm('website_content', 'create') && isValidWebsiteContent(incoming(), sectionId) && incoming().updatedAt == request.time;
+      allow update: if isValidId(sectionId) && hasModulePerm('website_content', 'edit') && isValidWebsiteContent(incoming(), sectionId) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(sectionId) && hasModulePerm('website_content', 'delete');
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && (resource.data.isPublic == true || hasModulePerm('settings', 'view'));
+      allow list: if resource.data.isPublic == true || hasModulePerm('settings', 'view');
+      allow create: if isValidId(settingId) && hasModulePerm('settings', 'create') && isValidSetting(incoming(), settingId) && incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) && hasModulePerm('settings', 'edit') && isValidSetting(incoming(), settingId) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(settingId) && hasModulePerm('settings', 'delete');
+    }
+
+    // 6. Strictly Protected CRM, Pipeline, Reports & Operations Modules
+    match /customers/{customerId} {
+      allow get: if isValidId(customerId) && hasModulePerm('customers', 'view');
+      allow list: if hasModulePerm('customers', 'view');
+      allow create: if isValidId(customerId) && hasModulePerm('customers', 'create') && isValidCustomer(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(customerId) && hasModulePerm('customers', 'edit') && isValidCustomer(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(customerId) && hasModulePerm('customers', 'delete');
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && hasModulePerm('inquiries', 'view');
+      allow list: if hasModulePerm('inquiries', 'view');
+      allow create: if isValidId(inquiryId) && isValidInquiry(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          incoming().status == 'new'
+          || hasModulePerm('inquiries', 'create')
+        );
+      allow update: if isValidId(inquiryId) && hasModulePerm('inquiries', 'edit') && isValidInquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(inquiryId) && hasModulePerm('inquiries', 'delete');
+    }
+
+    match /quotations/{quoteId} {
+      allow get: if isValidId(quoteId) && hasModulePerm('quotations', 'view');
+      allow list: if hasModulePerm('quotations', 'view');
+      allow create: if isValidId(quoteId) && isValidQuotation(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          incoming().status == 'submitted'
+          || hasModulePerm('quotations', 'create')
+        );
+      allow update: if isValidId(quoteId) && hasModulePerm('quotations', 'edit') && isValidQuotation(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(quoteId) && hasModulePerm('quotations', 'delete');
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && hasModulePerm('orders', 'view');
+      allow list: if hasModulePerm('orders', 'view');
+      allow create: if isValidId(orderId) && hasModulePerm('orders', 'create') && isValidOrder(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId) && hasModulePerm('orders', 'edit') && isValidOrder(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(orderId) && hasModulePerm('orders', 'delete');
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && hasModulePerm('projects', 'view');
+      allow list: if hasModulePerm('projects', 'view');
+      allow create: if isValidId(projectId) && hasModulePerm('projects', 'create') && isValidProject(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId) && hasModulePerm('projects', 'edit') && isValidProject(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(projectId) && hasModulePerm('projects', 'delete');
+    }
+
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && hasModulePerm('reports', 'view');
+      allow list: if hasModulePerm('reports', 'view');
+      allow create: if isValidId(reportId) && hasModulePerm('reports', 'create') && isValidReport(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(reportId) && hasModulePerm('reports', 'edit') && isValidReport(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(reportId) && hasModulePerm('reports', 'delete');
+    }
+  }
+}

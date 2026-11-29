@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PageRoute } from '../types/routing';

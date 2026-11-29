@@ -1,3 +1,5 @@
+'use client';
+
 import { CSSProperties, useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -30,16 +32,16 @@ import {
 } from '../types/webStudioConfig';
 import { WebStudioInspectorPanel } from './WebStudioInspectorPanel';
 
-import ecomHeadphonesImg from '../assets/images/ecom_headphones_studio_1795081845615.jpg';
-import ecomEspressoImg from '../assets/images/ecom_espresso_maker_1795081848569.jpg';
-import clothingHeroImg from '../assets/images/clothing_streetwear_hero_1795081847597.jpg';
-import clothingJacketImg from '../assets/images/clothing_utility_jacket_1795081847237.jpg';
-import staticStudioHeroImg from '../assets/images/static_studio_hero_1795081848484.jpg';
-import portraitPhoto from '../assets/images/fashion_editorial_portrait_1794927856556.jpg';
-import luxuryVillaImg from '../assets/images/luxury_resort_villa_1794927856726.jpg';
-import sneakerPhoto from '../assets/images/campaign_sneaker_ad_1794926293703.jpg';
-import skincarePhoto from '../assets/images/layout_editorial_skincare_1794926294213.jpg';
-import watchStudioPhoto from '../assets/images/photo_retouch_watch_1794926293928.jpg';
+const ecomHeadphonesImg = '/assets/images/ecom_headphones_studio_1795081845615.jpg';
+const ecomEspressoImg = '/assets/images/ecom_espresso_maker_1795081848569.jpg';
+const clothingHeroImg = '/assets/images/clothing_streetwear_hero_1795081847597.jpg';
+const clothingJacketImg = '/assets/images/clothing_utility_jacket_1795081847237.jpg';
+const staticStudioHeroImg = '/assets/images/static_studio_hero_1795081848484.jpg';
+const portraitPhoto = '/assets/images/fashion_editorial_portrait_1794927856556.jpg';
+const luxuryVillaImg = '/assets/images/luxury_resort_villa_1794927856726.jpg';
+const sneakerPhoto = '/assets/images/campaign_sneaker_ad_1794926293703.jpg';
+const skincarePhoto = '/assets/images/layout_editorial_skincare_1794926294213.jpg';
+const watchStudioPhoto = '/assets/images/photo_retouch_watch_1794926293928.jpg';
 
 const WATCH_BG = '/assets/aistudio/watch_c20cf811.webp';
 const SHOE_BG = '/assets/aistudio/shoe_547d4516.webp';

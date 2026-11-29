@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { MotionConfig, motion } from 'motion/react';
 import { Loader } from './Loader';
 import { Header } from './Header';
-import { HeroKeychain } from './HeroKeychain';
+import { HeroMotionSection } from './HeroMotionSection';
 import { MarqueeTicker } from './MarqueeTicker';
 import { TimelineStatement } from './TimelineStatement';
 import { StudioProductionShowcase } from './StudioProductionShowcase';
@@ -16,7 +16,6 @@ import { BundledPackages } from './BundledPackages';
 import { TermsAndCharges } from './TermsAndCharges';
 import { QuoteBuilder } from './QuoteBuilder';
 import { Footer } from './Footer';
-import { AnalyticsDashboard } from './AnalyticsDashboard';
 import { WorkflowAppDemos } from './WorkflowAppDemos';
 import {
   sendWatchHeartbeat,
@@ -164,10 +163,11 @@ export function XmaxPublicShell({ currentRoute }: XmaxPublicShellProps) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.25 }}
             >
-              <HeroKeychain
+              <HeroMotionSection
                 entranceStarted={entranceStarted}
                 onReady3D={handleReady3D}
                 onExploreClick={() => navigateTo('pricing')}
+                onTestToolsClick={() => navigateTo('demos')}
               />
               <MarqueeTicker />
               <TimelineStatement />
@@ -236,16 +236,6 @@ export function XmaxPublicShell({ currentRoute }: XmaxPublicShellProps) {
                 onClearAll={handleClearAll}
                 onNavigate={navigateTo}
               />
-            </motion.div>
-          )}
-
-          {currentRoute === 'analytics' && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <AnalyticsDashboard onNavigate={navigateTo} />
             </motion.div>
           )}
 

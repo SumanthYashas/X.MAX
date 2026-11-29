@@ -1,4 +1,4 @@
-export type PageRoute = 'home' | 'pricing' | 'packages' | 'terms' | 'quote' | 'analytics' | 'demos';
+export type PageRoute = 'home' | 'pricing' | 'packages' | 'terms' | 'quote' | 'demos';
 
 export const ROUTE_PATHS: Record<PageRoute, string> = {
   home: '/',
@@ -6,7 +6,6 @@ export const ROUTE_PATHS: Record<PageRoute, string> = {
   packages: '/packages',
   terms: '/terms',
   quote: '/quote',
-  analytics: '/analytics',
   demos: '/demos',
 };
 
@@ -16,7 +15,6 @@ export const ROUTE_TITLES: Record<PageRoute, string> = {
   packages: 'Digital Marketing Growth Packages — X.MAX | Performance Launch Scopes',
   terms: 'Campaign Terms & Ad Spend Policies — X.MAX Digital Marketing',
   quote: 'Build Custom Digital Marketing Quote — X.MAX',
-  analytics: 'Live Visitor Analytics, SEO & CAPI Hub — X.MAX',
   demos: 'Test Tools — X.MAX | Ad Creatives, Motion Ads, Meta Ads & Conversion Funnels',
 };
 
@@ -40,9 +38,6 @@ export function resolveRouteFromPath(pathname: string): PageRoute {
       return 'terms';
     case '/quote':
       return 'quote';
-    case '/analytics':
-    case '/seo':
-      return 'analytics';
     default:
       return 'home';
   }

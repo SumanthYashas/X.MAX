@@ -80,9 +80,9 @@ export function Footer({ onNavigate }: FooterProps) {
               className="group inline-block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white rounded-sm"
             >
               <img
-                src="/assets/aistudio/Asset_1_964a5860.png"
+                src="/assets/aistudio/Logo_77124c01.png"
                 alt="X.MAX"
-                className="h-[26px] w-auto object-contain brightness-0 invert transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                className="h-[46px] w-[46px] object-contain brightness-0 invert transition-transform duration-300 ease-out group-hover:scale-[1.05]"
               />
             </a>
             <p className="mt-4 text-[12px] font-mono tracking-[0.06em] text-white/55">
@@ -163,15 +163,6 @@ export function Footer({ onNavigate }: FooterProps) {
                   Custom Quote
                 </a>
               </li>
-              <li>
-                <a
-                  href={ROUTE_PATHS.analytics}
-                  onClick={(e) => handleLink(e, 'analytics')}
-                  className="hover:text-[#ff5512] transition-colors"
-                >
-                  Analytics &amp; SEO Hub
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -229,14 +220,6 @@ export function Footer({ onNavigate }: FooterProps) {
                   className="hover:text-[#ff5512] transition-colors"
                 >
                   robots.txt
-                </a>
-                <span aria-hidden="true">·</span>
-                <a
-                  href="/admin/login"
-                  rel="nofollow"
-                  className="hover:text-[#ff5512] transition-colors"
-                >
-                  Staff Portal
                 </a>
               </div>
             </div>

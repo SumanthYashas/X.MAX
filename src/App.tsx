@@ -13,7 +13,6 @@ import { BundledPackages } from './components/BundledPackages';
 import { TermsAndCharges } from './components/TermsAndCharges';
 import { QuoteBuilder } from './components/QuoteBuilder';
 import { Footer } from './components/Footer';
-import { AnalyticsDashboard } from './components/AnalyticsDashboard';
 import { WorkflowAppDemos } from './components/WorkflowAppDemos';
 import {
   sendWatchHeartbeat,
@@ -278,18 +277,6 @@ export default function App() {
                   onClearAll={handleClearAll}
                   onNavigate={navigateTo}
                 />
-              </motion.div>
-            )}
-
-            {currentRoute === 'analytics' && (
-              <motion.div
-                key="page-analytics"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <AnalyticsDashboard onNavigate={navigateTo} />
               </motion.div>
             )}
 

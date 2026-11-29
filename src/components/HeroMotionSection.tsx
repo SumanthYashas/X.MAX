@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 
@@ -20,6 +22,9 @@ interface HeroCardAsset {
   title: string;
   tag: string;
 }
+
+const resolveImgSrc = (asset: string | { src: string }): string =>
+  typeof asset === 'string' ? asset : asset.src;
 
 const HERO_CARDS: HeroCardAsset[] = [
   {
@@ -48,13 +53,13 @@ const HERO_CARDS: HeroCardAsset[] = [
   },
   {
     id: 4,
-    src: sneakerAdImg,
+    src: resolveImgSrc(sneakerAdImg),
     title: 'Velocity Apex Run',
     tag: 'Paid Acquisition',
   },
   {
     id: 5,
-    src: skincareAdImg,
+    src: resolveImgSrc(skincareAdImg),
     title: 'Botanical Skincare',
     tag: 'D2C Funnel Ad',
   },
@@ -311,21 +316,11 @@ export function HeroMotionSection({
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   const [planeSpriteReady, setPlaneSpriteReady] = useState(false);
 
-  const [dims, setDims] = useState(() =>
-    typeof window !== 'undefined'
-      ? { W: window.innerWidth, H: window.innerHeight }
-      : { W: 1440, H: 900 }
-  );
-
-  const prefersReduced = useMemo(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    []
-  );
+  const [dims, setDims] = useState({ W: 1440, H: 900 });
+  const [prefersReduced, setPrefersReduced] = useState(false);
 
   // Elapsed animation state driven by requestAnimationFrame once entrance starts
-  const [animTime, setAnimTime] = useState(() => (prefersReduced ? 12 : 0));
+  const [animTime, setAnimTime] = useState(0);
   const [scrollP, setScrollP] = useState(0);
 
   // Notify Loader immediately so there is no artificial 3D wait
@@ -336,11 +331,17 @@ export function HeroMotionSection({
     img.src = STICKER_SHEET_URL;
   }, [onReady3D]);
 
-  // Responsive scaling measurements
+  // Responsive scaling measurements & reduced motion sync after hydration
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setPrefersReduced(true);
+      setAnimTime(12);
+    }
     const updateDims = () => {
       setDims({ W: window.innerWidth, H: window.innerHeight });
     };
+    updateDims();
     window.addEventListener('resize', updateDims, { passive: true });
     return () => window.removeEventListener('resize', updateDims);
   }, []);

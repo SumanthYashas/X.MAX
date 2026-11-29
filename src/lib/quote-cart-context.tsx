@@ -4,21 +4,15 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from 'react';
-import {
-  listPublicWebsiteContent,
-  type DbWebsiteContentRecord,
-} from './xmax-db';
 
 interface QuoteCartContextValue {
   selectedPackageId: string | null;
   selectedServices: Record<string, number>;
   selectedAddons: Record<string, boolean>;
   quoteCount: number;
-  contentOverrides: Record<string, DbWebsiteContentRecord>;
   setSelectedPackageId: React.Dispatch<React.SetStateAction<string | null>>;
   handleSelectPackage: (packageId: string | null) => void;
   handleUpdateServiceQty: (serviceId: string, delta: number) => void;
@@ -32,26 +26,6 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
   const [selectedPackageId, setSelectedPackageId] = useState<string | null>(null);
   const [selectedServices, setSelectedServices] = useState<Record<string, number>>({});
   const [selectedAddons, setSelectedAddons] = useState<Record<string, boolean>>({});
-  const [contentOverrides, setContentOverrides] = useState<Record<string, DbWebsiteContentRecord>>({});
-
-  useEffect(() => {
-    let active = true;
-    listPublicWebsiteContent()
-      .then((blocks) => {
-        if (!active || !blocks.length) return;
-        const map: Record<string, DbWebsiteContentRecord> = {};
-        for (const blk of blocks) {
-          map[blk.sectionKey] = blk;
-        }
-        setContentOverrides(map);
-      })
-      .catch(() => {
-        // Storefront continues seamlessly with built-in copy
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const handleUpdateServiceQty = useCallback((serviceId: string, delta: number) => {
     setSelectedServices((prev) => {
@@ -96,7 +70,6 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
       selectedServices,
       selectedAddons,
       quoteCount,
-      contentOverrides,
       setSelectedPackageId,
       handleSelectPackage,
       handleUpdateServiceQty,
@@ -108,7 +81,6 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
       selectedServices,
       selectedAddons,
       quoteCount,
-      contentOverrides,
       handleSelectPackage,
       handleUpdateServiceQty,
       handleToggleAddon,

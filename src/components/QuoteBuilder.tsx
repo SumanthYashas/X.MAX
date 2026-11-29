@@ -10,7 +10,6 @@ import {
   formatINR,
 } from '../data/xmaxCatalogue';
 import { trackLeadConversion } from '../lib/analytics';
-import { submitPublicQuoteAndInquiry } from '../lib/xmax-db';
 import { PageRoute } from '../types/routing';
 
 interface QuoteBuilderProps {
@@ -161,29 +160,10 @@ export function QuoteBuilder({
       1000 + Math.random() * 9000
     )}`;
     const message = buildPlainTextSummary(code);
-    const itemsList = serviceLines.map((s) => `${s.name} x${s.qty}`).join(', ');
     const waLink = `https://wa.me/917829035362?text=${encodeURIComponent(message)}`;
     setWhatsappUrl(waLink);
     setSubmittedRef(code);
     trackLeadConversion(`Quote #${code}`, '/quote', estimatedTotal);
-
-    try {
-      await submitPublicQuoteAndInquiry({
-        contactName: name,
-        contactEmail: email,
-        contactPhone: phone,
-        companyName: company,
-        packageName: selectedPackage ? selectedPackage.name : 'Custom Modular Scope',
-        itemsSummary: itemsList || notes.trim() || 'Custom campaign request',
-        subtotal: baseSubtotal,
-        totalAmount: estimatedTotal,
-        quoteCode: code,
-        message,
-        sourceRoute: '/quote',
-      });
-    } catch {
-      // Proceed cleanly with WhatsApp/confirmation fallback if Firestore quota/offline occurs
-    }
 
     const anchor = document.createElement('a');
     anchor.href = waLink;

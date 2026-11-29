@@ -132,9 +132,9 @@ export function Loader({ ready3D, skip3DWait = false, onStartExit }: LoaderProps
     >
       <div ref={logoWrapRef} className="overflow-hidden">
         <img
-          src="/assets/aistudio/Asset_1_964a5860.png"
+          src="/assets/aistudio/Logo_77124c01.png"
           alt="X.MAX"
-          className="h-[26px] md:h-[32px] lg:h-[calc(38*var(--u))] w-auto object-contain select-none"
+          className="h-[52px] w-[52px] md:h-[64px] md:w-[64px] lg:h-[calc(72*var(--u))] lg:w-[calc(72*var(--u))] object-contain select-none"
         />
       </div>
       <p className="overflow-hidden font-medium tracking-[-0.01em] text-[#111418]/75 text-[18px] md:text-[22px] lg:text-[calc(26*var(--u))]">

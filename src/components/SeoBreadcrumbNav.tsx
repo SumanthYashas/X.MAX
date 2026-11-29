@@ -12,7 +12,6 @@ export function SeoBacklinkDirectory() {
         <li><Link href="/packages">Turnkey Digital Marketing Packages</Link></li>
         <li><Link href="/terms">Terms, Conditions &amp; Ad Spend Policies</Link></li>
         <li><Link href="/quote">Custom Digital Marketing Quote Builder</Link></li>
-        <li><Link href="/analytics">Analytics &amp; SEO Attribution Hub</Link></li>
       </ul>
       <ul>
         {SERVICE_CATEGORIES.map((cat) => (

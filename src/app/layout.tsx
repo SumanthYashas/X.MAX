@@ -31,13 +31,11 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <head>
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-      </head>
-      <body suppressHydrationWarning>
         <QuoteCartProvider>{children}</QuoteCartProvider>
       </body>
     </html>

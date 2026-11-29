@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { getSiteOrigin } from '@/src/lib/seo';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getSiteOrigin();
   const lastModified = new Date();

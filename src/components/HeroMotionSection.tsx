@@ -1,10 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-
-import sneakerAdImg from '../assets/images/campaign_sneaker_ad_1794926293703.jpg';
-import skincareAdImg from '../assets/images/layout_editorial_skincare_1794926294213.jpg';
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 
 const STICKER_SHEET_URL =
   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=1200&q=85';
@@ -16,82 +13,132 @@ interface HeroMotionSectionProps {
   onTestToolsClick?: () => void;
 }
 
-interface HeroCardAsset {
+export interface HeroCardAsset {
   id: number;
   src: string;
   title: string;
+  headline: string;
+  subline: string;
   tag: string;
+  badge: string;
 }
 
-const resolveImgSrc = (asset: string | { src: string }): string =>
-  typeof asset === 'string' ? asset : asset.src;
+const POSTER_GREAT_BRAND =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.34_AM__1__d421253f.jpeg';
+const POSTER_THE_SCROLL =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.34_AM_073f96a6.jpeg';
+const POSTER_STRONG_BRAND =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.35_AM__1__971da9e3.jpeg';
+const POSTER_WEBSITE_WORK =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.35_AM_44047993.jpeg';
+const POSTER_OUTDATED_WEBSITE =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.36_AM__1__de9634a2.jpeg';
+const POSTER_STRONG_IDENTITY =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.36_AM_dc61c43d.jpeg';
+const POSTER_ATTENTION_ACTION =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.37_AM_8138b656.jpeg';
 
 const HERO_CARDS: HeroCardAsset[] = [
   {
     id: 0,
-    src: '/assets/aistudio/images_7ecd594a.jpg',
-    title: 'Fashion 2026 Drop',
-    tag: 'Meta 4:5 Ad',
+    src: POSTER_GREAT_BRAND,
+    title: 'A Great Brand Creates Opportunity',
+    headline: 'A Great Brand Creates Opportunity.',
+    subline:
+      'Strategy, design and digital marketing that brings the right people to your business.',
+    tag: 'Brand Strategy',
+    badge: 'X Strategy',
   },
   {
     id: 1,
-    src: '/assets/aistudio/Naughtee_Cafe__Brighter_Nights_79b3bddb.png',
-    title: 'Naughtee Cafe Nights',
-    tag: 'Brand Campaign',
+    src: POSTER_STRONG_BRAND,
+    title: 'A Strong Brand Stands Out',
+    headline: 'A Strong Brand Stands Out.',
+    subline: 'We build brands that don’t just look good, they get remembered.',
+    tag: 'Identity & Logo',
+    badge: 'Logo · Strategy',
   },
   {
     id: 2,
-    src: '/assets/aistudio/ASTRO_X_04eaf7ef.png',
-    title: 'Agency Design Post',
-    tag: 'Social Identity',
+    src: POSTER_WEBSITE_WORK,
+    title: 'Your Website Should Work',
+    headline: 'Your Website Should Work.',
+    subline:
+      'Turn visitors into customers with a website designed for real business goals.',
+    tag: 'Web Design & Dev',
+    badge: 'High-CRO Web',
   },
   {
     id: 3,
-    src: '/assets/aistudio/post_1_74c44a0b.png',
-    title: 'F&B Viral Creative',
-    tag: 'High-CTR Meme',
+    src: POSTER_THE_SCROLL,
+    title: 'The Scroll Is Your Competition',
+    headline: 'THE SCROLL IS YOUR COMPETITION.',
+    subline:
+      'We create brands, content and campaigns that make people stop, watch and remember.',
+    tag: 'Agency Campaign',
+    badge: 'Scroll Stopper',
   },
   {
     id: 4,
-    src: resolveImgSrc(sneakerAdImg),
-    title: 'Velocity Apex Run',
-    tag: 'Paid Acquisition',
+    src: POSTER_ATTENTION_ACTION,
+    title: 'Turn Attention Into Action',
+    headline: 'Turn attention into action.',
+    subline:
+      'Creative design and strategic marketing that move people from seeing to doing.',
+    tag: 'Direct Response',
+    badge: 'Conversion Ad',
   },
   {
     id: 5,
-    src: resolveImgSrc(skincareAdImg),
-    title: 'Botanical Skincare',
-    tag: 'D2C Funnel Ad',
+    src: POSTER_OUTDATED_WEBSITE,
+    title: 'A Website That Feels Outdated Sells Less',
+    headline: 'A Website That Feels Outdated Sells Less.',
+    subline:
+      'Get a modern, fast and purposeful website that actually works for your business.',
+    tag: 'Performance Web',
+    badge: 'Modern CRO',
+  },
+  {
+    id: 6,
+    src: POSTER_STRONG_IDENTITY,
+    title: 'A Good Product Still Needs A Strong Identity',
+    headline: 'A Good Product Still Needs A Strong Identity.',
+    subline: 'Branding that makes your business instantly recognisable.',
+    tag: 'Visual Identity',
+    badge: 'Brand Recall',
   },
 ];
 
-// Card rise timings & order matching the coastal fan stagger (cards 5, 2, 0, 1, 3, 4)
+// Card rise timings & order centered on card 3 (cards 3, 2, 4, 1, 5, 0, 6)
 const CARD_RISE_DELAYS: Record<number, number> = {
-  5: 0.28,
-  2: 0.35,
-  0: 0.38,
-  1: 0.45,
-  3: 0.55,
-  4: 0.61,
+  3: 0.25,
+  2: 0.32,
+  4: 0.36,
+  1: 0.42,
+  5: 0.48,
+  0: 0.54,
+  6: 0.60,
 };
 
-// Scatter target poses [xFrac, yFrac, rotDeg]
+// Scatter target poses [xFrac, yFrac, rotDeg] for 7 posters
 const DESKTOP_SCATTER: Array<[number, number, number]> = [
-  [0.08, 0.48, -20],
-  [0.2, 0.86, -12],
-  [0.8, 0.84, 14],
-  [0.38, 1.02, -8],
-  [0.92, 0.44, 16],
-  [0.62, 1.02, 9],
+  [0.07, 0.46, -18],
+  [0.21, 0.84, -11],
+  [0.36, 1.02, -5],
+  [0.50, 0.88, 0],
+  [0.64, 1.02, 6],
+  [0.79, 0.84, 12],
+  [0.93, 0.46, 18],
 ];
 
 const MOBILE_SCATTER: Array<[number, number, number]> = [
-  [0.06, 0.64, -20],
-  [0.45, 0.7, 12],
-  [0.94, 0.64, 16],
-  [0.22, 0.94, -14],
-  [0.72, 0.96, 9],
-  [0.5, 1.18, 0],
+  [0.06, 0.62, -18],
+  [0.24, 0.72, -10],
+  [0.48, 0.64, 0],
+  [0.72, 0.70, 10],
+  [0.94, 0.62, 17],
+  [0.26, 0.95, -8],
+  [0.74, 0.95, 8],
 ];
 
 // 7 Digital Marketing 9x9 crisp pixel-art icons
@@ -270,7 +317,7 @@ function computeFanPose(
   const R = isMobile ? W * 1.35 : (1250 * W) / 1440;
   const chordRatio = clamp((1.05 * cw) / (2 * R), -0.99, 0.99);
   const stepRad = 2 * Math.asin(chordRatio);
-  const thetaRad = (i - 2.5) * stepRad;
+  const thetaRad = (i - 3) * stepRad;
   const thetaDeg = (thetaRad * 180) / Math.PI;
   const cx = isMobile ? W * 0.5 : W * 0.55;
   const cy = H * 0.89 + R;
@@ -297,7 +344,7 @@ function computeScaleVars(W: number, H: number) {
   const n = isMobile ? Math.min(1, W / 560) : clamp(W / 1440, 0.62, 1.25);
   const hfs = isMobile ? Math.min(W * 0.104, H * 0.078) : Math.min(W * 0.071, H * 0.125);
   const ic = hfs * 0.62;
-  const cw = isMobile ? Math.min(W * 0.3, H * 0.19) : Math.min(W / 1440, H / 780) * 214;
+  const cw = isMobile ? Math.min(W * 0.28, H * 0.18) : Math.min(W / 1440, H / 780) * 198;
   return { isMobile, u, n, hfs, ic, cw };
 }
 
@@ -314,10 +361,38 @@ export function HeroMotionSection({
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+  const [activePosterIdx, setActivePosterIdx] = useState<number | null>(null);
   const [planeSpriteReady, setPlaneSpriteReady] = useState(false);
 
   const [dims, setDims] = useState({ W: 1440, H: 900 });
   const [prefersReduced, setPrefersReduced] = useState(false);
+
+  const handleCloseLightbox = useCallback(() => {
+    setActivePosterIdx(null);
+  }, []);
+
+  const handlePrevPoster = useCallback(() => {
+    setActivePosterIdx((prev) =>
+      prev === null ? 0 : (prev - 1 + HERO_CARDS.length) % HERO_CARDS.length
+    );
+  }, []);
+
+  const handleNextPoster = useCallback(() => {
+    setActivePosterIdx((prev) =>
+      prev === null ? 0 : (prev + 1) % HERO_CARDS.length
+    );
+  }, []);
+
+  useEffect(() => {
+    if (activePosterIdx === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleCloseLightbox();
+      else if (e.key === 'ArrowLeft') handlePrevPoster();
+      else if (e.key === 'ArrowRight') handleNextPoster();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activePosterIdx, handleCloseLightbox, handlePrevPoster, handleNextPoster]);
 
   // Elapsed animation state driven by requestAnimationFrame once entrance starts
   const [animTime, setAnimTime] = useState(0);
@@ -560,8 +635,8 @@ export function HeroMotionSection({
 
   // Card dimensions
   const cw = scale.cw;
-  const ch = cw * 1.32;
-  const cardRadius = cw * 0.075;
+  const ch = cw * 1.40;
+  const cardRadius = cw * 0.06;
 
   return (
     <section
@@ -850,13 +925,14 @@ export function HeroMotionSection({
           </div>
         </div>
 
-        {/* Bottom Fan of 6 Digital Marketing Creative Cards */}
+        {/* Bottom Fan of 7 Digital Marketing Creative Cards */}
         <div
           className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
-          aria-label="Featured X.MAX digital marketing campaign cards"
+          aria-label="Featured X.MAX digital marketing campaign posters"
         >
           {HERO_CARDS.map((card, i) => {
             const isHovered = hoveredCard === i;
+            const isCenter = i === 3;
             const staticPose = prefersReduced
               ? computeFanPose(i, dims.W, dims.H, cw, scale.isMobile)
               : null;
@@ -869,6 +945,7 @@ export function HeroMotionSection({
                 }}
                 onMouseEnter={() => setHoveredCard(i)}
                 onMouseLeave={() => setHoveredCard(null)}
+                onClick={() => setActivePosterIdx(i)}
                 className="pointer-events-auto absolute left-0 top-0 will-change-transform cursor-pointer group"
                 style={{
                   width: `${cw}px`,
@@ -877,45 +954,213 @@ export function HeroMotionSection({
                   marginTop: `${-0.66 * cw}px`,
                   borderRadius: `${cardRadius}px`,
                   opacity: staticPose ? staticPose[4] : 0,
+                  zIndex: isHovered ? 40 : isCenter ? 25 : 10 + i,
                   transform: staticPose
                     ? `translate3d(${staticPose[0]}px, ${staticPose[1]}px, 0) rotate(${staticPose[2]}deg)`
                     : `translate3d(${dims.W * 0.5}px, ${dims.H + cw * 1.25}px, 0)`,
                 }}
               >
                 <div
-                  className="relative w-full h-full overflow-hidden bg-[#000000] transition-transform duration-300 ease-out"
+                  className="relative w-full h-full overflow-hidden bg-[#000000] transition-all duration-300 ease-out"
                   style={{
                     borderRadius: `${cardRadius}px`,
-                    boxShadow: `0 ${cw * 0.03}px ${cw * 0.09}px rgba(0, 0, 0,0.18), inset 0 0 0 1px rgba(255,255,255,0.35)`,
-                    transform: isHovered ? 'translateY(-14px) scale(1.045)' : 'translateY(0) scale(1)',
+                    boxShadow: isHovered
+                      ? `0 ${cw * 0.08}px ${cw * 0.22}px rgba(197, 0, 34, 0.35), 0 0 0 2px #C50022`
+                      : `0 ${cw * 0.03}px ${cw * 0.09}px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(255,255,255,0.35)`,
+                    transform: isHovered ? 'translateY(-16px) scale(1.05)' : 'translateY(0) scale(1)',
                   }}
                 >
                   <img
                     src={card.src}
                     alt={card.title}
-                    className="w-full h-full object-cover select-none"
+                    className="w-full h-full object-cover select-none transition-transform duration-500 group-hover:scale-105"
                     draggable={false}
                   />
 
-                  {/* Subtle hover label pill */}
+                  {/* Hover overlay with expand button and metadata */}
                   <div
-                    className={`absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-[#000000]/92 backdrop-blur-md px-2.5 py-1.5 text-left transition-all duration-200 ${
-                      isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+                    className={`absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent p-2.5 flex flex-col justify-between transition-opacity duration-200 ${
+                      isHovered ? 'opacity-100' : 'opacity-0'
                     }`}
                   >
-                    <p className="font-mono text-[9px] uppercase tracking-wider text-[#C50022] leading-tight font-semibold">
-                      {card.tag}
-                    </p>
-                    <p className="text-[11px] font-medium text-white truncate leading-snug">
-                      {card.title}
-                    </p>
+                    <div className="flex justify-end">
+                      <span className="w-6 h-6 rounded-full bg-[#C50022] text-white flex items-center justify-center shadow-lg">
+                        <Maximize2 className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                    <div>
+                      <span className="inline-block font-mono text-[8.5px] uppercase tracking-wider text-[#C50022] bg-[#C50022]/15 px-1.5 py-0.5 rounded font-semibold mb-1">
+                        {card.badge}
+                      </span>
+                      <p className="text-[11px] font-medium text-white truncate leading-snug">
+                        {card.title}
+                      </p>
+                      <p className="text-[9px] text-white/70 line-clamp-1 font-light">
+                        Click to view full poster
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
             );
           })}
         </div>
+
+        {/* Floating poster counter indicator at bottom */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-4 inset-x-0 z-20 flex justify-center"
+          style={{
+            opacity: ctaReveal * ctaScrollOpacity,
+            transition: 'opacity 0.25s ease',
+          }}
+        >
+          <div className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-white/10 text-white shadow-xl text-[11px]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C50022] animate-pulse" />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-300">
+              7 Agency Posters
+            </span>
+            <span className="text-zinc-600">·</span>
+            <span className="text-zinc-400 text-[10.5px]">Click any card to expand</span>
+          </div>
+        </div>
       </div>
+
+      {/* Full-Screen Poster Inspection Lightbox */}
+      {activePosterIdx !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 backdrop-blur-md p-3 sm:p-6"
+          onClick={handleCloseLightbox}
+        >
+          <div
+            className="relative max-w-4xl w-full max-h-[94vh] flex flex-col md:flex-row items-center justify-center gap-5 sm:gap-6 bg-[#0B0B0E] border border-white/10 rounded-2xl p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close button */}
+            <button
+              type="button"
+              onClick={handleCloseLightbox}
+              aria-label="Close poster view"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-[#C50022] text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            {/* Main Poster Image View with Prev/Next buttons */}
+            <div className="relative flex-1 w-full max-h-[58vh] md:max-h-[75vh] flex items-center justify-center overflow-hidden rounded-xl bg-black/80 shadow-2xl border border-white/5">
+              <img
+                src={HERO_CARDS[activePosterIdx].src}
+                alt={HERO_CARDS[activePosterIdx].title}
+                className="max-h-[56vh] md:max-h-[72vh] w-auto object-contain select-none shadow-2xl"
+              />
+
+              <button
+                type="button"
+                onClick={handlePrevPoster}
+                aria-label="Previous poster"
+                className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/75 hover:bg-[#C50022] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg border border-white/10"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNextPoster}
+                aria-label="Next poster"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/75 hover:bg-[#C50022] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg border border-white/10"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Poster Details Sidebar */}
+            <div className="w-full md:w-76 flex flex-col justify-between text-left shrink-0">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="font-mono text-[9.5px] tracking-widest uppercase px-2 py-0.5 rounded bg-[#C50022]/20 text-[#C50022] border border-[#C50022]/40 font-semibold">
+                    {HERO_CARDS[activePosterIdx].badge}
+                  </span>
+                  <span className="font-mono text-[10px] tracking-wider text-white/40">
+                    {String(activePosterIdx + 1).padStart(2, '0')} / {String(HERO_CARDS.length).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white tracking-tight leading-tight">
+                  {HERO_CARDS[activePosterIdx].headline}
+                </h3>
+
+                <p className="mt-2 text-[12px] sm:text-[13px] md:text-[14px] text-zinc-300 leading-relaxed">
+                  {HERO_CARDS[activePosterIdx].subline}
+                </p>
+
+                <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-white/10 flex flex-col gap-1 text-[10.5px] sm:text-[11px] font-mono text-zinc-400">
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">FORMAT:</span>
+                    <span className="text-white">Agency Campaign Poster</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">CATEGORY:</span>
+                    <span className="text-[#C50022] font-semibold">{HERO_CARDS[activePosterIdx].tag}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">IDENTITY:</span>
+                    <span className="text-white font-medium">X / x.max Digital Marketing</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Thumbnails list */}
+              <div className="mt-4 sm:mt-5">
+                <p className="text-[9.5px] font-mono tracking-wider text-zinc-500 uppercase mb-1.5">
+                  All 7 Posters:
+                </p>
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                  {HERO_CARDS.map((poster, pIdx) => (
+                    <button
+                      key={poster.id}
+                      type="button"
+                      onClick={() => setActivePosterIdx(pIdx)}
+                      className={`relative w-8 h-11 sm:w-9 sm:h-12 rounded overflow-hidden shrink-0 border transition-all cursor-pointer ${
+                        pIdx === activePosterIdx
+                          ? 'border-[#C50022] scale-105 ring-2 ring-[#C50022]/60'
+                          : 'border-white/20 opacity-50 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={poster.src}
+                        alt={poster.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                <div className="mt-3 sm:mt-4 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleCloseLightbox();
+                      onExploreClick();
+                    }}
+                    className="flex-1 h-9 rounded-lg bg-[#C50022] hover:bg-[#A3001C] text-white text-[12px] sm:text-[12.5px] font-medium flex items-center justify-center gap-1.5 transition-all shadow-md cursor-pointer"
+                  >
+                    <span>Explore Rate Card</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCloseLightbox}
+                    className="h-9 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[12px] sm:text-[12.5px] font-medium transition-colors cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -9,6 +9,7 @@ const nextConfig = {
     '127.0.0.1',
     '0.0.0.0',
   ],
+  output: 'export',
   images: {
     unoptimized: true,
   },

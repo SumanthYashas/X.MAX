@@ -35,6 +35,21 @@ const NAUGHTEE_NIGHTS_POST = '/assets/aistudio/Naughtee_Cafe__Brighter_Nights_79
 const ASTROX_AGENCY_POST = '/assets/aistudio/ASTRO_X_04eaf7ef.png';
 const NAUGHTEE_BURGER_POST = '/assets/aistudio/post_1_74c44a0b.png';
 
+const POSTER_THE_SCROLL =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.34_AM_073f96a6.jpeg';
+const POSTER_GREAT_BRAND =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.34_AM__1__d421253f.jpeg';
+const POSTER_STRONG_BRAND =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.35_AM__1__971da9e3.jpeg';
+const POSTER_WEBSITE_WORK =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.35_AM_44047993.jpeg';
+const POSTER_OUTDATED_WEBSITE =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.36_AM__1__de9634a2.jpeg';
+const POSTER_STRONG_IDENTITY =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.36_AM_dc61c43d.jpeg';
+const POSTER_ATTENTION_ACTION =
+  '/assets/aistudio/WhatsApp_Image_2026-11-30_at_12.52.37_AM_8138b656.jpeg';
+
 interface WorkflowAppDemosProps {
   onNavigate: (route: PageRoute) => void;
 }
@@ -122,7 +137,16 @@ const APPS: Record<AppId, AppMeta> = {
   },
 };
 
-type PsPosterPreset = 'fashion' | 'naughtee-nights' | 'astrox' | 'naughtee-burger';
+type PsPosterPreset =
+  | 'the-scroll'
+  | 'great-brand'
+  | 'strong-brand'
+  | 'website-work'
+  | 'outdated-web'
+  | 'strong-identity'
+  | 'attention-action'
+  | 'fashion'
+  | 'astrox';
 
 const PS_POST_ASSETS: Record<
   PsPosterPreset,
@@ -139,53 +163,113 @@ const PS_POST_ASSETS: Record<
     notice: string;
   }
 > = {
+  'the-scroll': {
+    src: POSTER_THE_SCROLL,
+    label: 'The Scroll Is Competition',
+    docName: 'XMAX_The_Scroll_Is_Your_Competition.psd',
+    title: 'THE SCROLL IS YOUR COMPETITION',
+    tagline: 'WE CREATE BRANDS THAT MAKE PEOPLE STOP & WATCH',
+    metaLine: 'X.MAX DIGITAL MARKETING · HIGH-IMPACT HERO POSTER',
+    subLine: 'BRANDING · WEB DESIGN · SOCIAL MEDIA · VIDEO CONTENT',
+    ctaLine: 'START YOUR CAMPAIGN →',
+    accent: '#C50022',
+    notice: 'Loaded "The Scroll Is Your Competition" Agency Poster (David Sculpture)',
+  },
+  'great-brand': {
+    src: POSTER_GREAT_BRAND,
+    label: 'Great Brand Creates Opp.',
+    docName: 'XMAX_A_Great_Brand_Creates_Opportunity.psd',
+    title: 'A GREAT BRAND CREATES OPPORTUNITY',
+    tagline: 'STRATEGY, DESIGN AND PERFORMANCE MARKETING',
+    metaLine: 'B2B GROWTH · BRAND IDENTITY & STRATEGY',
+    subLine: 'BRINGING THE RIGHT HIGH-VALUE CLIENTS TO YOUR BUSINESS',
+    ctaLine: 'BOOK STRATEGY CALL →',
+    accent: '#C50022',
+    notice: 'Loaded "A Great Brand Creates Opportunity" Poster',
+  },
+  'strong-brand': {
+    src: POSTER_STRONG_BRAND,
+    label: 'Strong Brand Stands Out',
+    docName: 'XMAX_A_Strong_Brand_Stands_Out.psd',
+    title: 'A STRONG BRAND STANDS OUT',
+    tagline: 'BRANDS THAT DON’T JUST LOOK GOOD — THEY GET REMEMBERED',
+    metaLine: 'BRANDING & IDENTITY · LOGO DESIGN · STRATEGY',
+    subLine: 'MEMORABLE RECALL & VISUAL AUTHORITY ACROSS ALL TOUCHPOINTS',
+    ctaLine: 'EXPLORE BRAND KITS →',
+    accent: '#C50022',
+    notice: 'Loaded "A Strong Brand Stands Out" Poster (Red Chameleon)',
+  },
+  'website-work': {
+    src: POSTER_WEBSITE_WORK,
+    label: 'Your Website Should Work',
+    docName: 'XMAX_Your_Website_Should_Work.psd',
+    title: 'YOUR WEBSITE SHOULD WORK',
+    tagline: 'TURN VISITORS INTO CUSTOMERS WITH PURPOSEFUL DESIGN',
+    metaLine: 'WEBSITE DESIGN & DEVELOPMENT · CRO FUNNELS',
+    subLine: 'ENGINEERED FOR REAL BUSINESS REVENUE AND MAXIMUM ROI',
+    ctaLine: 'BUILD YOUR WEBSITE →',
+    accent: '#C50022',
+    notice: 'Loaded "Your Website Should Work" Poster (Torn Red Paper)',
+  },
+  'outdated-web': {
+    src: POSTER_OUTDATED_WEBSITE,
+    label: 'Outdated Sells Less',
+    docName: 'XMAX_Outdated_Websites_Sell_Less.psd',
+    title: 'A WEBSITE THAT FEELS OUTDATED SELLS LESS',
+    tagline: 'MODERN, FAST, PURPOSEFUL WEBSITES THAT SCALE',
+    metaLine: 'HIGH PERFORMANCE WEB · SPEED & DESIGN REVAMP',
+    subLine: 'STOP LOSING SALES TO CRACKED SLOW LEGACY WEBSITES',
+    ctaLine: 'GET WEBSITE REVAMP →',
+    accent: '#C50022',
+    notice: 'Loaded "Outdated Websites Sell Less" Poster (CRT Monitor)',
+  },
+  'strong-identity': {
+    src: POSTER_STRONG_IDENTITY,
+    label: 'Product Needs Identity',
+    docName: 'XMAX_Product_Needs_Strong_Identity.psd',
+    title: 'A GOOD PRODUCT NEEDS A STRONG IDENTITY',
+    tagline: 'BRANDING THAT MAKES YOUR BUSINESS INSTANTLY RECOGNISABLE',
+    metaLine: 'CREATIVE DIRECTION · VISUAL DISTINCTION',
+    subLine: 'TURN RAW COMMODITIES INTO ICONIC MARKET LEADERS',
+    ctaLine: 'CRAFT YOUR IDENTITY →',
+    accent: '#C50022',
+    notice: 'Loaded "Product Needs Strong Identity" Poster (Red Zebra)',
+  },
+  'attention-action': {
+    src: POSTER_ATTENTION_ACTION,
+    label: 'Attention Into Action',
+    docName: 'XMAX_Turn_Attention_Into_Action.psd',
+    title: 'TURN ATTENTION INTO ACTION',
+    tagline: 'CREATIVE DESIGN THAT MOVES PEOPLE FROM SEEING TO DOING',
+    metaLine: 'DIRECT RESPONSE & PERFORMANCE ADS · META & GOOGLE',
+    subLine: 'PIXEL-PERFECT CONVERSION TRIGGERS AND RETENTION CREATIVES',
+    ctaLine: 'SCALE YOUR ADS →',
+    accent: '#C50022',
+    notice: 'Loaded "Turn Attention Into Action" Poster (Eye & Pixel Cursor)',
+  },
   fashion: {
     src: FASHION_POST,
-    label: 'Fashion Collection',
+    label: 'Fashion 2026 Lookbook',
     docName: 'Fashion_2026_Collection_4x5.psd',
     title: 'FASHION 2026',
     tagline: 'NEW COLLECTION · BE BOLD. BE STYLISH. BE YOU.',
     metaLine: 'META 4:5 FEED AD · APPAREL CAMPAIGN',
     subLine: 'EDITORIAL LOOKBOOK · HIGH-CTR SOCIAL CREATIVE',
     ctaLine: 'SHOP 2026 COLLECTION →',
-    accent: '#ef4444',
+    accent: '#C50022',
     notice: 'Loaded Fashion Collection 2026 Post (1200×1500)',
-  },
-  'naughtee-nights': {
-    src: NAUGHTEE_NIGHTS_POST,
-    label: 'Naughtee Cafe Nights',
-    docName: 'Naughtee_Cafe_Brighter_Nights.psd',
-    title: 'NAUGHTEE CAFE',
-    tagline: 'GOOD FOOD MAKES BRIGHTER NIGHTS',
-    metaLine: 'BRAND CAMPAIGN AD · NIGHTLIFE & CAFE',
-    subLine: 'ATMOSPHERIC VISUAL STORYTELLING · META FEED',
-    ctaLine: 'ORDER LATE NIGHT DELIVERY →',
-    accent: '#f59e0b',
-    notice: 'Loaded Naughtee Cafe Brighter Nights Post',
   },
   astrox: {
     src: ASTROX_AGENCY_POST,
-    label: 'Astro X Agency',
+    label: 'Astro X Brand Post',
     docName: 'AstroX_Design_Builds_Brands.psd',
     title: 'DESIGN THAT BUILDS BRANDS',
     tagline: 'STRATEGY · CREATIVITY · MEASURABLE IMPACT',
     metaLine: 'B2B AGENCY POST · DIGITAL MARKETING',
     subLine: 'BRANDING · UI/UX DESIGN · PAID SOCIAL MEDIA',
     ctaLine: 'BOOK A GROWTH CONSULTATION →',
-    accent: '#ef4444',
+    accent: '#C50022',
     notice: 'Loaded Astro X Brand Agency Post',
-  },
-  'naughtee-burger': {
-    src: NAUGHTEE_BURGER_POST,
-    label: 'Naughtee Burger Ad',
-    docName: 'Naughtee_Cafe_Burger_Post.psd',
-    title: 'NO DRAMA. JUST CHEESE.',
-    tagline: 'BURGERS ARE SIMPLE · 100% VEG & DELICIOUS',
-    metaLine: 'F&B PERFORMANCE AD · INSTAGRAM 4:5',
-    subLine: 'HIGH-ENGAGEMENT MEME HOOK · @NAUGHTEE_CAFE',
-    ctaLine: 'ORDER COMBO NOW →',
-    accent: '#f59e0b',
-    notice: 'Loaded Naughtee Cafe Burger Ad Post',
   },
 };
 
@@ -197,7 +281,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
   // ==========================================
   // 1. PHOTOSHOP STATE (Social & Ad Posts)
   // ==========================================
-  const [psPreset, setPsPreset] = useState<PsPosterPreset>('fashion');
+  const [psPreset, setPsPreset] = useState<PsPosterPreset>('the-scroll');
   const [psAspectRatio, setPsAspectRatio] = useState<PsCanvasRatio>('4:5');
   const [psExposure, setPsExposure] = useState<number>(100);
   const [psSaturation, setPsSaturation] = useState<number>(100);
@@ -611,7 +695,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
                       {/* 4 Uploaded Post Selector Presets */}
                       <div>
                         <label className="block text-[11px] font-mono text-white/50 mb-1.5">Social Campaign Posts</label>
-                        <div className="grid grid-cols-2 gap-1.5 text-[11.5px]">
+                        <div className="grid grid-cols-2 gap-1.5 text-[11.5px] max-h-[240px] overflow-y-auto pr-1">
                           {(Object.keys(PS_POST_ASSETS) as PsPosterPreset[]).map((presetKey) => {
                             const item = PS_POST_ASSETS[presetKey];
                             const active = psPreset === presetKey;

@@ -91,17 +91,17 @@ export function OurServicesSection({ onNavigate }: OurServicesSectionProps) {
       className="mx-auto max-w-[1360px] px-[20px] md:px-[60px] py-[80px] md:py-[110px]"
     >
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#111418]/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#000000]/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111418] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
-            <span className="text-[#ff5512] font-bold">02</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#000000] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
+            <span className="text-[#C50022] font-bold">02</span>
             <span>DIGITAL MARKETING SERVICES</span>
           </div>
-          <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#111418]">
+          <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#000000]">
             Performance marketing deliverables with transparent starting rates.
           </h2>
         </div>
-        <p className="text-[15px] md:text-[16px] text-[#111418]/65 max-w-md leading-relaxed">
+        <p className="text-[15px] md:text-[16px] text-[#000000]/65 max-w-md leading-relaxed">
           Modular digital marketing pricing. Pick standalone creatives, ad setups, or SEO audits to assemble your growth scope.
         </p>
       </div>
@@ -119,22 +119,22 @@ export function OurServicesSection({ onNavigate }: OurServicesSectionProps) {
               transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
               className={`rounded-[24px] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
                 idx === 0
-                  ? 'bg-[#12151b] text-white lg:col-span-1 border border-white/10'
-                  : 'bg-white text-[#111418] border border-[#111418]/10 hover:shadow-[0_20px_45px_rgba(17,20,24,0.06)]'
+                  ? 'bg-[#000000] text-white lg:col-span-1 border border-white/10'
+                  : 'bg-white text-[#000000] border border-[#000000]/10 hover:shadow-[0_20px_45px_rgba(17,20,24,0.06)]'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between">
                   <span
                     className={`inline-flex items-center justify-center w-10 h-10 rounded-[12px] ${
-                      idx === 0 ? 'bg-white/10 text-[#ff5512]' : 'bg-[#111418]/5 text-[#ff5512]'
+                      idx === 0 ? 'bg-white/10 text-[#C50022]' : 'bg-[#000000]/5 text-[#C50022]'
                     }`}
                   >
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </span>
                   <span
                     className={`font-mono text-[12px] font-semibold px-2.5 py-1 rounded-full ${
-                      idx === 0 ? 'bg-white/10 text-white/80' : 'bg-[#111418]/5 text-[#111418]/70'
+                      idx === 0 ? 'bg-white/10 text-white/80' : 'bg-[#000000]/5 text-[#000000]/70'
                     }`}
                   >
                     From {formatINR(service.startingPrice)}
@@ -142,7 +142,7 @@ export function OurServicesSection({ onNavigate }: OurServicesSectionProps) {
                 </div>
 
                 <div className="mt-5">
-                  <span className="font-mono text-[11px] text-[#ff5512] tracking-wider uppercase block">
+                  <span className="font-mono text-[11px] text-[#C50022] tracking-wider uppercase block">
                     {service.num} · PILLAR
                   </span>
                   <h3 className="mt-1 text-[22px] sm:text-[24px] font-medium tracking-[-0.015em]">
@@ -150,7 +150,7 @@ export function OurServicesSection({ onNavigate }: OurServicesSectionProps) {
                   </h3>
                   <p
                     className={`mt-1 text-[13.5px] ${
-                      idx === 0 ? 'text-white/65' : 'text-[#111418]/60'
+                      idx === 0 ? 'text-white/65' : 'text-[#000000]/60'
                     }`}
                   >
                     {service.tagline}
@@ -165,12 +165,12 @@ export function OurServicesSection({ onNavigate }: OurServicesSectionProps) {
                       className="flex items-center justify-between text-[13px] gap-2"
                     >
                       <span className="flex items-center gap-2 truncate">
-                        <Check className="w-3.5 h-3.5 text-[#ff5512] shrink-0" aria-hidden="true" />
+                        <Check className="w-3.5 h-3.5 text-[#C50022] shrink-0" aria-hidden="true" />
                         <span className="truncate">{item.name}</span>
                       </span>
                       <span
                         className={`font-mono text-[11.5px] shrink-0 ${
-                          idx === 0 ? 'text-white/70' : 'text-[#111418]/65'
+                          idx === 0 ? 'text-white/70' : 'text-[#000000]/65'
                         }`}
                       >
                         {item.price}
@@ -187,8 +187,8 @@ export function OurServicesSection({ onNavigate }: OurServicesSectionProps) {
                   onClick={() => onNavigate('pricing')}
                   className={`text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                     idx === 0
-                      ? 'text-white hover:text-[#ff5512]'
-                      : 'text-[#111418] hover:text-[#ff5512]'
+                      ? 'text-white hover:text-[#C50022]'
+                      : 'text-[#000000] hover:text-[#C50022]'
                   }`}
                 >
                   View Rate Card
@@ -199,8 +199,8 @@ export function OurServicesSection({ onNavigate }: OurServicesSectionProps) {
                   onClick={() => onNavigate('quote')}
                   className={`text-[12px] font-mono px-3 py-1 rounded-[7px] transition-colors cursor-pointer ${
                     idx === 0
-                      ? 'bg-[#ff5512] text-white hover:bg-[#e5490b]'
-                      : 'bg-[#111418] text-white hover:bg-[#2b3140]'
+                      ? 'bg-[#C50022] text-white hover:bg-[#A3001C]'
+                      : 'bg-[#000000] text-white hover:bg-[#2b3140]'
                   }`}
                 >
                   Quote
@@ -216,7 +216,7 @@ export function OurServicesSection({ onNavigate }: OurServicesSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-[24px] p-6 sm:p-7 flex flex-col justify-between bg-gradient-to-br from-[#ff5512] to-[#e54406] text-white shadow-[0_20px_45px_rgba(255,85,18,0.22)]"
+          className="rounded-[24px] p-6 sm:p-7 flex flex-col justify-between bg-gradient-to-br from-[#C50022] to-[#e54406] text-white shadow-[0_20px_45px_rgba(255,85,18,0.22)]"
         >
           <div>
             <span className="font-mono text-[11px] uppercase tracking-wider text-white/80 block">
@@ -234,7 +234,7 @@ export function OurServicesSection({ onNavigate }: OurServicesSectionProps) {
             <button
               type="button"
               onClick={() => onNavigate('pricing')}
-              className="h-[44px] px-5 rounded-[12px] bg-white text-[#111418] text-[13.5px] font-medium hover:bg-white/90 transition-colors cursor-pointer text-center"
+              className="h-[44px] px-5 rounded-[12px] bg-white text-[#000000] text-[13.5px] font-medium hover:bg-white/90 transition-colors cursor-pointer text-center"
             >
               Explore All 40 Rates →
             </button>

@@ -49,17 +49,17 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
       className="mx-auto max-w-[1360px] px-[20px] md:px-[60px] py-[80px] md:py-[110px]"
     >
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#111418]/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#000000]/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111418] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
-            <span className="text-[#ff5512] font-bold">07</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#000000] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
+            <span className="text-[#C50022] font-bold">07</span>
             <span>CONTACT</span>
           </div>
-          <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#111418]">
+          <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#000000]">
             Launch your digital marketing brief.
           </h2>
         </div>
-        <p className="text-[15px] md:text-[16px] text-[#111418]/65 max-w-md leading-relaxed">
+        <p className="text-[15px] md:text-[16px] text-[#000000]/65 max-w-md leading-relaxed">
           Share your target channels, ROAS goals, or creative volume. Receive a structured campaign plan and quote within hours.
         </p>
       </div>
@@ -67,7 +67,7 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
       {/* Grid: Interactive Form & Direct Connect Desk */}
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Project Enquiry Form */}
-        <div className="lg:col-span-7 rounded-[26px] bg-white border border-[#111418]/10 p-6 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(17,20,24,0.05)]">
+        <div className="lg:col-span-7 rounded-[26px] bg-white border border-[#000000]/10 p-6 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(17,20,24,0.05)]">
           {submitted ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -77,16 +77,16 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
               <div className="w-14 h-14 rounded-full bg-[#22c55e]/15 text-[#16a34a] mx-auto flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="mt-4 text-[24px] font-medium text-[#111418]">
+              <h3 className="mt-4 text-[24px] font-medium text-[#000000]">
                 Enquiry Opened in WhatsApp!
               </h3>
-              <p className="mt-2 text-[15px] text-[#111418]/65 max-w-md mx-auto">
+              <p className="mt-2 text-[15px] text-[#000000]/65 max-w-md mx-auto">
                 Your project brief has been formatted and opened directly on our WhatsApp desk (+91 78290 35362). We will reply with recommendations and pricing.
               </p>
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="mt-6 text-[13px] font-medium text-[#ff5512] hover:underline cursor-pointer"
+                className="mt-6 text-[13px] font-medium text-[#C50022] hover:underline cursor-pointer"
               >
                 ← Submit another enquiry
               </button>
@@ -97,7 +97,7 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[12px] font-mono uppercase tracking-wider text-[#111418]/60 mb-1.5"
+                    className="block text-[12px] font-mono uppercase tracking-wider text-[#000000]/60 mb-1.5"
                   >
                     Your Name *
                   </label>
@@ -108,13 +108,13 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Rahul Sharma"
-                    className="w-full h-[46px] px-3.5 rounded-[12px] bg-[#f4f7fb] border border-[#111418]/10 text-[14px] text-[#111418] focus:outline-none focus:border-[#ff5512] transition-colors"
+                    className="w-full h-[46px] px-3.5 rounded-[12px] bg-[#F5F5F5] border border-[#000000]/10 text-[14px] text-[#000000] focus:outline-none focus:border-[#C50022] transition-colors"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-info"
-                    className="block text-[12px] font-mono uppercase tracking-wider text-[#111418]/60 mb-1.5"
+                    className="block text-[12px] font-mono uppercase tracking-wider text-[#000000]/60 mb-1.5"
                   >
                     WhatsApp / Email *
                   </label>
@@ -125,13 +125,13 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
                     placeholder="e.g. +91 98765 43210 or email"
-                    className="w-full h-[46px] px-3.5 rounded-[12px] bg-[#f4f7fb] border border-[#111418]/10 text-[14px] text-[#111418] focus:outline-none focus:border-[#ff5512] transition-colors"
+                    className="w-full h-[46px] px-3.5 rounded-[12px] bg-[#F5F5F5] border border-[#000000]/10 text-[14px] text-[#000000] focus:outline-none focus:border-[#C50022] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[12px] font-mono uppercase tracking-wider text-[#111418]/60 mb-2">
+                <label className="block text-[12px] font-mono uppercase tracking-wider text-[#000000]/60 mb-2">
                   Project Domain / Service
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -144,8 +144,8 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
                         onClick={() => setProjectType(type)}
                         className={`px-3 py-1.5 rounded-[9px] text-[12.5px] font-medium transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#111418] text-white'
-                            : 'bg-[#f4f7fb] text-[#111418]/75 hover:bg-[#e9eef5]'
+                            ? 'bg-[#000000] text-white'
+                            : 'bg-[#F5F5F5] text-[#000000]/75 hover:bg-[#EAEAEA]'
                         }`}
                       >
                         {type}
@@ -156,7 +156,7 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
               </div>
 
               <div>
-                <label className="block text-[12px] font-mono uppercase tracking-wider text-[#111418]/60 mb-2">
+                <label className="block text-[12px] font-mono uppercase tracking-wider text-[#000000]/60 mb-2">
                   Estimated Budget
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -169,8 +169,8 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
                         onClick={() => setBudget(b)}
                         className={`py-2 px-2 rounded-[9px] text-[12px] font-mono text-center transition-colors cursor-pointer truncate ${
                           active
-                            ? 'bg-[#ff5512] text-white font-semibold'
-                            : 'bg-[#f4f7fb] text-[#111418]/70 hover:bg-[#e9eef5]'
+                            ? 'bg-[#C50022] text-white font-semibold'
+                            : 'bg-[#F5F5F5] text-[#000000]/70 hover:bg-[#EAEAEA]'
                         }`}
                       >
                         {b}
@@ -183,7 +183,7 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-[12px] font-mono uppercase tracking-wider text-[#111418]/60 mb-1.5"
+                  className="block text-[12px] font-mono uppercase tracking-wider text-[#000000]/60 mb-1.5"
                 >
                   Project Brief &amp; Requirements
                 </label>
@@ -193,17 +193,17 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share details about your deliverables, timeline, and goals..."
-                  className="w-full p-3.5 rounded-[12px] bg-[#f4f7fb] border border-[#111418]/10 text-[14px] text-[#111418] focus:outline-none focus:border-[#ff5512] transition-colors resize-none"
+                  className="w-full p-3.5 rounded-[12px] bg-[#F5F5F5] border border-[#000000]/10 text-[14px] text-[#000000] focus:outline-none focus:border-[#C50022] transition-colors resize-none"
                 />
               </div>
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <span className="text-[12px] text-[#111418]/55 text-center sm:text-left">
+                <span className="text-[12px] text-[#000000]/55 text-center sm:text-left">
                   ⚡ Guaranteed response within 2–4 business hours.
                 </span>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto h-[48px] px-7 rounded-[12px] bg-[#111418] hover:bg-[#2b3140] text-white text-[14px] font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full sm:w-auto h-[48px] px-7 rounded-[12px] bg-[#000000] hover:bg-[#2b3140] text-white text-[14px] font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <span>Submit Project Enquiry</span>
                   <Send className="w-4 h-4" aria-hidden="true" />
@@ -216,7 +216,7 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
         {/* Right: Direct Desk Options & WhatsApp CTA */}
         <div className="lg:col-span-5 space-y-5">
           {/* WhatsApp Direct Connect Card */}
-          <div className="rounded-[24px] bg-[#12151b] text-white p-7 sm:p-8 border border-white/10">
+          <div className="rounded-[24px] bg-[#000000] text-white p-7 sm:p-8 border border-white/10">
             <span className="font-mono text-[11px] uppercase tracking-wider text-[#25D366] font-semibold block mb-2">
               INSTANT CHAT DESK
             </span>
@@ -247,24 +247,24 @@ export function ContactSection({ onNavigate }: ContactSectionProps) {
           </div>
 
           {/* Email & Scope Card */}
-          <div className="rounded-[24px] bg-[#f4f7fb] border border-[#111418]/10 p-7 sm:p-8">
-            <div className="flex items-center gap-2 text-[#ff5512] font-mono text-[11px] font-semibold tracking-wider uppercase mb-2">
+          <div className="rounded-[24px] bg-[#F5F5F5] border border-[#000000]/10 p-7 sm:p-8">
+            <div className="flex items-center gap-2 text-[#C50022] font-mono text-[11px] font-semibold tracking-wider uppercase mb-2">
               <Mail className="w-3.5 h-3.5" />
               <span>EMAIL &amp; SCOPE INQUIRIES</span>
             </div>
-            <h4 className="text-[19px] font-medium text-[#111418]">
+            <h4 className="text-[19px] font-medium text-[#000000]">
               hello@xmax.studio
             </h4>
-            <p className="mt-2 text-[13.5px] text-[#111418]/65 leading-relaxed">
+            <p className="mt-2 text-[13.5px] text-[#000000]/65 leading-relaxed">
               Send formal briefs, RFP documents, or vendor registration requirements.
             </p>
 
-            <div className="mt-6 pt-4 border-t border-[#111418]/10 flex items-center justify-between">
-              <span className="text-[12px] text-[#111418]/50">Prefer an itemized quote?</span>
+            <div className="mt-6 pt-4 border-t border-[#000000]/10 flex items-center justify-between">
+              <span className="text-[12px] text-[#000000]/50">Prefer an itemized quote?</span>
               <button
                 type="button"
                 onClick={() => onNavigate('quote')}
-                className="text-[13px] font-medium text-[#ff5512] hover:underline cursor-pointer"
+                className="text-[13px] font-medium text-[#C50022] hover:underline cursor-pointer"
               >
                 Use Quote Builder →
               </button>

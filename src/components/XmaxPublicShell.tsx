@@ -140,7 +140,7 @@ export function XmaxPublicShell({ currentRoute }: XmaxPublicShellProps) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen flex flex-col bg-[#f4f7fb] text-[#111418]">
+      <div className="relative min-h-screen flex flex-col bg-[#FFFFFF] text-[#000000]">
         {currentRoute === 'home' && (
           <Loader
             ready3D={ready3D}

@@ -113,7 +113,7 @@ export function Header({ entranceStarted, currentRoute, quoteCount, onNavigate }
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
           scrolled
-            ? 'opacity-100 bg-[#F1ECEA]/86 backdrop-blur-md border-b border-[#1F2430]/[0.06]'
+            ? 'opacity-100 bg-white/90 backdrop-blur-md border-b border-black/[0.08]'
             : 'opacity-0'
         }`}
       />
@@ -125,7 +125,7 @@ export function Header({ entranceStarted, currentRoute, quoteCount, onNavigate }
           href={ROUTE_PATHS.home}
           onClick={(e) => handleLinkClick(e, 'home')}
           aria-label="X.MAX home"
-          className="pointer-events-auto group flex items-center shrink-0 select-none py-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F2430]"
+          className="pointer-events-auto group flex items-center shrink-0 select-none py-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#000000]"
         >
           <img
             src="/assets/aistudio/Logo_77124c01.png"
@@ -150,10 +150,10 @@ export function Header({ entranceStarted, currentRoute, quoteCount, onNavigate }
                 href={ROUTE_PATHS[item.route]}
                 onClick={(e) => handleLinkClick(e, item.route)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1 text-[15px] tracking-[-0.005em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F2430] ${
+                className={`relative py-1 text-[15px] tracking-[-0.005em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#000000] ${
                   isActive
-                    ? 'font-medium text-[#1F2430]'
-                    : 'font-normal text-[#938B90] hover:text-[#1F2430]'
+                    ? 'font-medium text-[#000000]'
+                    : 'font-normal text-[#71717A] hover:text-[#000000]'
                 }`}
               >
                 <span>{item.label}</span>
@@ -162,7 +162,7 @@ export function Header({ entranceStarted, currentRoute, quoteCount, onNavigate }
                     layoutId="header-active-dot"
                     transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                     aria-hidden="true"
-                    className="absolute left-1/2 -translate-x-1/2 -bottom-[4px] w-[4px] h-[4px] rounded-full bg-[#ff5512]"
+                    className="absolute left-1/2 -translate-x-1/2 -bottom-[4px] w-[5px] h-[5px] rounded-full bg-[#C50022]"
                   />
                 )}
               </a>
@@ -176,10 +176,10 @@ export function Header({ entranceStarted, currentRoute, quoteCount, onNavigate }
             ref={ctaRef}
             type="button"
             onClick={() => onNavigate('quote')}
-            className={`group inline-flex items-center gap-2 h-[40px] sm:h-[42px] pl-[18px] pr-[15px] sm:pl-[20px] sm:pr-[16px] rounded-[12px] text-[14px] sm:text-[15px] font-medium tracking-[-0.005em] whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F2430] tabular-nums ${
+            className={`group inline-flex items-center gap-2 h-[40px] sm:h-[42px] pl-[18px] pr-[15px] sm:pl-[20px] sm:pr-[16px] rounded-[12px] text-[14px] sm:text-[15px] font-medium tracking-[-0.005em] whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#000000] tabular-nums ${
               currentRoute === 'quote'
-                ? 'bg-[#ff5512] text-white hover:bg-[#e5490b]'
-                : 'bg-[#1F2430] text-[#F1ECEA] hover:bg-[#2E3546]'
+                ? 'bg-[#C50022] text-white hover:bg-[#A3001C]'
+                : 'bg-[#000000] text-white hover:bg-[#C50022]'
             }`}
           >
             <span>{quoteCount > 0 ? `Quote (${quoteCount})` : 'Build Quote'}</span>
@@ -205,7 +205,7 @@ export function Header({ entranceStarted, currentRoute, quoteCount, onNavigate }
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden flex items-center justify-center w-[40px] h-[40px] rounded-[12px] border border-[#1F2430]/12 bg-white/65 backdrop-blur-md text-[#1F2430] hover:bg-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F2430]"
+            className="md:hidden flex items-center justify-center w-[40px] h-[40px] rounded-[12px] border border-black/15 bg-white/90 backdrop-blur-md text-[#000000] hover:bg-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#000000]"
           >
             {mobileMenuOpen ? (
               <X className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -222,9 +222,9 @@ export function Header({ entranceStarted, currentRoute, quoteCount, onNavigate }
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.97 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="md:hidden absolute right-0 top-[calc(100%+10px)] w-[265px] max-w-[calc(100vw-32px)] rounded-[14px] bg-[#F1ECEA]/96 backdrop-blur-xl border border-[#1F2430]/12 shadow-[0_24px_60px_rgba(31,36,48,0.16)] p-2 text-[14px] text-[#1F2430]"
+                className="md:hidden absolute right-0 top-[calc(100%+10px)] w-[265px] max-w-[calc(100vw-32px)] rounded-[14px] bg-white/98 backdrop-blur-xl border border-black/12 shadow-[0_24px_60px_rgba(0, 0, 0,0.18)] p-2 text-[14px] text-[#000000]"
               >
-                <div className="px-3 py-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#938B90] border-b border-[#1F2430]/8 mb-1">
+                <div className="px-3 py-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#71717A] border-b border-black/8 mb-1">
                   Navigation
                 </div>
                 {(
@@ -245,12 +245,12 @@ export function Header({ entranceStarted, currentRoute, quoteCount, onNavigate }
                       onClick={(e) => handleLinkClick(e, entry.route)}
                       className={`flex items-center justify-between px-3 py-2.5 rounded-[10px] transition-colors ${
                         active
-                          ? 'bg-[#1F2430] text-[#F1ECEA] font-medium'
-                          : 'hover:bg-white/70 text-[#1F2430]/85'
+                          ? 'bg-[#000000] text-white font-medium'
+                          : 'hover:bg-[#F5F5F5] text-[#000000]/85'
                       }`}
                     >
                       <span>{entry.label}</span>
-                      {active && <ArrowUpRight className="w-3.5 h-3.5 text-[#ff5512]" aria-hidden="true" />}
+                      {active && <ArrowUpRight className="w-3.5 h-3.5 text-[#C50022]" aria-hidden="true" />}
                     </a>
                   );
                 })}

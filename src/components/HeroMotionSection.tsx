@@ -95,13 +95,13 @@ const MOBILE_SCATTER: Array<[number, number, number]> = [
 ];
 
 // 7 Digital Marketing 9x9 crisp pixel-art icons
-// Palette: k = #1F2430 (ink), b = #7DA3BB (blue), w = #FFFFFF (white), p = #DDAD95 (peach), o = #FF5512 (orange)
+// Brand Palette: k = #000000 (black), b = #C50022 (brand red), w = #FFFFFF (white), p = #C50022 (brand red), o = #E31837 (bright red)
 const PIXEL_PALETTE: Record<string, string> = {
-  k: '#1F2430',
-  b: '#7DA3BB',
+  k: '#000000',
+  b: '#C50022',
   w: '#FFFFFF',
-  p: '#DDAD95',
-  o: '#FF5512',
+  p: '#C50022',
+  o: '#E31837',
 };
 
 const PIXEL_ICONS: Array<{ name: string; grid: string[] }> = [
@@ -570,7 +570,7 @@ export function HeroMotionSection({
       aria-label="X.MAX Digital Marketing Hero"
       className={prefersReduced ? 'relative w-full min-h-[680px]' : 'relative w-full h-[142svh]'}
       style={{
-        backgroundColor: '#F1ECEA',
+        backgroundColor: '#FFFFFF',
         fontFamily: '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
       }}
     >
@@ -582,16 +582,16 @@ export function HeroMotionSection({
             : 'sticky top-0 w-full h-[100svh] overflow-hidden'
         }
         style={{
-          background: 'linear-gradient(180deg, #F1ECEA 0%, #F1ECEA 86%, #f4f7fb 100%)',
+          background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 86%, #FFFFFF 100%)',
         }}
       >
-        {/* Subtle Editorial Warm Radial Highlight */}
+        {/* Subtle Red & White Studio Highlight */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 48% at 50% 34%, rgba(255,255,255,0.58) 0%, rgba(241,236,234,0) 75%)',
+              'radial-gradient(ellipse 64% 46% at 50% 34%, rgba(197, 0, 34,0.045) 0%, rgba(255,255,255,0) 75%)',
           }}
         />
 
@@ -614,7 +614,7 @@ export function HeroMotionSection({
                 backgroundRepeat: 'no-repeat',
                 backgroundSize: '336.7% 492.61%',
                 backgroundPosition: '84.5% 76.91%',
-                filter: 'drop-shadow(0 8px 14px rgba(31,36,48,0.18))',
+                filter: 'grayscale(1) contrast(1.1) drop-shadow(0 8px 14px rgba(0, 0, 0,0.18))',
               }}
             />
           ) : (
@@ -622,11 +622,11 @@ export function HeroMotionSection({
               <path
                 d="M6 25L42 8L28 40L21 27L6 25Z"
                 fill="#FFFFFF"
-                stroke="#1F2430"
+                stroke="#000000"
                 strokeWidth="2.4"
                 strokeLinejoin="round"
               />
-              <path d="M42 8L21 27" stroke="#7DA3BB" strokeWidth="2.2" />
+              <path d="M42 8L21 27" stroke="#C50022" strokeWidth="2.2" />
             </svg>
           )}
         </div>
@@ -650,7 +650,7 @@ export function HeroMotionSection({
               fontWeight: 560,
               letterSpacing: '-0.035em',
               lineHeight: 1,
-              color: '#1F2430',
+              color: '#000000',
               minHeight: `${scale.hfs * 1.06}px`,
             }}
           >
@@ -670,8 +670,9 @@ export function HeroMotionSection({
                   ? clamp((stepFrac - 0.32) / 0.58, 0, 1) * 100
                   : 100;
 
-                // "into" (indices 6..9) uses subtle editorial muted ink #938B90
+                // "into" (indices 6..9) muted charcoal, "Impact" (indices 11..16) brand red
                 const isMutedWord = idx >= 6 && idx <= 9;
+                const isImpactWord = idx >= 11;
 
                 return (
                   <span
@@ -679,7 +680,7 @@ export function HeroMotionSection({
                     aria-hidden="true"
                     className="inline-block"
                     style={{
-                      color: isMutedWord ? '#938B90' : '#1F2430',
+                      color: isImpactWord ? '#C50022' : isMutedWord ? '#71717A' : '#000000',
                       clipPath:
                         isCurrentWiping && wipePct < 100
                           ? `inset(0 ${(100 - wipePct).toFixed(1)}% 0 0)`
@@ -804,7 +805,7 @@ export function HeroMotionSection({
           >
             <p
               className="text-[14.5px] sm:text-[16.5px] md:text-[18px] leading-[1.45] tracking-[-0.01em] font-normal"
-              style={{ color: '#5B5A62' }}
+              style={{ color: '#52525B' }}
             >
               Performance ad creatives, Meta &amp; Google Ads, high-retention Reels, and conversion funnels built to scale revenue.
             </p>
@@ -813,7 +814,7 @@ export function HeroMotionSection({
               <button
                 type="button"
                 onClick={onExploreClick}
-                className="group inline-flex items-center gap-2 h-[42px] sm:h-[44px] px-5 rounded-[12px] bg-[#1F2430] hover:bg-[#2E3546] text-[#F1ECEA] text-[14px] font-medium transition-all duration-200 cursor-pointer shadow-[0_8px_20px_rgba(31,36,48,0.14)] hover:scale-[1.03] active:scale-[0.98]"
+                className="group inline-flex items-center gap-2 h-[42px] sm:h-[44px] px-5 rounded-[12px] bg-[#000000] hover:bg-[#C50022] text-white text-[14px] font-medium transition-all duration-200 cursor-pointer shadow-[0_8px_20px_rgba(0, 0, 0,0.16)] hover:scale-[1.03] active:scale-[0.98]"
               >
                 <span>Explore Rate Card</span>
                 <svg
@@ -835,15 +836,15 @@ export function HeroMotionSection({
                 <button
                   type="button"
                   onClick={onTestToolsClick}
-                  className="inline-flex items-center gap-1.5 h-[42px] sm:h-[44px] px-4 rounded-[12px] bg-white/75 hover:bg-white text-[#1F2430] border border-[#1F2430]/12 text-[14px] font-medium transition-all duration-200 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-[42px] sm:h-[44px] px-4 rounded-[12px] bg-white hover:bg-[#000000] hover:text-white text-[#000000] border border-[#000000]/15 text-[14px] font-medium transition-all duration-200 cursor-pointer"
                 >
                   <span>Test Live Tools</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#ff5512]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#C50022]" />
                 </button>
               )}
             </div>
 
-            <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#938B90]">
+            <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#71717A]">
               META ADS · GOOGLE ADS · REELS · SEO · CONVERSION FUNNELS
             </p>
           </div>
@@ -882,10 +883,10 @@ export function HeroMotionSection({
                 }}
               >
                 <div
-                  className="relative w-full h-full overflow-hidden bg-[#1F2430] transition-transform duration-300 ease-out"
+                  className="relative w-full h-full overflow-hidden bg-[#000000] transition-transform duration-300 ease-out"
                   style={{
                     borderRadius: `${cardRadius}px`,
-                    boxShadow: `0 ${cw * 0.03}px ${cw * 0.09}px rgba(31,36,48,0.18), inset 0 0 0 1px rgba(255,255,255,0.4)`,
+                    boxShadow: `0 ${cw * 0.03}px ${cw * 0.09}px rgba(0, 0, 0,0.18), inset 0 0 0 1px rgba(255,255,255,0.35)`,
                     transform: isHovered ? 'translateY(-14px) scale(1.045)' : 'translateY(0) scale(1)',
                   }}
                 >
@@ -898,11 +899,11 @@ export function HeroMotionSection({
 
                   {/* Subtle hover label pill */}
                   <div
-                    className={`absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-[#1F2430]/88 backdrop-blur-md px-2.5 py-1.5 text-left transition-all duration-200 ${
+                    className={`absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-[#000000]/92 backdrop-blur-md px-2.5 py-1.5 text-left transition-all duration-200 ${
                       isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
                     }`}
                   >
-                    <p className="font-mono text-[9px] uppercase tracking-wider text-[#DDAD95] leading-tight">
+                    <p className="font-mono text-[9px] uppercase tracking-wider text-[#C50022] leading-tight font-semibold">
                       {card.tag}
                     </p>
                     <p className="text-[11px] font-medium text-white truncate leading-snug">

@@ -33,7 +33,7 @@ export interface WebStudioSettings {
   headerBgOpacity: number;
   headerBlurPx: number;
   heroScrimOpacity: number;
-  buttonTextColor: 'auto' | '#ffffff' | '#111418';
+  buttonTextColor: 'auto' | '#ffffff' | '#000000';
   badgeBgColor: string;
   footerBgTint: boolean;
 
@@ -143,13 +143,13 @@ export const BASE_STUDIO_SETTINGS: WebStudioSettings = {
   freeShippingThreshold: 15000,
 
   // 2. Colors & Surface Palette
-  accentColor: '#ff5512',
+  accentColor: '#C50022',
   secondaryAccent: '#10b981',
   canvasBgLight: '#faf9f7',
   canvasBgDark: '#0d0f14',
   cardBgLight: '#ffffff',
   cardBgDark: '#161922',
-  textPrimaryLight: '#111418',
+  textPrimaryLight: '#000000',
   textPrimaryDark: '#f4f4f5',
   mutedTextOpacity: 62,
   borderOpacity: 12,
@@ -257,7 +257,7 @@ export const SITE_ARCHETYPE_OVERRIDES: Record<WebSiteType, Partial<WebStudioSett
     ctaLabel: 'Shop Collection',
     collectionTitle: 'Featured Objects',
     collectionSubtitle: 'Studio-graded industrial releases',
-    accentColor: '#ff5512',
+    accentColor: '#C50022',
     headingFont: 'Plus Jakarta Sans',
     heroLayoutMode: 'split',
     cardAspectRatio: '4:3',
@@ -320,7 +320,7 @@ export const STUDIO_STYLE_PRESETS: StudioThemePreset[] = [
       cardBorderWidthPx: 2,
       borderOpacity: 25,
       cardShadowLevel: 'none',
-      accentColor: '#ff5512',
+      accentColor: '#C50022',
       overlayGridTexture: true,
     },
   },

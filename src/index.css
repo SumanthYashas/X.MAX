@@ -73,11 +73,11 @@
 }
 
 :root {
-  --ink: #111418;
-  --bg: #f4f7fb;
-  --pill-bg: rgba(234, 239, 246, 0.86);
-  --panel-dark: #12151b;
-  --accent-orange: #ff5512;
+  --ink: #000000;
+  --bg: #FFFFFF;
+  --pill-bg: rgba(255, 255, 255, 0.9);
+  --panel-dark: #000000;
+  --accent-red: #C50022;
   --u: calc(100vw / 1536);
 }
 

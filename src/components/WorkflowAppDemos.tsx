@@ -26,6 +26,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { PageRoute } from '../types/routing';
 import { AfterEffectsStudio } from './AfterEffectsStudio';
 import { ResponsiveWebStudio } from './ResponsiveWebStudio';
+import { WebsitePortfolioShowcase } from './WebsitePortfolioShowcase';
 
 const sneakerPhoto = '/assets/images/campaign_sneaker_ad_1794926293703.jpg';
 
@@ -38,7 +39,7 @@ interface WorkflowAppDemosProps {
   onNavigate: (route: PageRoute) => void;
 }
 
-type AppId = 'photoshop' | 'aftereffects' | 'meta' | 'website';
+type AppId = 'portfolio' | 'photoshop' | 'aftereffects' | 'meta' | 'website';
 
 interface AppMeta {
   id: AppId;
@@ -54,6 +55,19 @@ interface AppMeta {
 }
 
 const APPS: Record<AppId, AppMeta> = {
+  portfolio: {
+    id: 'portfolio',
+    name: '20 Business Websites Portfolio',
+    tag: '20 Distinct Industries · Desktop, Tablet & Mobile Client Demos',
+    category: 'Live Client Showcase',
+    iconBg: '#C50022',
+    iconFg: '#FFFFFF',
+    badge: '20',
+    turnaround: '4–10 Business Days',
+    deliverables: '20 Industry Designs, Responsive Desktop/Tablet/Mobile Views, Interactive Lead & Storefront Funnels',
+    summary:
+      'Interactive client portfolio featuring 20 custom business website designs across SaaS, D2C E-Commerce, Hospitality, Real Estate, Clinics, Fitness, Law, FinTech, and Automotive.',
+  },
   photoshop: {
     id: 'photoshop',
     name: 'Adobe Photoshop CC',
@@ -178,7 +192,7 @@ const PS_POST_ASSETS: Record<
 type PsCanvasRatio = '4:5' | '1:1' | '9:16';
 
 export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
-  const [selectedApp, setSelectedApp] = useState<AppId>('photoshop');
+  const [selectedApp, setSelectedApp] = useState<AppId>('portfolio');
 
   // ==========================================
   // 1. PHOTOSHOP STATE (Social & Ad Posts)
@@ -320,21 +334,21 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
   const currentMeta = APPS[selectedApp];
 
   return (
-    <div className="pt-[80px] md:pt-[100px] lg:pt-[110px] pb-[100px] bg-[#f4f7fb] text-[#111418] min-h-screen">
+    <div className="pt-[80px] md:pt-[100px] lg:pt-[110px] pb-[100px] bg-[#FFFFFF] text-[#000000] min-h-screen">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 md:px-10 lg:px-12">
         {/* Top Editorial Breadcrumb & Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#111418]/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#000000]/10">
           <div>
-            <div className="flex items-center gap-2 text-[12px] font-mono tracking-[0.06em] uppercase text-[#ff5512] mb-2">
+            <div className="flex items-center gap-2 text-[12px] font-mono tracking-[0.06em] uppercase text-[#C50022] mb-2">
               <Sparkles className="w-4 h-4" />
               <span>04 · Interactive Digital Marketing Tools</span>
             </div>
-            <h1 className="text-[34px] sm:text-[44px] md:text-[54px] font-medium tracking-[-0.03em] leading-[1.04] text-[#111418] [text-wrap:balance]">
+            <h1 className="text-[34px] sm:text-[44px] md:text-[54px] font-medium tracking-[-0.03em] leading-[1.04] text-[#000000] [text-wrap:balance]">
               Test Our Digital Marketing Workflow Live.
             </h1>
-            <p className="mt-3 text-[15px] sm:text-[17px] text-[#111418]/70 max-w-2xl leading-[1.55]">
-              Interactive sandboxes for direct-response ad creatives, 9:16 Reels video ads, live Meta Ads
-              Manager campaigns, and mobile conversion landing funnels.
+            <p className="mt-3 text-[15px] sm:text-[17px] text-[#000000]/70 max-w-2xl leading-[1.55]">
+              Interactive sandboxes for 20 client-ready business website designs, direct-response ad
+              creatives, 9:16 Reels video ads, live Meta Ads Manager campaigns, and conversion funnels.
             </p>
           </div>
 
@@ -351,7 +365,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
         </div>
 
         {/* 4-App Segmented Switcher Strip (Fully Responsive) */}
-        <div className="mt-6 flex items-center overflow-x-auto no-scrollbar gap-2 p-1.5 bg-white rounded-[16px] border border-[#111418]/10 shadow-xs">
+        <div className="mt-6 flex items-center overflow-x-auto no-scrollbar gap-2 p-1.5 bg-white rounded-[16px] border border-[#000000]/10 shadow-xs">
           {(Object.keys(APPS) as AppId[]).map((appKey) => {
             const app = APPS[appKey];
             const isSelected = selectedApp === appKey;
@@ -361,7 +375,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
                 type="button"
                 onClick={() => setSelectedApp(appKey)}
                 className={`relative shrink-0 flex items-center gap-2.5 px-4 py-2.5 rounded-[12px] text-[13px] sm:text-[14px] font-medium transition-all cursor-pointer select-none ${
-                  isSelected ? 'text-[#111418] shadow-sm' : 'text-[#111418]/65 hover:text-[#111418] hover:bg-slate-50'
+                  isSelected ? 'text-[#000000] shadow-sm' : 'text-[#000000]/65 hover:text-[#000000] hover:bg-slate-50'
                 }`}
               >
                 {isSelected && (
@@ -381,7 +395,13 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
                   {app.badge.slice(0, 2)}
                 </span>
                 <span className="relative z-10 whitespace-nowrap">
-                  {`${app.name.split(' ')[0]} ${app.id === 'meta' ? 'Ads' : app.id === 'website' ? 'Studio' : ''}`.trim()}
+                  {app.id === 'portfolio'
+                    ? '20 Websites Portfolio'
+                    : app.id === 'meta'
+                    ? 'Meta Ads'
+                    : app.id === 'website'
+                    ? 'Conversion Studio'
+                    : app.name.split(' ')[0]}
                 </span>
               </button>
             );
@@ -389,7 +409,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
         </div>
 
         {/* Active Application Stage Container */}
-        <div className="mt-6 rounded-[24px] bg-[#12151b] text-white p-4 sm:p-6 md:p-8 shadow-[0_30px_70px_rgba(20,30,60,0.2)] border border-white/10 overflow-hidden">
+        <div className="mt-6 rounded-[24px] bg-[#000000] text-white p-4 sm:p-6 md:p-8 shadow-[0_30px_70px_rgba(20,30,60,0.2)] border border-white/10 overflow-hidden">
           {/* Top Stage Header Info */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/10 text-[12px]">
             <div className="flex items-center gap-3">
@@ -408,13 +428,28 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
             <div className="flex flex-wrap items-center gap-4 text-white/60 font-mono text-[11px]">
               <span>Category: <strong className="text-white">{currentMeta.category}</strong></span>
               <span className="hidden md:inline">·</span>
-              <span>Speed: <strong className="text-[#ff5512]">{currentMeta.turnaround}</strong></span>
+              <span>Speed: <strong className="text-[#C50022]">{currentMeta.turnaround}</strong></span>
             </div>
           </div>
 
           {/* Interactive Workspaces */}
           <div className="mt-6">
             <AnimatePresence mode="wait">
+              {/* =========================================================================
+                  0. 20 BUSINESS WEBSITES CLIENT PORTFOLIO
+              ========================================================================= */}
+              {selectedApp === 'portfolio' && (
+                <motion.div
+                  key="demo-portfolio"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <WebsitePortfolioShowcase onNavigate={onNavigate} />
+                </motion.div>
+              )}
+
               {/* =========================================================================
                   1. PHOTOSHOP DEMO: SOCIAL MEDIA & PERFORMANCE AD POSTS
               ========================================================================= */}
@@ -587,7 +622,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
                                 onClick={() => applyPsPostPreset(presetKey)}
                                 className={`p-1.5 rounded-[9px] font-medium text-left transition-colors cursor-pointer flex items-center gap-2 border ${
                                   active
-                                    ? 'bg-[#ff5512] text-white border-[#ff5512]'
+                                    ? 'bg-[#C50022] text-white border-[#C50022]'
                                     : 'bg-white/5 text-white/75 border-white/10 hover:bg-white/10'
                                 }`}
                               >
@@ -650,7 +685,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
                         <div>
                           <div className="flex items-center justify-between text-[11px] font-mono text-white/55 mb-1">
                             <span>Color Vibrance / Saturation</span>
-                            <span className="text-[#ff5512] tabular-nums">{psSaturation}%</span>
+                            <span className="text-[#C50022] tabular-nums">{psSaturation}%</span>
                           </div>
                           <input
                             type="range"
@@ -658,7 +693,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
                             max={150}
                             value={psSaturation}
                             onChange={(e) => setPsSaturation(Number(e.target.value))}
-                            className="w-full accent-[#ff5512] cursor-pointer"
+                            className="w-full accent-[#C50022] cursor-pointer"
                           />
                         </div>
                       </div>
@@ -1051,7 +1086,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
                           type="text"
                           value={metaHeadline}
                           onChange={(e) => setMetaHeadline(e.target.value)}
-                          className="w-full px-3 py-2 rounded-[8px] bg-[#0c0e12] border border-white/15 text-[12px] text-white focus:border-[#0866FF] focus:outline-none"
+                          className="w-full px-3 py-2 rounded-[8px] bg-[#000000] border border-white/15 text-[12px] text-white focus:border-[#0866FF] focus:outline-none"
                         />
                       </div>
 
@@ -1065,7 +1100,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
                           rows={2}
                           value={metaPrimaryText}
                           onChange={(e) => setMetaPrimaryText(e.target.value)}
-                          className="w-full px-3 py-2 rounded-[8px] bg-[#0c0e12] border border-white/15 text-[11.5px] text-white/90 focus:border-[#0866FF] focus:outline-none resize-none"
+                          className="w-full px-3 py-2 rounded-[8px] bg-[#000000] border border-white/15 text-[11.5px] text-white/90 focus:border-[#0866FF] focus:outline-none resize-none"
                         />
                       </div>
 
@@ -1143,14 +1178,17 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
         </div>
 
         {/* Detailed Application Deliverables Breakdown */}
-        <div className="mt-12 bg-white rounded-[24px] border border-[#111418]/10 p-6 md:p-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#111418]/10">
+        <div className="mt-12 bg-white rounded-[24px] border border-[#000000]/10 p-6 md:p-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#000000]/10">
             <div>
-              <span className="font-mono text-[11px] text-[#ff5512] uppercase tracking-wider font-semibold">
+              <span className="font-mono text-[11px] text-[#C50022] uppercase tracking-wider font-semibold">
                 Production Standards · {currentMeta.name}
               </span>
-              <h3 className="text-[22px] md:text-[26px] font-medium tracking-tight text-[#111418]">
-                What We Deliver With {currentMeta.name.split(' ')[0]}
+              <h3 className="text-[22px] md:text-[26px] font-medium tracking-tight text-[#000000]">
+                What We Deliver With{' '}
+                {currentMeta.id === 'portfolio'
+                  ? 'Client Website Builds'
+                  : currentMeta.name.split(' ')[0]}
               </h3>
             </div>
 
@@ -1158,14 +1196,14 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('pricing')}
-                className="px-4 py-2 rounded-[10px] bg-slate-100 hover:bg-slate-200 text-[#111418] text-[13px] font-medium transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-[10px] bg-slate-100 hover:bg-slate-200 text-[#000000] text-[13px] font-medium transition-colors cursor-pointer"
               >
                 View Full Rate Card
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('quote')}
-                className="px-4 py-2 rounded-[10px] bg-[#ff5512] hover:bg-[#e5490b] text-white text-[13px] font-medium transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-[10px] bg-[#C50022] hover:bg-[#A3001C] text-white text-[13px] font-medium transition-colors cursor-pointer"
               >
                 Add to Quote →
               </button>
@@ -1189,7 +1227,7 @@ export function WorkflowAppDemos({ onNavigate }: WorkflowAppDemosProps) {
 
             <div className="p-4 rounded-[14px] bg-[#f8fafc] border border-slate-200/80">
               <p className="font-mono text-[11px] text-slate-500 uppercase tracking-wide">Standard Turnaround</p>
-              <p className="mt-2 text-[16px] text-[#ff5512] font-semibold">
+              <p className="mt-2 text-[16px] text-[#C50022] font-semibold">
                 {currentMeta.turnaround}
               </p>
               <p className="mt-1 text-[12px] text-slate-500">

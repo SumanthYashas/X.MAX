@@ -28,13 +28,13 @@ export function BundledPackages({
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         className="max-w-2xl pb-10"
       >
-        <p className="text-[13px] font-medium tracking-[0.04em] text-[#111418]/50 mb-3">
+        <p className="text-[13px] font-medium tracking-[0.04em] text-[#000000]/50 mb-3">
           Turnkey Growth &amp; Campaign Scopes
         </p>
-        <h2 className="text-[32px] md:text-[48px] font-medium tracking-[-0.025em] leading-[1.06] text-[#111418] [text-wrap:balance]">
+        <h2 className="text-[32px] md:text-[48px] font-medium tracking-[-0.025em] leading-[1.06] text-[#000000] [text-wrap:balance]">
           02. Optional Digital Marketing Bundles
         </h2>
-        <p className="mt-3 text-[16px] md:text-[18px] leading-[1.55] text-[#111418]/70">
+        <p className="mt-3 text-[16px] md:text-[18px] leading-[1.55] text-[#000000]/70">
           Bundles are optional turnkey campaign scopes for brands scaling across Meta Ads, Google
           Search, reels creatives, and conversion funnels. Individual deliverables remain available.
         </p>
@@ -60,10 +60,10 @@ export function BundledPackages({
               whileHover={{ y: -3 }}
               className={`rounded-[24px] p-6 sm:p-7 md:p-9 flex flex-col justify-between transition-[box-shadow,border-color] duration-200 ${
                 isFeatured
-                  ? 'md:col-span-2 bg-[#12151b] text-white'
-                  : 'bg-white border border-[#111418]/10 text-[#111418] hover:shadow-[0_18px_40px_rgba(17,20,24,0.06)]'
+                  ? 'md:col-span-2 bg-[#000000] text-white'
+                  : 'bg-white border border-[#000000]/10 text-[#000000] hover:shadow-[0_18px_40px_rgba(17,20,24,0.06)]'
               } ${
-                isSelected ? 'ring-2 ring-[#ff5512]' : ''
+                isSelected ? 'ring-2 ring-[#C50022]' : ''
               }`}
             >
               <div>
@@ -71,7 +71,7 @@ export function BundledPackages({
                   <div>
                     <p
                       className={`text-[12px] font-mono tracking-[0.04em] mb-1.5 ${
-                        isFeatured ? 'text-[#ff5512]' : 'text-[#111418]/45'
+                        isFeatured ? 'text-[#C50022]' : 'text-[#000000]/45'
                       }`}
                     >
                       0{idx + 1} · Optional Bundle
@@ -88,7 +88,7 @@ export function BundledPackages({
 
                 <p
                   className={`mt-4 text-[15px] leading-[1.5] ${
-                    isFeatured ? 'text-white/75' : 'text-[#111418]/70'
+                    isFeatured ? 'text-white/75' : 'text-[#000000]/70'
                   }`}
                 >
                   {pkg.audience}
@@ -98,14 +98,14 @@ export function BundledPackages({
                   className={`mt-6 grid gap-x-8 gap-y-2.5 text-[14px] md:text-[15px] leading-[1.45] ${
                     isFeatured
                       ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 text-white/85'
-                      : 'grid-cols-1 sm:grid-cols-2 text-[#111418]/80'
+                      : 'grid-cols-1 sm:grid-cols-2 text-[#000000]/80'
                   }`}
                 >
                   {pkg.deliverables.map((del) => (
                     <li key={del} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="mt-[0.45em] w-1.5 h-1.5 rounded-full shrink-0 bg-[#ff5512]"
+                        className="mt-[0.45em] w-1.5 h-1.5 rounded-full shrink-0 bg-[#C50022]"
                       />
                       <span>{del}</span>
                     </li>
@@ -116,7 +116,7 @@ export function BundledPackages({
               <div className="mt-8 pt-5 border-t border-current/10 flex flex-wrap items-center justify-between gap-4">
                 <span
                   className={`text-[13px] ${
-                    isFeatured ? 'text-white/55' : 'text-[#111418]/50'
+                    isFeatured ? 'text-white/55' : 'text-[#000000]/50'
                   }`}
                 >
                   Exact deliverables included · Additional scope quoted separately
@@ -129,9 +129,9 @@ export function BundledPackages({
                   onClick={() => onSelectPackage(pkg.id)}
                   className={`whitespace-nowrap shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-[11px] text-[14px] font-medium transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#ff5512] text-white hover:bg-[#e5490b]'
+                      ? 'bg-[#C50022] text-white hover:bg-[#A3001C]'
                       : isFeatured
-                        ? 'bg-white text-[#12151b] hover:bg-white/90'
+                        ? 'bg-white text-[#000000] hover:bg-white/90'
                         : 'bg-[#16191f] text-white hover:bg-[#2b3140]'
                   }`}
                 >
@@ -145,15 +145,15 @@ export function BundledPackages({
       </div>
 
       {/* Cross-Page Footer Bar */}
-      <div className="mt-14 pt-8 border-t border-[#111418]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-[15px] text-[#111418]/65">
+      <div className="mt-14 pt-8 border-t border-[#000000]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p className="text-[15px] text-[#000000]/65">
           Prefer to pick individual deliverables? Build a custom campaign list from our rate card.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => onNavigate('pricing')}
-            className="whitespace-nowrap shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-[11px] bg-white border border-[#111418]/15 text-[14px] font-medium text-[#111418] hover:bg-[#111418]/5 transition-colors cursor-pointer"
+            className="whitespace-nowrap shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-[11px] bg-white border border-[#000000]/15 text-[14px] font-medium text-[#000000] hover:bg-[#000000]/5 transition-colors cursor-pointer"
           >
             View Individual Rates
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

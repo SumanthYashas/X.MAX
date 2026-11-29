@@ -93,7 +93,7 @@ export function MarqueeTicker() {
     <ul
       ref={isClone ? undefined : listRef}
       aria-hidden={isClone || undefined}
-      className="flex shrink-0 items-center list-none m-0 gap-[48px] pr-[48px] text-[22px] md:gap-[64px] md:pr-[64px] md:text-[24px] lg:gap-[calc(96*var(--u))] lg:pr-[calc(96*var(--u))] lg:text-[calc(30*var(--u))] leading-none text-[#0c0e12]"
+      className="flex shrink-0 items-center list-none m-0 gap-[48px] pr-[48px] text-[22px] md:gap-[64px] md:pr-[64px] md:text-[24px] lg:gap-[calc(96*var(--u))] lg:pr-[calc(96*var(--u))] lg:text-[calc(30*var(--u))] leading-none text-[#000000]"
     >
       {TICKER_ITEMS.map((item) => (
         <li

@@ -45,16 +45,16 @@ export function ServiceRateCard({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-8 border-b border-[#111418]/10"
+        className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-8 border-b border-[#000000]/10"
       >
         <div className="max-w-2xl">
-          <p className="text-[13px] font-medium tracking-[0.04em] text-[#111418]/50 mb-3">
+          <p className="text-[13px] font-medium tracking-[0.04em] text-[#000000]/50 mb-3">
             Digital Marketing Rate Card · 2026–27
           </p>
-          <h2 className="text-[32px] md:text-[48px] font-medium tracking-[-0.025em] leading-[1.06] text-[#111418] [text-wrap:balance]">
+          <h2 className="text-[32px] md:text-[48px] font-medium tracking-[-0.025em] leading-[1.06] text-[#000000] [text-wrap:balance]">
             01. Individual Marketing &amp; Ad Deliverables
           </h2>
-          <p className="mt-3 text-[16px] md:text-[18px] leading-[1.55] text-[#111418]/70">
+          <p className="mt-3 text-[16px] md:text-[18px] leading-[1.55] text-[#000000]/70">
             Transparent starting rates for paid social creatives, reels video ads, SEO, and
             conversion funnels. Pick any combination to assemble a custom growth scope.
           </p>
@@ -92,8 +92,8 @@ export function ServiceRateCard({
             onClick={() => setActiveCategory('all')}
             className={`relative whitespace-nowrap shrink-0 px-3.5 py-2 rounded-[10px] text-[13px] md:text-[14px] font-medium transition-colors cursor-pointer ${
               activeCategory === 'all'
-                ? 'text-[#111418]'
-                : 'text-[#111418]/65 hover:text-[#111418]'
+                ? 'text-[#000000]'
+                : 'text-[#000000]/65 hover:text-[#000000]'
             }`}
           >
             {activeCategory === 'all' && (
@@ -114,8 +114,8 @@ export function ServiceRateCard({
               onClick={() => setActiveCategory(cat.id)}
               className={`relative whitespace-nowrap shrink-0 px-3.5 py-2 rounded-[10px] text-[13px] md:text-[14px] font-medium transition-colors cursor-pointer ${
                 activeCategory === cat.id
-                  ? 'text-[#111418]'
-                  : 'text-[#111418]/65 hover:text-[#111418]'
+                  ? 'text-[#000000]'
+                  : 'text-[#000000]/65 hover:text-[#000000]'
               }`}
             >
               {activeCategory === cat.id && (
@@ -132,7 +132,7 @@ export function ServiceRateCard({
 
         <div className="relative w-full lg:w-[290px] shrink-0">
           <Search
-            className="w-4 h-4 text-[#111418]/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-[#000000]/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -141,14 +141,14 @@ export function ServiceRateCard({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search marketing services..."
             aria-label="Search digital marketing services"
-            className="w-full h-[42px] pl-10 pr-9 rounded-[12px] bg-white border border-[#111418]/12 text-[14px] text-[#111418] placeholder:text-[#111418]/40 focus:outline-none focus:border-[#111418]/40 transition-colors"
+            className="w-full h-[42px] pl-10 pr-9 rounded-[12px] bg-white border border-[#000000]/12 text-[14px] text-[#000000] placeholder:text-[#000000]/40 focus:outline-none focus:border-[#000000]/40 transition-colors"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear service search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#111418]/50 hover:text-[#111418] cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#000000]/50 hover:text-[#000000] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -161,9 +161,9 @@ export function ServiceRateCard({
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-10 rounded-[20px] bg-white border border-[#111418]/10 p-12 text-center"
+          className="mt-10 rounded-[20px] bg-white border border-[#000000]/10 p-12 text-center"
         >
-          <p className="text-[16px] text-[#111418]/70">
+          <p className="text-[16px] text-[#000000]/70">
             No services match &ldquo;{query}&rdquo;.
           </p>
           <button
@@ -191,50 +191,50 @@ export function ServiceRateCard({
               {/* Left Sticky Discipline Intro */}
               <div className="lg:col-span-4 lg:pt-2">
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-[13px] font-medium text-[#ff5512] tabular-nums">
+                  <span className="font-mono text-[13px] font-medium text-[#C50022] tabular-nums">
                     {category.index}
                   </span>
-                  <h3 className="text-[22px] md:text-[26px] font-medium tracking-[-0.015em] text-[#111418]">
+                  <h3 className="text-[22px] md:text-[26px] font-medium tracking-[-0.015em] text-[#000000]">
                     {category.title}
                   </h3>
                 </div>
-                <p className="mt-2.5 text-[15px] leading-[1.55] text-[#111418]/65 max-w-sm">
+                <p className="mt-2.5 text-[15px] leading-[1.55] text-[#000000]/65 max-w-sm">
                   {category.description}
                 </p>
-                <p className="mt-3 text-[13px] text-[#111418]/45 tabular-nums">
+                <p className="mt-3 text-[13px] text-[#000000]/45 tabular-nums">
                   {category.items.length} services available
                 </p>
               </div>
 
               {/* Right Rate Card Surface */}
-              <div className="lg:col-span-8 bg-white rounded-[22px] border border-[#111418]/10 overflow-hidden">
-                <div className="grid grid-cols-12 px-4 sm:px-5 md:px-7 py-3.5 bg-[#12151b] text-white/80 text-[11px] sm:text-[12px] font-medium tracking-[0.04em] uppercase">
+              <div className="lg:col-span-8 bg-white rounded-[22px] border border-[#000000]/10 overflow-hidden">
+                <div className="grid grid-cols-12 px-4 sm:px-5 md:px-7 py-3.5 bg-[#000000] text-white/80 text-[11px] sm:text-[12px] font-medium tracking-[0.04em] uppercase">
                   <span className="col-span-5 sm:col-span-6 md:col-span-7">Service</span>
                   <span className="col-span-3 text-right">Price</span>
                   <span className="col-span-4 sm:col-span-3 md:col-span-2 text-right">Scope</span>
                 </div>
 
-                <ul className="divide-y divide-[#111418]/8">
+                <ul className="divide-y divide-[#000000]/8">
                   {category.items.map((item) => {
                     const qty = selectedServices[item.id] || 0;
                     return (
                       <li
                         key={item.id}
                         className={`grid grid-cols-12 items-center px-4 sm:px-5 md:px-7 py-4 transition-colors duration-150 ${
-                          qty > 0 ? 'bg-[#ff5512]/[0.04]' : 'hover:bg-[#f4f7fb]/70'
+                          qty > 0 ? 'bg-[#C50022]/[0.04]' : 'hover:bg-[#F5F5F5]/70'
                         }`}
                       >
                         <div className="col-span-5 sm:col-span-6 md:col-span-7 pr-2 sm:pr-3">
-                          <span className="text-[14px] sm:text-[15px] md:text-[16px] font-medium text-[#111418] leading-snug block">
+                          <span className="text-[14px] sm:text-[15px] md:text-[16px] font-medium text-[#000000] leading-snug block">
                             {item.name}
                           </span>
                         </div>
 
                         <div className="col-span-3 text-right pr-2 sm:pr-3 md:pr-5">
-                          <span className="text-[13px] sm:text-[14px] md:text-[15px] font-medium text-[#111418] tabular-nums">
+                          <span className="text-[13px] sm:text-[14px] md:text-[15px] font-medium text-[#000000] tabular-nums">
                             {formatINR(item.price)}
                             {item.onwards ? (
-                              <span className="block sm:inline text-[11px] sm:text-[13px] md:text-[15px] text-[#111418]/55 font-normal">
+                              <span className="block sm:inline text-[11px] sm:text-[13px] md:text-[15px] text-[#000000]/55 font-normal">
                                 {' '}
                                 onwards
                               </span>
@@ -249,7 +249,7 @@ export function ServiceRateCard({
                               whileTap={{ scale: 0.94 }}
                               onClick={() => onUpdateServiceQty(item.id, 1)}
                               aria-label={`Add ${item.name} to quote`}
-                              className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-[9px] border border-[#111418]/15 text-[12.5px] sm:text-[13px] font-medium text-[#111418] hover:bg-[#16191f] hover:text-white hover:border-[#16191f] transition-colors cursor-pointer"
+                              className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-[9px] border border-[#000000]/15 text-[12.5px] sm:text-[13px] font-medium text-[#000000] hover:bg-[#16191f] hover:text-white hover:border-[#16191f] transition-colors cursor-pointer"
                             >
                               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                               Add
@@ -293,15 +293,15 @@ export function ServiceRateCard({
       )}
 
       {/* Cross-Page Footer Bar */}
-      <div className="mt-14 pt-8 border-t border-[#111418]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-[15px] text-[#111418]/65">
+      <div className="mt-14 pt-8 border-t border-[#000000]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p className="text-[15px] text-[#000000]/65">
           Looking for a turnkey campaign rollout? Explore our optional digital marketing bundles.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => onNavigate('packages')}
-            className="whitespace-nowrap shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-[11px] bg-white border border-[#111418]/15 text-[14px] font-medium text-[#111418] hover:bg-[#111418]/5 transition-colors cursor-pointer"
+            className="whitespace-nowrap shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-[11px] bg-white border border-[#000000]/15 text-[14px] font-medium text-[#000000] hover:bg-[#000000]/5 transition-colors cursor-pointer"
           >
             View Bundled Packages
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

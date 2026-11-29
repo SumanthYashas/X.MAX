@@ -57,16 +57,16 @@ export function HomeDirectoryStrip({ onNavigate }: HomeDirectoryStripProps) {
       aria-label="Explore X.MAX Digital Marketing Catalogue"
       className="mx-auto max-w-[1360px] px-[20px] md:px-[60px] pb-[90px] md:pb-[130px]"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#111418]/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#000000]/10">
         <div>
-          <p className="text-[13px] font-medium tracking-[0.04em] text-[#111418]/50 mb-2">
+          <p className="text-[13px] font-medium tracking-[0.04em] text-[#000000]/50 mb-2">
             Digital Marketing Pricing Catalogue · 2026–27
           </p>
-          <h2 className="text-[28px] md:text-[40px] font-medium tracking-[-0.02em] leading-[1.08] text-[#111418]">
+          <h2 className="text-[28px] md:text-[40px] font-medium tracking-[-0.02em] leading-[1.08] text-[#000000]">
             Your Funnel Goals. Clear Pricing.
           </h2>
         </div>
-        <p className="text-[15px] text-[#111418]/65 max-w-md">
+        <p className="text-[15px] text-[#000000]/65 max-w-md">
           Pick modular performance marketing deliverables or complete omnichannel growth scopes.
         </p>
       </div>
@@ -84,22 +84,22 @@ export function HomeDirectoryStrip({ onNavigate }: HomeDirectoryStripProps) {
             onClick={() => onNavigate(card.route)}
             className={`group text-left rounded-[24px] p-7 md:p-8 flex flex-col justify-between transition-[box-shadow,background-color] duration-200 cursor-pointer ${
               card.dark
-                ? 'bg-[#12151b] text-white hover:bg-[#1a1f28]'
-                : 'bg-white border border-[#111418]/10 text-[#111418] hover:shadow-[0_18px_40px_rgba(17,20,24,0.06)]'
+                ? 'bg-[#000000] text-white hover:bg-[#1a1f28]'
+                : 'bg-white border border-[#000000]/10 text-[#000000] hover:shadow-[0_18px_40px_rgba(17,20,24,0.06)]'
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
                 <span
                   className={`font-mono text-[13px] font-medium ${
-                    card.dark ? 'text-[#ff5512]' : 'text-[#ff5512]'
+                    card.dark ? 'text-[#C50022]' : 'text-[#C50022]'
                   }`}
                 >
                   {card.index}
                 </span>
                 <ArrowUpRight
                   className={`w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                    card.dark ? 'text-white/60 group-hover:text-white' : 'text-[#111418]/45 group-hover:text-[#111418]'
+                    card.dark ? 'text-white/60 group-hover:text-white' : 'text-[#000000]/45 group-hover:text-[#000000]'
                   }`}
                   aria-hidden="true"
                 />
@@ -110,7 +110,7 @@ export function HomeDirectoryStrip({ onNavigate }: HomeDirectoryStripProps) {
               </h3>
               <p
                 className={`mt-2.5 text-[15px] leading-[1.55] ${
-                  card.dark ? 'text-white/70' : 'text-[#111418]/65'
+                  card.dark ? 'text-white/70' : 'text-[#000000]/65'
                 }`}
               >
                 {card.summary}
@@ -121,7 +121,7 @@ export function HomeDirectoryStrip({ onNavigate }: HomeDirectoryStripProps) {
               <span className="text-[14px] font-medium">{card.cta}</span>
               <span
                 className={`text-[12px] ${
-                  card.dark ? 'text-white/50' : 'text-[#111418]/45'
+                  card.dark ? 'text-white/50' : 'text-[#000000]/45'
                 }`}
               >
                 Open page

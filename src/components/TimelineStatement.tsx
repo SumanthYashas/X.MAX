@@ -46,7 +46,7 @@ const CLIPS: ClipConfig[] = [
     bgPos: '5.217% 8.312%',
     label: 'Ad Creatives',
     layerCode: 'AD_KIT_01',
-    fallbackBg: 'linear-gradient(135deg, #c6dcf9 0%, #ff5512 100%)',
+    fallbackBg: 'linear-gradient(135deg, #c6dcf9 0%, #C50022 100%)',
     cropX: 262 * K,
     cropY: ROW1_Y,
   },
@@ -82,7 +82,7 @@ const CLIPS: ClipConfig[] = [
     bgPos: '5.217% 90.04%',
     label: 'Landing Funnels',
     layerCode: 'FUNNEL_04',
-    fallbackBg: 'linear-gradient(135deg, #0b2478 0%, #ff5512 100%)',
+    fallbackBg: 'linear-gradient(135deg, #0b2478 0%, #C50022 100%)',
     cropX: 262 * K,
     cropY: ROW2_Y,
   },
@@ -94,7 +94,7 @@ const CLIPS: ClipConfig[] = [
     bgPos: '49.966% 90.04%',
     label: 'SEO & Analytics',
     layerCode: 'GROWTH_05',
-    fallbackBg: 'linear-gradient(135deg, #ff5512 0%, #fb923c 100%)',
+    fallbackBg: 'linear-gradient(135deg, #C50022 0%, #fb923c 100%)',
     cropX: 922.5 * K,
     cropY: ROW2_Y,
   },
@@ -539,7 +539,7 @@ export function TimelineStatement() {
       {/* Block 1: Interactive Adobe After Effects (Ae) CC Timeline Workspace */}
       <div className="relative z-[1] flex justify-center pt-[72px] px-[12px] pb-[20px] md:pt-[calc(150*var(--u))] md:px-[calc(68*var(--u))] md:pb-[calc(60*var(--u))]">
         <div
-          className="w-full max-w-[calc(1400*var(--u))] flex flex-col rounded-[16px] md:rounded-[calc(44*var(--u))] bg-[#12151b] border border-white/10"
+          className="w-full max-w-[calc(1400*var(--u))] flex flex-col rounded-[16px] md:rounded-[calc(44*var(--u))] bg-[#000000] border border-white/10"
           style={{
             boxShadow:
               '0 calc(40*var(--u)) calc(70*var(--u)) rgba(40,60,110,.22), 0 calc(6*var(--u)) calc(14*var(--u)) rgba(20,30,60,.18)',
@@ -791,7 +791,7 @@ export function TimelineStatement() {
                     onClick={() => setSpeed(rate)}
                     className={`px-1.5 py-0.5 rounded-[4px] transition-colors cursor-pointer ${
                       speed === rate
-                        ? 'bg-[#ff5512] text-white'
+                        ? 'bg-[#C50022] text-white'
                         : 'text-white/55 hover:text-white'
                     }`}
                   >
@@ -893,7 +893,7 @@ export function TimelineStatement() {
                     aria-pressed={soloTrack === 'V1'}
                     className={`px-1 rounded text-[7px] sm:text-[9px] font-mono font-bold cursor-pointer ${
                       soloTrack === 'V1'
-                        ? 'bg-[#ff5512] text-white'
+                        ? 'bg-[#C50022] text-white'
                         : 'bg-white/10 text-white/55 hover:text-white'
                     }`}
                   >
@@ -933,7 +933,7 @@ export function TimelineStatement() {
                     aria-pressed={soloTrack === 'V2'}
                     className={`px-1 rounded text-[7px] sm:text-[9px] font-mono font-bold cursor-pointer ${
                       soloTrack === 'V2'
-                        ? 'bg-[#ff5512] text-white'
+                        ? 'bg-[#C50022] text-white'
                         : 'bg-white/10 text-white/55 hover:text-white'
                     }`}
                   >
@@ -980,7 +980,7 @@ export function TimelineStatement() {
                     }}
                     style={{ left: `${(kf / 6) * 100}%` }}
                     className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 md:w-2.5 md:h-2.5 rotate-45 cursor-pointer transition-transform hover:scale-125 ${
-                      idx === 1 ? 'bg-[#ff5512]' : 'bg-[#60a5fa]'
+                      idx === 1 ? 'bg-[#C50022]' : 'bg-[#60a5fa]'
                     }`}
                   />
                 ))}
@@ -1056,7 +1056,7 @@ export function TimelineStatement() {
                         dimmed ? 'opacity-20 grayscale' : 'opacity-100'
                       } ${motionBlurPreview ? 'blur-[0.6px] contrast-110' : ''} ${
                         isSelected && !clipsInSentence
-                          ? 'ring-2 ring-[#3b82f6] ring-offset-2 ring-offset-[#12151b]'
+                          ? 'ring-2 ring-[#3b82f6] ring-offset-2 ring-offset-[#000000]'
                           : ''
                       }`}
                       style={{
@@ -1084,9 +1084,9 @@ export function TimelineStatement() {
             {/* Sweeping Orange Ae Playhead */}
             <div
               style={{ left: playheadLeftPct }}
-              className="pointer-events-none absolute top-[11%] bottom-[4%] z-[2] w-[1.5px] md:w-[calc(2*var(--u))] bg-[#ff5512]"
+              className="pointer-events-none absolute top-[11%] bottom-[4%] z-[2] w-[1.5px] md:w-[calc(2*var(--u))] bg-[#C50022]"
             >
-              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-[2px] whitespace-nowrap rounded-[4px] md:rounded-[calc(6*var(--u))] bg-[#ff5512] text-white font-semibold tabular-nums text-[7.5px] px-[4px] py-[2px] md:text-[calc(11*var(--u))] md:px-[calc(7*var(--u))] md:py-[calc(4*var(--u))] leading-none">
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-[2px] whitespace-nowrap rounded-[4px] md:rounded-[calc(6*var(--u))] bg-[#C50022] text-white font-semibold tabular-nums text-[7.5px] px-[4px] py-[2px] md:text-[calc(11*var(--u))] md:px-[calc(7*var(--u))] md:py-[calc(4*var(--u))] leading-none">
                 {formattedTime}
               </span>
             </div>
@@ -1130,8 +1130,8 @@ export function TimelineStatement() {
                 onClick={() => flyToFnRef.current?.(!inSentenceRef.current)}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] transition-colors cursor-pointer whitespace-nowrap ${
                   clipsInSentence
-                    ? 'bg-white text-[#12151b] font-semibold'
-                    : 'bg-[#ff5512] hover:bg-[#ff6d28] text-white font-medium'
+                    ? 'bg-white text-[#000000] font-semibold'
+                    : 'bg-[#C50022] hover:bg-[#ff6d28] text-white font-medium'
                 }`}
               >
                 <Sparkles className="w-3 h-3" aria-hidden="true" />
@@ -1146,7 +1146,7 @@ export function TimelineStatement() {
       <div className="pt-[52px] px-[20px] pb-[64px] md:pt-[76px] md:px-[40px] md:pb-[76px] lg:pt-[calc(120*var(--u))] lg:px-[calc(90*var(--u))] lg:pb-[calc(120*var(--u))]">
         <h2
           ref={sentenceRef}
-          className="mx-auto text-center font-medium text-[#111418] text-[8.4vw] leading-[1.15] tracking-[-0.012em] sm:text-[34px] md:text-[42px] md:leading-[1.12] lg:text-[calc(57.2*var(--u))] lg:leading-[1.08] md:max-w-[31.5ch]"
+          className="mx-auto text-center font-medium text-[#000000] text-[8.4vw] leading-[1.15] tracking-[-0.012em] sm:text-[34px] md:text-[42px] md:leading-[1.12] lg:text-[calc(57.2*var(--u))] lg:leading-[1.08] md:max-w-[31.5ch]"
         >
           X.MAX{' '}
           <span

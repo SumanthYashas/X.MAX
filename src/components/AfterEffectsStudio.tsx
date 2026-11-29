@@ -83,7 +83,7 @@ const COMP_PRESETS: Record<AeCompPreset, CompPresetConfig> = {
     offerBadge: 'WELCOME5 · 5% OFF CODE',
     ctaLabel: 'SHOP FULL CATALOG',
     brandHandle: '@IANANAS.STORE',
-    accent: '#ff5512',
+    accent: '#C50022',
     aspect: '9:16',
     lut: 'raw',
     animStyle: 'slide',
@@ -453,7 +453,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                 type="button"
                 onClick={() => setAspectRatio(ar.id)}
                 className={`px-2 py-0.5 rounded-[4px] font-mono text-[10px] whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                  aspectRatio === ar.id ? 'bg-[#ff5512] text-white font-semibold' : 'bg-white/5 text-white/60 hover:text-white'
+                  aspectRatio === ar.id ? 'bg-[#C50022] text-white font-semibold' : 'bg-white/5 text-white/60 hover:text-white'
                 }`}
               >
                 {ar.label}
@@ -465,7 +465,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
             <button
               type="button"
               onClick={() => setMuted((m) => !m)}
-              className={`flex items-center gap-1 cursor-pointer ${!muted ? 'text-[#ff5512]' : 'text-white/55 hover:text-white'}`}
+              className={`flex items-center gap-1 cursor-pointer ${!muted ? 'text-[#C50022]' : 'text-white/55 hover:text-white'}`}
             >
               {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
               <span className="hidden sm:inline">{muted ? 'Muted' : 'Audio ON'}</span>
@@ -582,7 +582,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                     aria-label={muted ? 'Unmute video audio' : 'Mute video audio'}
                     className="pointer-events-auto p-1.5 rounded-[5px] bg-black/60 backdrop-blur-xs text-white/85 hover:text-white cursor-pointer"
                   >
-                    {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#ff5512]" />}
+                    {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#C50022]" />}
                   </button>
                 </div>
 
@@ -747,7 +747,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                   type="button"
                   onClick={() => setSpeed(s)}
                   className={`px-1.5 py-0.5 rounded text-[10px] cursor-pointer tabular-nums ${
-                    speed === s ? 'bg-[#ff5512] text-white font-bold' : 'bg-white/5 text-white/50 hover:text-white'
+                    speed === s ? 'bg-[#C50022] text-white font-bold' : 'bg-white/5 text-white/50 hover:text-white'
                   }`}
                 >
                   {s}×
@@ -761,7 +761,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
             {[
               { key: 'cameraZoom', name: 'V1 · Footage & Cam Zoom', color: '#00f0ff', active: true },
               { key: 'vignette', name: 'FX1 · Soft Edge Vignette', color: '#9999FF', active: layers.vignette },
-              { key: 'ctaBar', name: 'V2 · Offer & CTA Endcard', color: '#ff5512', active: layers.ctaBar },
+              { key: 'ctaBar', name: 'V2 · Offer & CTA Endcard', color: '#C50022', active: layers.ctaBar },
               { key: 'audioVisualizer', name: 'A1 · Bass Spectrum Beat', color: '#10b981', active: layers.audioVisualizer },
             ].map((track) => {
               const kfs = customKeyframes[track.key] ?? [];
@@ -823,7 +823,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                     ))}
                     <span
                       style={{ left: `${Math.min(100, (aeTime / safeDur) * 100)}%` }}
-                      className="absolute inset-y-0 w-0.5 bg-[#ff5512]"
+                      className="absolute inset-y-0 w-0.5 bg-[#C50022]"
                     />
                   </div>
                   <button
@@ -921,7 +921,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                       max={130}
                       value={bgBrightness}
                       onChange={(e) => setBgBrightness(Number(e.target.value))}
-                      className="w-full accent-[#ff5512] cursor-pointer"
+                      className="w-full accent-[#C50022] cursor-pointer"
                     />
                   </div>
 
@@ -1029,7 +1029,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                       setHeadline(e.target.value.toUpperCase());
                       setLayers((prev) => ({ ...prev, kineticText: true }));
                     }}
-                    className="w-full px-3 py-2 rounded-[8px] bg-[#0c0e12] border border-white/15 text-[12.5px] text-white font-mono focus:border-[#9999FF] focus:outline-none"
+                    className="w-full px-3 py-2 rounded-[8px] bg-[#000000] border border-white/15 text-[12.5px] text-white font-mono focus:border-[#9999FF] focus:outline-none"
                   />
                 </div>
 
@@ -1046,7 +1046,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                         setOfferBadge(e.target.value.toUpperCase());
                         setLayers((prev) => ({ ...prev, offerTag: true }));
                       }}
-                      className="w-full px-2.5 py-1.5 rounded-[7px] bg-[#0c0e12] border border-white/15 text-[11px] text-white font-mono focus:border-[#9999FF] focus:outline-none"
+                      className="w-full px-2.5 py-1.5 rounded-[7px] bg-[#000000] border border-white/15 text-[11px] text-white font-mono focus:border-[#9999FF] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1061,7 +1061,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                         setCtaLabel(e.target.value.toUpperCase());
                         setLayers((prev) => ({ ...prev, ctaBar: true }));
                       }}
-                      className="w-full px-2.5 py-1.5 rounded-[7px] bg-[#0c0e12] border border-white/15 text-[11px] text-white font-mono focus:border-[#9999FF] focus:outline-none"
+                      className="w-full px-2.5 py-1.5 rounded-[7px] bg-[#000000] border border-white/15 text-[11px] text-white font-mono focus:border-[#9999FF] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1084,7 +1084,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                 <div>
                   <label className="block text-[11px] font-mono text-white/50 mb-1.5">Ad Accent Color</label>
                   <div className="flex items-center gap-2">
-                    {['#ff5512', '#9999FF', '#10b981', '#f59e0b', '#00f0ff', '#f43f5e'].map((c) => (
+                    {['#C50022', '#9999FF', '#10b981', '#f59e0b', '#00f0ff', '#f43f5e'].map((c) => (
                       <button
                         key={c}
                         type="button"
@@ -1171,7 +1171,7 @@ export function AfterEffectsStudio({ onNavigate }: AfterEffectsStudioProps) {
                 </div>
                 <div className="w-full h-1.5 bg-black/40 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#ff5512] to-[#9999FF] transition-all duration-150"
+                    className="h-full bg-gradient-to-r from-[#C50022] to-[#9999FF] transition-all duration-150"
                     style={{ width: `${renderProgress}%` }}
                   />
                 </div>

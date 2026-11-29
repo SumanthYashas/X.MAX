@@ -18,17 +18,17 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
       className="mx-auto max-w-[1360px] px-[20px] md:px-[60px] py-[80px] md:py-[110px]"
     >
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#111418]/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#000000]/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111418] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
-            <span className="text-[#ff5512] font-bold">06</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#000000] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
+            <span className="text-[#C50022] font-bold">06</span>
             <span>PRICING</span>
           </div>
-          <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#111418]">
+          <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#000000]">
             Modular marketing pricing and turnkey growth bundles.
           </h2>
         </div>
-        <p className="text-[15px] md:text-[16px] text-[#111418]/65 max-w-md leading-relaxed">
+        <p className="text-[15px] md:text-[16px] text-[#000000]/65 max-w-md leading-relaxed">
           Choose standalone performance marketing tasks starting at ₹300 or structured campaign launch bundles with clear deliverables.
         </p>
       </div>
@@ -36,13 +36,13 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
       {/* Two Pricing Models Overview */}
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Side: Modular Starting Price Pillars */}
-        <div className="lg:col-span-5 rounded-[24px] bg-[#12151b] text-white p-7 sm:p-8 flex flex-col justify-between border border-white/10">
+        <div className="lg:col-span-5 rounded-[24px] bg-[#000000] text-white p-7 sm:p-8 flex flex-col justify-between border border-white/10">
           <div>
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#ff5512]">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#C50022]">
                 MODEL A · A LA CARTE
               </span>
-              <Tag className="w-4 h-4 text-[#ff5512]" aria-hidden="true" />
+              <Tag className="w-4 h-4 text-[#C50022]" aria-hidden="true" />
             </div>
 
             <h3 className="mt-3 text-[24px] sm:text-[28px] font-medium tracking-[-0.015em]">
@@ -67,7 +67,7 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
                 >
                   <span className="text-white/85 font-sans font-medium">{row.domain}</span>
                   <div className="text-right">
-                    <span className="text-[#ff5512] font-semibold">From {row.start}</span>
+                    <span className="text-[#C50022] font-semibold">From {row.start}</span>
                     <span className="text-white/40 text-[11px] block">{row.unit}</span>
                   </div>
                 </div>
@@ -80,7 +80,7 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
             <button
               type="button"
               onClick={() => onNavigate('pricing')}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white hover:text-[#ff5512] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white hover:text-[#C50022] transition-colors cursor-pointer"
             >
               Browse Rate Card
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -92,17 +92,17 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
         <div className="lg:col-span-7 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between px-2">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#ff5512]">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#C50022]">
                 MODEL B · TURNKEY SCOPES
               </span>
-              <h3 className="text-[20px] sm:text-[22px] font-medium text-[#111418] tracking-[-0.01em]">
+              <h3 className="text-[20px] sm:text-[22px] font-medium text-[#000000] tracking-[-0.01em]">
                 One-Time Project Packages
               </h3>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('packages')}
-              className="text-[13px] font-medium text-[#ff5512] hover:underline cursor-pointer"
+              className="text-[13px] font-medium text-[#C50022] hover:underline cursor-pointer"
             >
               View all 5 bundles →
             </button>
@@ -114,13 +114,13 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
                 key={pkg.id}
                 className={`rounded-[20px] p-5 flex flex-col justify-between transition-all duration-200 ${
                   pkg.featured
-                    ? 'bg-[#12151b] text-white border-2 border-[#ff5512] shadow-[0_12px_30px_rgba(255,85,18,0.14)]'
-                    : 'bg-white text-[#111418] border border-[#111418]/10 hover:border-[#111418]/25'
+                    ? 'bg-[#000000] text-white border-2 border-[#C50022] shadow-[0_12px_30px_rgba(255,85,18,0.14)]'
+                    : 'bg-white text-[#000000] border border-[#000000]/10 hover:border-[#000000]/25'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-1 mb-2">
-                    <span className="font-mono text-[11px] uppercase text-[#ff5512] font-semibold">
+                    <span className="font-mono text-[11px] uppercase text-[#C50022] font-semibold">
                       {pkg.featured ? '★ Most Popular' : 'Turnkey'}
                     </span>
                   </div>
@@ -128,12 +128,12 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
                   <h4 className="text-[17px] font-medium tracking-tight leading-snug">
                     {pkg.name}
                   </h4>
-                  <p className="mt-2 text-[22px] font-semibold font-mono tracking-tight text-[#ff5512]">
+                  <p className="mt-2 text-[22px] font-semibold font-mono tracking-tight text-[#C50022]">
                     {formatINR(pkg.price)}
                   </p>
                   <p
                     className={`mt-1 text-[12px] leading-tight ${
-                      pkg.featured ? 'text-white/60' : 'text-[#111418]/60'
+                      pkg.featured ? 'text-white/60' : 'text-[#000000]/60'
                     }`}
                   >
                     {pkg.audience}
@@ -142,7 +142,7 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
                   <ul className="mt-4 space-y-1.5 pt-3 border-t border-current/10 text-[12px]">
                     {pkg.deliverables.slice(0, 3).map((d) => (
                       <li key={d} className="flex items-start gap-1.5">
-                        <Check className="w-3 h-3 text-[#ff5512] shrink-0 mt-0.5" aria-hidden="true" />
+                        <Check className="w-3 h-3 text-[#C50022] shrink-0 mt-0.5" aria-hidden="true" />
                         <span className="line-clamp-2">{d}</span>
                       </li>
                     ))}
@@ -158,8 +158,8 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
                     }}
                     className={`w-full py-2 rounded-[9px] text-[12.5px] font-medium transition-colors cursor-pointer text-center ${
                       pkg.featured
-                        ? 'bg-[#ff5512] text-white hover:bg-[#e5490b]'
-                        : 'bg-[#111418] text-white hover:bg-[#2b3140]'
+                        ? 'bg-[#C50022] text-white hover:bg-[#A3001C]'
+                        : 'bg-[#000000] text-white hover:bg-[#2b3140]'
                     }`}
                   >
                     Select Package
@@ -170,14 +170,14 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
           </div>
 
           {/* Quick quote action banner */}
-          <div className="rounded-[20px] bg-[#f0f4fa] border border-[#111418]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-[20px] bg-[#f0f4fa] border border-[#000000]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full bg-[#111418] text-white flex items-center justify-center shrink-0">
-                <Sparkles className="w-4 h-4 text-[#ff5512]" aria-hidden="true" />
+              <span className="w-10 h-10 rounded-full bg-[#000000] text-white flex items-center justify-center shrink-0">
+                <Sparkles className="w-4 h-4 text-[#C50022]" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[14px] font-medium text-[#111418]">Need a tailored custom scope?</p>
-                <p className="text-[12.5px] text-[#111418]/65">
+                <p className="text-[14px] font-medium text-[#000000]">Need a tailored custom scope?</p>
+                <p className="text-[12.5px] text-[#000000]/65">
                   Combine individual services or custom deliverables to receive an instant estimate.
                 </p>
               </div>
@@ -185,7 +185,7 @@ export function PricingSection({ onNavigate, onSelectPackage }: PricingSectionPr
             <button
               type="button"
               onClick={() => onNavigate('quote')}
-              className="shrink-0 h-[40px] px-4 rounded-[10px] bg-[#ff5512] text-white text-[13px] font-medium hover:bg-[#e5490b] transition-colors cursor-pointer text-center"
+              className="shrink-0 h-[40px] px-4 rounded-[10px] bg-[#C50022] text-white text-[13px] font-medium hover:bg-[#A3001C] transition-colors cursor-pointer text-center"
             >
               Open Quote Builder →
             </button>

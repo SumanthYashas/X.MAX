@@ -54,17 +54,17 @@ export function WhyXmaxSection({ onNavigate }: WhyXmaxSectionProps) {
       className="mx-auto max-w-[1360px] px-[20px] md:px-[60px] py-[80px] md:py-[110px]"
     >
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#111418]/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#000000]/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111418] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
-            <span className="text-[#ff5512] font-bold">05</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#000000] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
+            <span className="text-[#C50022] font-bold">05</span>
             <span>WHY X.MAX</span>
           </div>
-          <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#111418]">
+          <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#000000]">
             Performance creative, paid acquisition, and conversion engineering.
           </h2>
         </div>
-        <p className="text-[15px] md:text-[16px] text-[#111418]/65 max-w-md leading-relaxed">
+        <p className="text-[15px] md:text-[16px] text-[#000000]/65 max-w-md leading-relaxed">
           Modern digital marketing demands scroll-stopping creative paired with disciplined attribution. Here is why growth brands choose X.MAX.
         </p>
       </div>
@@ -82,20 +82,20 @@ export function WhyXmaxSection({ onNavigate }: WhyXmaxSectionProps) {
               transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
               className={`rounded-[24px] p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 ${
                 idx === 0
-                  ? 'bg-[#12151b] text-white border border-white/10'
-                  : 'bg-white text-[#111418] border border-[#111418]/10 hover:shadow-[0_16px_40px_rgba(17,20,24,0.05)]'
+                  ? 'bg-[#000000] text-white border border-white/10'
+                  : 'bg-white text-[#000000] border border-[#000000]/10 hover:shadow-[0_16px_40px_rgba(17,20,24,0.05)]'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <span
                     className={`inline-flex items-center justify-center w-10 h-10 rounded-[12px] ${
-                      idx === 0 ? 'bg-white/10 text-[#ff5512]' : 'bg-[#111418]/5 text-[#ff5512]'
+                      idx === 0 ? 'bg-white/10 text-[#C50022]' : 'bg-[#000000]/5 text-[#C50022]'
                     }`}
                   >
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-[12px] font-semibold text-[#ff5512]">
+                  <span className="font-mono text-[12px] font-semibold text-[#C50022]">
                     {adv.num}
                   </span>
                 </div>
@@ -105,7 +105,7 @@ export function WhyXmaxSection({ onNavigate }: WhyXmaxSectionProps) {
                 </h3>
                 <p
                   className={`mt-2.5 text-[14px] leading-[1.6] ${
-                    idx === 0 ? 'text-white/70' : 'text-[#111418]/65'
+                    idx === 0 ? 'text-white/70' : 'text-[#000000]/65'
                   }`}
                 >
                   {adv.summary}
@@ -126,32 +126,32 @@ export function WhyXmaxSection({ onNavigate }: WhyXmaxSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-[24px] p-6 sm:p-7 flex flex-col justify-between bg-[#f0f4fa] border border-[#111418]/10"
+          className="rounded-[24px] p-6 sm:p-7 flex flex-col justify-between bg-[#f0f4fa] border border-[#000000]/10"
         >
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[#ff5512] font-semibold block mb-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#C50022] font-semibold block mb-2">
               OUR PROMISE
             </span>
-            <h3 className="text-[20px] sm:text-[22px] font-medium tracking-tight text-[#111418]">
+            <h3 className="text-[20px] sm:text-[22px] font-medium tracking-tight text-[#000000]">
               Ideas Into Impact.
             </h3>
-            <p className="mt-2 text-[14px] text-[#111418]/70 leading-relaxed">
+            <p className="mt-2 text-[14px] text-[#000000]/70 leading-relaxed">
               We stand behind our commitments: transparent milestone billing, professional file handoffs, and honest communication.
             </p>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#111418]/10 flex items-center justify-between">
+          <div className="mt-6 pt-4 border-t border-[#000000]/10 flex items-center justify-between">
             <button
               type="button"
               onClick={() => onNavigate('quote')}
-              className="text-[13px] font-medium text-[#ff5512] hover:underline cursor-pointer"
+              className="text-[13px] font-medium text-[#C50022] hover:underline cursor-pointer"
             >
               Start a Project Scope →
             </button>
             <button
               type="button"
               onClick={() => onNavigate('terms')}
-              className="text-[12px] text-[#111418]/50 hover:text-[#111418] cursor-pointer"
+              className="text-[12px] text-[#000000]/50 hover:text-[#000000] cursor-pointer"
             >
               Read Terms
             </button>

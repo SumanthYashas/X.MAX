@@ -85,8 +85,8 @@ const ACCENTS: Record<
 > = {
   orange: {
     label: 'X.MAX Orange',
-    hex: '#ff5512',
-    swatchClass: 'bg-[#ff5512]',
+    hex: '#C50022',
+    swatchClass: 'bg-[#C50022]',
     filterClass: 'contrast-[1.06] saturate-[1.06]',
   },
   crimson: {
@@ -610,8 +610,8 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
     }
 
     if (posterLayers.editorialCopy) {
-      const topInk = activePreset.topDark ? '#ffffff' : '#111418';
-      const bottomInk = activePreset.bottomDark ? '#ffffff' : '#111418';
+      const topInk = activePreset.topDark ? '#ffffff' : '#000000';
+      const bottomInk = activePreset.bottomDark ? '#ffffff' : '#000000';
       const pad = 54;
 
       ctx.textAlign = 'left';
@@ -675,7 +675,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
     }
 
     if (layoutLayers.copyLayer) {
-      ctx.fillStyle = '#111418';
+      ctx.fillStyle = '#000000';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
       if (layoutPreset === 'spread') {
@@ -683,14 +683,14 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
         ctx.fillStyle = activeAccent.hex;
         ctx.fillText((layoutTag || '01 · BOTANICAL FORMULATION').toUpperCase(), 72, 72);
         ctx.font = '600 84px "Inter Tight", sans-serif';
-        ctx.fillStyle = '#111418';
+        ctx.fillStyle = '#000000';
         ctx.fillText(layoutHeading || 'Aurum Rituals.', 72, height * 0.42, width * 0.4);
       } else if (layoutPreset === 'poster') {
         ctx.font = '500 22px monospace';
         ctx.fillStyle = activeAccent.hex;
         ctx.fillText((layoutTag || 'VOL. 04').toUpperCase(), 80, 78);
         ctx.font = '600 68px "Inter Tight", sans-serif';
-        ctx.fillStyle = '#111418';
+        ctx.fillStyle = '#000000';
         ctx.fillText(layoutHeading || 'Stone & Amber', 80, height - 135, width - 220);
       } else {
         const leftX = width * 0.65;
@@ -698,7 +698,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
         ctx.fillStyle = activeAccent.hex;
         ctx.fillText((layoutTag || 'OFFER · FLAT 20%').toUpperCase(), leftX, 88);
         ctx.font = '600 54px "Inter Tight", sans-serif';
-        ctx.fillStyle = '#111418';
+        ctx.fillStyle = '#000000';
         ctx.fillText(layoutHeading || 'Retargeting Carousel Ad', leftX, 140, width * 0.3);
       }
     }
@@ -1540,17 +1540,17 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
     >
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Section Header: 03 OUR WORK */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-8 border-b border-[#111418]/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-8 border-b border-[#000000]/10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111418] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
-              <span className="text-[#ff5512] font-bold">03</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#000000] text-white text-[12px] font-mono tracking-wider uppercase mb-3">
+              <span className="text-[#C50022] font-bold">03</span>
               <span>OUR WORK</span>
             </div>
-            <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#111418]">
+            <h2 className="text-[32px] sm:text-[42px] md:text-[50px] font-medium tracking-[-0.025em] leading-[1.04] text-[#000000]">
               Performance ad creatives, paid social campaigns, and conversion funnels.
             </h2>
           </div>
-          <p className="text-[15px] md:text-[16px] text-[#111418]/65 max-w-md leading-relaxed">
+          <p className="text-[15px] md:text-[16px] text-[#000000]/65 max-w-md leading-relaxed">
             Live interactive digital marketing studio: edit direct-response ad hooks, social campaign grids, and Meta/Google ad formats in real time.
           </p>
         </div>
@@ -1560,7 +1560,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden bg-[#12151b] text-white rounded-[20px] sm:rounded-[26px] md:rounded-[34px] lg:rounded-[calc(44*var(--u))] p-4 sm:p-6 md:p-8"
+          className="relative overflow-hidden bg-[#000000] text-white rounded-[20px] sm:rounded-[26px] md:rounded-[34px] lg:rounded-[calc(44*var(--u))] p-4 sm:p-6 md:p-8"
           style={{
             boxShadow:
               '0 40px 70px rgba(40,60,110,.22), 0 6px 14px rgba(20,30,60,.18)',
@@ -1587,7 +1587,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                     aria-selected={active}
                     onClick={() => switchMode(id)}
                     className={`relative whitespace-nowrap shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-[9px] text-[13px] sm:text-[13.5px] font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                      active ? 'text-[#12151b]' : 'text-white/70 hover:text-white'
+                      active ? 'text-[#000000]' : 'text-white/70 hover:text-white'
                     }`}
                   >
                     {active && (
@@ -1609,7 +1609,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
               {mode === 'poster' && (
                 <>
                   <span>Ps · {activePreset.docName}</span>
-                  <span className="text-[#ff5512]">
+                  <span className="text-[#C50022]">
                     {zoomPct}% · {FILTER_FX[filterFx].label} · 1080×1350
                   </span>
                 </>
@@ -1617,7 +1617,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
               {mode === 'layout' && (
                 <>
                   <span>Ps · {activeLayoutMeta.docName}</span>
-                  <span className="text-[#ff5512]">
+                  <span className="text-[#C50022]">
                     {zoomPct}% · {FILTER_FX[filterFx].label} · {activeLayoutMeta.dims}
                   </span>
                 </>
@@ -1625,7 +1625,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
               {mode === 'campaign' && (
                 <>
                   <span>Ps · {activeAdMeta.docName}</span>
-                  <span className="text-[#ff5512]">
+                  <span className="text-[#C50022]">
                     {zoomPct}% · {FILTER_FX[filterFx].label} · {activeAdMeta.channel}
                   </span>
                 </>
@@ -1709,7 +1709,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                         {/* Left Column Editorial Typography Stack */}
                         {posterLayers.editorialCopy && (
                           <div className="relative z-10 h-full w-[64%] p-3.5 sm:p-4 flex flex-col justify-between">
-                            <div className={activePreset.topDark ? 'text-white' : 'text-[#111418]'}>
+                            <div className={activePreset.topDark ? 'text-white' : 'text-[#000000]'}>
                               <p className="font-archivo uppercase text-[15px] sm:text-[18px] leading-[0.95] tracking-[-0.03em] drop-shadow-sm">
                                 {kickerTop || 'NEW'}
                               </p>
@@ -1723,7 +1723,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
 
                             <div
                               className={`space-y-1.5 sm:space-y-2 ${
-                                activePreset.bottomDark ? 'text-white' : 'text-[#111418]'
+                                activePreset.bottomDark ? 'text-white' : 'text-[#000000]'
                               }`}
                             >
                               <div className="font-inter-tight font-light text-[14px] sm:text-[17px] leading-[1.05] tracking-[-0.02em] uppercase">
@@ -1746,7 +1746,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                                 className={`text-[7.5px] sm:text-[8.5px] font-bold uppercase leading-[1.2] tracking-[0.02em] max-w-[20ch] ${
                                   activePreset.bottomDark
                                     ? 'text-white/85'
-                                    : 'text-[#111418]/80'
+                                    : 'text-[#000000]/80'
                                 }`}
                               >
                                 {activePreset.caption}
@@ -1795,7 +1795,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-[13px] font-medium text-white">
-                          <Layers className="w-4 h-4 text-[#ff5512]" aria-hidden="true" />
+                          <Layers className="w-4 h-4 text-[#C50022]" aria-hidden="true" />
                           <span>Ad Creative Properties</span>
                         </div>
                         <button
@@ -1824,7 +1824,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                                 onClick={() => applyPreset(id)}
                                 className={`px-2 py-2 rounded-[9px] text-[12px] font-medium text-center transition-colors cursor-pointer truncate ${
                                   active
-                                    ? 'bg-[#ff5512] text-white'
+                                    ? 'bg-[#C50022] text-white'
                                     : 'bg-white/[0.06] text-white/75 hover:bg-white/[0.1] hover:text-white'
                                 }`}
                               >
@@ -1852,7 +1852,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                               setVerticalTitle(e.target.value.toUpperCase().slice(0, 12))
                             }
                             placeholder="VELOCITY"
-                            className="w-full h-[36px] px-3 rounded-[9px] bg-[#0e1015] border border-white/12 text-[13px] font-medium text-white tracking-[0.03em] focus:outline-none focus:border-[#ff5512] transition-colors"
+                            className="w-full h-[36px] px-3 rounded-[9px] bg-[#0e1015] border border-white/12 text-[13px] font-medium text-white tracking-[0.03em] focus:outline-none focus:border-[#C50022] transition-colors"
                           />
                           <div className="mt-1.5 grid grid-cols-4 gap-1">
                             {QUICK_POSTER_NAMES.map((presetWord) => (
@@ -1862,7 +1862,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                                 onClick={() => setVerticalTitle(presetWord)}
                                 className={`py-1 rounded-[6px] text-[10.5px] font-mono transition-colors cursor-pointer truncate ${
                                   verticalTitle === presetWord
-                                    ? 'bg-white text-[#12151b] font-semibold'
+                                    ? 'bg-white text-[#000000] font-semibold'
                                     : 'bg-white/[0.05] text-white/60 hover:text-white'
                                 }`}
                               >
@@ -1888,7 +1888,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                                 setKickerTop(e.target.value.toUpperCase().slice(0, 14))
                               }
                               placeholder="NEW"
-                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#ff5512] transition-colors"
+                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#C50022] transition-colors"
                             />
                           </div>
                           <div>
@@ -1906,7 +1906,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                                 setKickerBottom(e.target.value.toUpperCase().slice(0, 16))
                               }
                               placeholder="COLLECTION"
-                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#ff5512] transition-colors"
+                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#C50022] transition-colors"
                             />
                           </div>
                         </div>
@@ -1927,7 +1927,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                                 setMottoHighlight(e.target.value.toUpperCase().slice(0, 14))
                               }
                               placeholder="GO FIRST."
-                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#ff5512] transition-colors"
+                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#C50022] transition-colors"
                             />
                           </div>
                           <div>
@@ -1943,7 +1943,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                               value={posterYear}
                               onChange={(e) => setPosterYear(e.target.value.slice(0, 8))}
                               placeholder="2026"
-                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] font-mono tabular-nums text-white focus:outline-none focus:border-[#ff5512] transition-colors"
+                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] font-mono tabular-nums text-white focus:outline-none focus:border-[#C50022] transition-colors"
                             />
                           </div>
                         </div>
@@ -2006,7 +2006,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                               <span className="flex items-center gap-2">
                                 <Eye
                                   className={`w-3.5 h-3.5 ${
-                                    enabled ? 'text-[#ff5512]' : 'text-white/25'
+                                    enabled ? 'text-[#C50022]' : 'text-white/25'
                                   }`}
                                   aria-hidden="true"
                                 />
@@ -2026,7 +2026,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                       <button
                         type="button"
                         onClick={() => onNavigate('pricing')}
-                        className="text-white hover:text-[#ff5512] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                        className="text-white hover:text-[#C50022] font-medium transition-colors cursor-pointer whitespace-nowrap"
                       >
                         From ₹500 →
                       </button>
@@ -2046,7 +2046,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                 >
                   {renderPhotoshopStage(
                     <div
-                      className={`relative bg-[#ebe6de] text-[#111418] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-all duration-300 ${
+                      className={`relative bg-[#ebe6de] text-[#000000] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-all duration-300 ${
                         layoutPreset === 'spread'
                           ? 'w-[280px] sm:w-[440px] md:w-[500px] aspect-[16/10]'
                           : layoutPreset === 'poster'
@@ -2066,14 +2066,14 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                                   {layoutTag || '01 · Botanical Formulation'}
                                 </div>
                                 <div>
-                                  <h3 className="text-[18px] sm:text-[24px] font-medium tracking-[-0.03em] leading-[1.0] text-[#111418]">
+                                  <h3 className="text-[18px] sm:text-[24px] font-medium tracking-[-0.03em] leading-[1.0] text-[#000000]">
                                     {layoutHeading || 'Unlock 30% Off.'}
                                   </h3>
-                                  <p className="mt-1.5 sm:mt-2.5 text-[9.5px] sm:text-[11px] leading-[1.4] text-[#111418]/70 max-w-[24ch]">
+                                  <p className="mt-1.5 sm:mt-2.5 text-[9.5px] sm:text-[11px] leading-[1.4] text-[#000000]/70 max-w-[24ch]">
                                     High-converting lead magnets and email capture assets engineered to maximize paid traffic ROI.
                                   </p>
                                 </div>
-                                <div className="flex items-center justify-between text-[8.5px] sm:text-[9.5px] font-mono text-[#111418]/50 pt-2 border-t border-black/10">
+                                <div className="flex items-center justify-between text-[8.5px] sm:text-[9.5px] font-mono text-[#000000]/50 pt-2 border-t border-black/10">
                                   <span>CRO Grid</span>
                                   <span>Lead Funnel</span>
                                 </div>
@@ -2101,7 +2101,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                       ) : layoutPreset === 'poster' ? (
                         <div className="relative h-full flex flex-col justify-between p-3.5 sm:p-4">
                           {layoutLayers.copyLayer && (
-                            <div className="relative z-10 flex items-center justify-between text-[8.5px] font-mono uppercase tracking-[0.08em] text-[#111418]/80">
+                            <div className="relative z-10 flex items-center justify-between text-[8.5px] font-mono uppercase tracking-[0.08em] text-[#000000]/80">
                               <span className="truncate">{layoutTag || 'Stage 02'}</span>
                               <span style={{ color: activeAccent.hex }}>Retargeting</span>
                             </div>
@@ -2166,7 +2166,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                                     {layoutHeading || 'Glow Serum 4.6× ROAS'}
                                   </h3>
                                 </div>
-                                <div className="space-y-1 text-[8.5px] sm:text-[10px] font-mono text-[#111418]/70 border-t border-black/10 pt-2">
+                                <div className="space-y-1 text-[8.5px] sm:text-[10px] font-mono text-[#000000]/70 border-t border-black/10 pt-2">
                                   <div className="flex justify-between">
                                     <span>Channel</span>
                                     <span>Display + Shopping</span>
@@ -2220,7 +2220,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-[13px] font-medium text-white">
-                          <Grid3X3 className="w-4 h-4 text-[#ff5512]" aria-hidden="true" />
+                          <Grid3X3 className="w-4 h-4 text-[#C50022]" aria-hidden="true" />
                           <span>Layout Properties</span>
                         </div>
                         <button
@@ -2249,7 +2249,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                                 onClick={() => applyLayoutPreset(optKey)}
                                 className={`w-full flex items-center justify-between px-3 py-2 rounded-[9px] text-left transition-colors cursor-pointer ${
                                   selected
-                                    ? 'bg-[#ff5512] text-white'
+                                    ? 'bg-[#C50022] text-white'
                                     : 'bg-white/[0.06] text-white/75 hover:bg-white/[0.1]'
                                 }`}
                               >
@@ -2282,7 +2282,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                             value={layoutHeading}
                             onChange={(e) => setLayoutHeading(e.target.value.slice(0, 28))}
                             placeholder="Unlock 30% Off."
-                            className="w-full h-[36px] px-3 rounded-[9px] bg-[#0e1015] border border-white/12 text-[13px] font-medium text-white focus:outline-none focus:border-[#ff5512] transition-colors"
+                            className="w-full h-[36px] px-3 rounded-[9px] bg-[#0e1015] border border-white/12 text-[13px] font-medium text-white focus:outline-none focus:border-[#C50022] transition-colors"
                           />
                         </div>
                         <div>
@@ -2298,7 +2298,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                             value={layoutTag}
                             onChange={(e) => setLayoutTag(e.target.value.slice(0, 28))}
                             placeholder="01 · Lead-Gen Funnel Offer"
-                            className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#ff5512] transition-colors"
+                            className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#C50022] transition-colors"
                           />
                         </div>
                       </div>
@@ -2347,7 +2347,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                           <span className="flex items-center gap-2">
                             <Eye
                               className={`w-3.5 h-3.5 ${
-                                showGuides ? 'text-[#ff5512]' : 'text-white/25'
+                                showGuides ? 'text-[#C50022]' : 'text-white/25'
                               }`}
                               aria-hidden="true"
                             />
@@ -2372,7 +2372,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                           <span className="flex items-center gap-2">
                             <Eye
                               className={`w-3.5 h-3.5 ${
-                                layoutLayers.copyLayer ? 'text-[#ff5512]' : 'text-white/25'
+                                layoutLayers.copyLayer ? 'text-[#C50022]' : 'text-white/25'
                               }`}
                               aria-hidden="true"
                             />
@@ -2390,7 +2390,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                       <button
                         type="button"
                         onClick={() => onNavigate('pricing')}
-                        className="text-white hover:text-[#ff5512] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                        className="text-white hover:text-[#C50022] font-medium transition-colors cursor-pointer whitespace-nowrap"
                       >
                         View Ad Rates →
                       </button>
@@ -2508,7 +2508,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-[13px] font-medium text-white">
-                          <Megaphone className="w-4 h-4 text-[#ff5512]" aria-hidden="true" />
+                          <Megaphone className="w-4 h-4 text-[#C50022]" aria-hidden="true" />
                           <span>Ad Placement &amp; Copy</span>
                         </div>
                         <button
@@ -2534,7 +2534,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                               onClick={() => setAdFormat(key)}
                               className={`py-2 px-2 rounded-[9px] text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                                 adFormat === key
-                                  ? 'bg-[#ff5512] text-white'
+                                  ? 'bg-[#C50022] text-white'
                                   : 'bg-white/[0.06] text-white/70 hover:text-white'
                               }`}
                             >
@@ -2556,7 +2556,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                               onClick={() => applyAdCopyVariant(key)}
                               className={`px-2 py-2 rounded-[8px] text-[11px] font-medium text-center transition-colors cursor-pointer truncate ${
                                 adCopyVariant === key
-                                  ? 'bg-white text-[#12151b] font-semibold'
+                                  ? 'bg-white text-[#000000] font-semibold'
                                   : 'bg-white/[0.05] text-white/70 hover:text-white'
                               }`}
                             >
@@ -2581,7 +2581,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                             value={adHeadline}
                             onChange={(e) => setAdHeadline(e.target.value.slice(0, 38))}
                             placeholder="Engineered for Night Miles."
-                            className="w-full h-[36px] px-3 rounded-[9px] bg-[#0e1015] border border-white/12 text-[13px] font-medium text-white focus:outline-none focus:border-[#ff5512] transition-colors"
+                            className="w-full h-[36px] px-3 rounded-[9px] bg-[#0e1015] border border-white/12 text-[13px] font-medium text-white focus:outline-none focus:border-[#C50022] transition-colors"
                           />
                         </div>
 
@@ -2599,7 +2599,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                               value={adSubline}
                               onChange={(e) => setAdSubline(e.target.value.slice(0, 48))}
                               placeholder="Zero-drag carbon plate"
-                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#ff5512] transition-colors"
+                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#C50022] transition-colors"
                             />
                           </div>
                           <div>
@@ -2615,7 +2615,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                               value={adCta}
                               onChange={(e) => setAdCta(e.target.value.slice(0, 14))}
                               placeholder="Shop Drop"
-                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#ff5512] transition-colors"
+                              className="w-full h-[34px] px-2.5 rounded-[8px] bg-[#0e1015] border border-white/12 text-[12px] text-white focus:outline-none focus:border-[#C50022] transition-colors"
                             />
                           </div>
                         </div>
@@ -2665,7 +2665,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                           <span className="flex items-center gap-2">
                             <Eye
                               className={`w-3.5 h-3.5 ${
-                                showSafeZones ? 'text-[#ff5512]' : 'text-white/25'
+                                showSafeZones ? 'text-[#C50022]' : 'text-white/25'
                               }`}
                               aria-hidden="true"
                             />
@@ -2690,7 +2690,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                           <span className="flex items-center gap-2">
                             <Eye
                               className={`w-3.5 h-3.5 ${
-                                campaignLayers.copyStack ? 'text-[#ff5512]' : 'text-white/25'
+                                campaignLayers.copyStack ? 'text-[#C50022]' : 'text-white/25'
                               }`}
                               aria-hidden="true"
                             />
@@ -2708,7 +2708,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
                       <button
                         type="button"
                         onClick={() => onNavigate('quote')}
-                        className="text-white hover:text-[#ff5512] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                        className="text-white hover:text-[#C50022] font-medium transition-colors cursor-pointer whitespace-nowrap"
                       >
                         Build Campaign Quote →
                       </button>
@@ -2723,10 +2723,10 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
         {/* Clean Statement Anchor below the Studio Panel */}
         <div className="mt-10 md:mt-14 flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-medium tracking-[0.04em] text-[#111418]/50 mb-2">
+            <p className="text-[13px] font-medium tracking-[0.04em] text-[#000000]/50 mb-2">
               Campaign Production · Social Ads, Funnels &amp; Paid Media
             </p>
-            <h2 className="text-[26px] sm:text-[32px] md:text-[38px] font-medium tracking-[-0.025em] leading-[1.1] text-[#111418] [text-wrap:balance]">
+            <h2 className="text-[26px] sm:text-[32px] md:text-[38px] font-medium tracking-[-0.025em] leading-[1.1] text-[#000000] [text-wrap:balance]">
               Craft scroll-stopping ad creatives, conversion layouts, and paid campaigns built to convert.
             </h2>
           </div>
@@ -2735,7 +2735,7 @@ export function StudioProductionShowcase({ onNavigate }: StudioProductionShowcas
             <button
               type="button"
               onClick={() => onNavigate('pricing')}
-              className="whitespace-nowrap shrink-0 h-[44px] px-5 rounded-[12px] bg-white border border-[#111418]/14 text-[14px] font-medium text-[#111418] hover:bg-[#111418]/5 transition-colors cursor-pointer"
+              className="whitespace-nowrap shrink-0 h-[44px] px-5 rounded-[12px] bg-white border border-[#000000]/14 text-[14px] font-medium text-[#000000] hover:bg-[#000000]/5 transition-colors cursor-pointer"
             >
               View Service Rates
             </button>

@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Butterly — Not Just Butter Cookies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Kaushan+Script&family=Sour+Gummy:wght@900&display=swap"
+    rel="stylesheet"
+  />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <style>
+    :root {
+      --cobalt: #1F5FE0;
+      --cobalt-deep: #133DA0;
+      --cobalt-glow: #3E7EF7;
+      --cream: #FFF8E7;
+      --gold: #F8C948;
+      --ink: #0F2357;
+      --u: min(calc(100vw / 1440), calc(100vh / 900));
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      background: var(--cobalt);
+      color: #ffffff;
+      font-family: "DM Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Cobalt Glow & Vignette Backdrop */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(74, 137, 255, 0.72) 0%, rgba(31, 95, 224, 0.92) 48%, #103285 100%);
+    }
+
+    #tin-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Header Nav */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 20px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .brand-script {
+      font-family: "Kaushan Script", cursive;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 0 3px 14px rgba(10, 26, 77, 0.35);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+    .nav-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 35, 87, 0.32);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+    .nav-pill.cream {
+      background: var(--cream);
+      color: var(--ink);
+      border-color: var(--cream);
+    }
+
+    /* Curved SVG Ticker Ribbon */
+    .curved-ribbon-wrap {
+      position: absolute;
+      top: 66px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .curved-ribbon-svg {
+      width: 100%;
+      height: 130px;
+      display: block;
+    }
+    .ribbon-text {
+      font-family: "DM Sans", sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      fill: var(--cobalt);
+      letter-spacing: 0.01em;
+    }
+
+    main {
+      position: relative;
+      z-index: 6;
+    }
+
+    section {
+      position: relative;
+      width: 100%;
+    }
+
+    /* SECTION 1: HERO */
+    .sec-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 155px 48px 54px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      max-width: 1320px;
+      width: 100%;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 8;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-family: "Kaushan Script", cursive;
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .hero-h1 {
+      font-family: "Sour Gummy", cursive, sans-serif;
+      font-weight: 900;
+      font-size: clamp(54px, 7.2vw, 108px);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 12px 32px rgba(10, 26, 77, 0.3);
+    }
+    .hero-h1 span {
+      display: block;
+    }
+    .hero-sub {
+      margin-top: 20px;
+      max-width: 38ch;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-cta-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-discover {
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(10, 26, 77, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .btn-discover:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Interactive 3D Tin Orbit Turntable Ring in Hero Right */
+    .tin-orbit-stage {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+    }
+    .orbit-controls {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .orbit-ellipse {
+      width: 260px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 255, 255, 0.45);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+      background: rgba(15, 35, 87, 0.14);
+    }
+    .orbit-ellipse:active {
+      cursor: grabbing;
+    }
+    .orbit-handle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--cobalt);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(10, 26, 77, 0.45);
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .orbit-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .turn-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(15, 35, 87, 0.38);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .turn-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* 4 Floating Sprite-Sheet Cookies */
+    .sprite-cookie {
+      position: absolute;
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261128_114611_150bd0f9-bc3b-4bf7-bdca-21128457943a.png&w=1024&q=85");
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+      border-radius: 50%;
+      filter: drop-shadow(0 18px 28px rgba(10, 26, 77, 0.35));
+      pointer-events: none;
+      animation: cookiePop 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards, cookieFloat 5.5s ease-in-out infinite;
+    }
+    .ck-1 {
+      width: 112px;
+      height: 112px;
+      top: 18%;
+      left: 4%;
+      background-position: 0% 0%;
+      animation-delay: 0.1s, 0s;
+    }
+    .ck-2 {
+      width: 96px;
+      height: 96px;
+      top: 22%;
+      right: 5%;
+      background-position: 100% 0%;
+      animation-delay: 0.24s, 1.1s;
+    }
+    .ck-3 {
+      width: 104px;
+      height: 104px;
+      bottom: 12%;
+      left: 44%;
+      background-position: 0% 100%;
+      animation-delay: 0.38s, 0.6s;
+    }
+    .ck-4 {
+      width: 92px;
+      height: 92px;
+      bottom: 15%;
+      right: 6%;
+      background-position: 100% 100%;
+      animation-delay: 0.52s, 1.8s;
+    }
+
+    @keyframes cookiePop {
+      from { opacity: 0; transform: scale(0.45) rotate(-25deg); }
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes cookieFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(6deg); }
+    }
+
+    /* SECTION 2: CRAFT STORY */
+    .sec-craft {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 96px 48px;
+    }
+    .craft-inner {
+      max-width: 1260px;
+      margin: auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .craft-card {
+      background: rgba(15, 35, 87, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 28px;
+      padding: 40px;
+      backdrop-filter: blur(12px);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .craft-h2 {
+      font-family: "Sour Gummy", sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 4.4vw, 60px);
+      line-height: 1.02;
+    }
+    .craft-p {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .stat-row {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .stat-pill {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+    .stat-pill strong {
+      display: block;
+      font-family: "Sour Gummy", sans-serif;
+      font-size: 26px;
+      color: var(--gold);
+    }
+    .stat-pill span {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    /* SECTION 3: INTERACTIVE SHOP & CONFIGURATOR */
+    .sec-shop {
+      background: var(--cream);
+      color: var(--ink);
+      padding: 96px 48px 130px;
+      position: relative;
+      z-index: 8;
+    }
+    .shop-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .thumb-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+    }
+    .main-tin-preview {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      background: radial-gradient(circle at 50% 45%, #3E7EF7, #1540A5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(15, 35, 87, 0.16);
+      position: relative;
+    }
+    .main-tin-preview img {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+    }
+    .thumb-pair {
+      display: flex;
+      gap: 14px;
+    }
+    .thumb-btn {
+      width: 88px;
+      height: 88px;
+      border-radius: 16px;
+      border: 2px solid rgba(15, 35, 87, 0.16);
+      background: #fff;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .thumb-btn.active {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(31, 95, 224, 0.22);
+    }
+    .thumb-sprite {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261128_114611_150bd0f9-bc3b-4bf7-bdca-21128457943a.png&w=1024&q=85");
+      background-size: 200% 200%;
+    }
+
+    .shop-title {
+      font-family: "Sour Gummy", sans-serif;
+      font-weight: 900;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.02;
+      color: var(--ink);
+    }
+    .shop-price {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+    .shop-desc {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #364B82;
+    }
+
+    .size-group {
+      margin-top: 24px;
+    }
+    .cfg-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #51669D;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .size-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .size-chip {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(15, 35, 87, 0.2);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .size-chip.active {
+      background: var(--cobalt);
+      color: #fff;
+      border-color: var(--cobalt);
+    }
+
+    .buy-row {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid rgba(15, 35, 87, 0.22);
+      border-radius: 999px;
+      background: #fff;
+      padding: 6px 14px;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .qty-box button {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .btn-taste {
+      flex: 1;
+      min-width: 180px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--cobalt);
+      color: #fff;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(31, 95, 224, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-taste:hover {
+      background: #174EC2;
+      transform: translateY(-2px);
+    }
+    .bag-toast {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #E8F0FE;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14px;
+      display: none;
+    }
+    .bag-toast.show {
+      display: block;
+    }
+
+    /* Straddling Wave Divider between Section 3 and Section 4 */
+    .wave-divider {
+      position: relative;
+      width: 100%;
+      height: 76px;
+      margin-top: -75px;
+      z-index: 9;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .wave-divider svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* SECTION 4: CLOSING GIFTING & FOOTER */
+    .sec-footer {
+      background: var(--cobalt-deep);
+      padding: 80px 48px 64px;
+      text-align: center;
+      position: relative;
+      z-index: 8;
+    }
+    .footer-h2 {
+      font-family: "Sour Gummy", sans-serif;
+      font-weight: 900;
+      font-size: clamp(40px, 6vw, 84px);
+      line-height: 0.96;
+    }
+    .footer-script {
+      font-family: "Kaushan Script", cursive;
+      font-size: 32px;
+      color: var(--gold);
+      margin-top: 12px;
+    }
+    .footer-meta {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1120px;
+      margin-inline: auto;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    @media (max-width: 820px) {
+      .topbar { padding: 14px 18px; }
+      .sec-hero { padding: 145px 20px 36px; }
+      .hero-grid, .craft-inner, .shop-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-sub { margin-inline: auto; }
+      .hero-cta-row { justify-content: center; }
+      .tin-orbit-stage { min-height: 290px; }
+      .ck-1, .ck-2, .ck-3, .ck-4 { width: 68px; height: 68px; }
+      .ck-3 { left: 10%; bottom: 4%; }
+      .sec-craft, .sec-shop, .sec-footer { padding: 64px 20px; }
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-stage"></div>
+  <canvas id="tin-canvas"></canvas>
+
+  <header class="topbar">
+    <div class="brand-script" id="topHomeBtn">Butterly</div>
+    <div class="nav-right">
+      <button class="nav-pill" id="navCraftBtn">French Butter</button>
+      <button class="nav-pill cream" id="navBagBtn">Tin Bag (<span id="bagBadgeCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO -->
+    <section class="sec-hero" id="secHero">
+      <!-- Animated Curved SVG Text Ribbon -->
+      <div class="curved-ribbon-wrap" aria-hidden="true">
+        <svg class="curved-ribbon-svg" viewBox="0 0 1440 130" preserveAspectRatio="none">
+          <defs>
+            <path id="ribbonCurve" d="M -60,72 Q 360,20 720,66 T 1500,62" />
+          </defs>
+          <path
+            d="M -60,64 Q 360,12 720,58 T 1500,54"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="40"
+          />
+          <text class="ribbon-text" dy="7">
+            <textPath id="ribbonTextPath" href="#ribbonCurve" startOffset="0%">
+              share anywhere with Butterly — share anywhere with Butterly — share anywhere with Butterly — share anywhere with Butterly — share anywhere with Butterly —
+            </textPath>
+          </text>
+        </svg>
+      </div>
+
+      <!-- 4 Floating 2x2 Sprite Sheet Cookies -->
+      <div class="sprite-cookie ck-1"></div>
+      <div class="sprite-cookie ck-2"></div>
+      <div class="sprite-cookie ck-3"></div>
+      <div class="sprite-cookie ck-4"></div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-kicker">Collectible Royal Blue Tins</span>
+          <h1 class="hero-h1">
+            <span>Not just</span>
+            <span>butter cookies.</span>
+          </h1>
+          <p class="hero-sub">
+            Baked in small batches with 32% French cultured butter and Madagascar vanilla bean, sealed inside embossed cobalt keepsake tins.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn-discover" id="heroDiscoverBtn">Discover Tins ↓</button>
+          </div>
+        </div>
+
+        <div class="tin-orbit-stage">
+          <div class="orbit-controls">
+            <div class="orbit-ellipse" id="orbitTrack" title="Drag left or right to spin the 3D cookie tin">
+              <div class="orbit-handle" id="orbitHandle">⇄</div>
+            </div>
+            <div class="orbit-btn-row">
+              <button class="turn-btn" id="turnLeftBtn">↺ -90°</button>
+              <button class="turn-btn" id="turnRightBtn">+90° ↻</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CRAFT -->
+    <section class="sec-craft" id="secCraft">
+      <div class="craft-inner">
+        <div class="craft-card reveal">
+          <h2 class="craft-h2">32% Cultured Butter. Zero Shortcuts.</h2>
+          <p class="craft-p">
+            Each ribbon-piped ring rests overnight so the edges caramelize into crisp golden lace while the center melts effortlessly.
+          </p>
+          <div class="stat-row">
+            <div class="stat-pill">
+              <strong>32%</strong>
+              <span>French Butter</span>
+            </div>
+            <div class="stat-pill">
+              <strong>36</strong>
+              <span>Swirls Per Tin</span>
+            </div>
+            <div class="stat-pill">
+              <strong>48h</strong>
+              <span>Fresh Dispatch</span>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE CONFIGURATOR -->
+    <section class="sec-shop" id="secShop">
+      <div class="shop-grid">
+        <div class="thumb-gallery reveal">
+          <div class="main-tin-preview" id="mainPreviewFrame">
+            <img id="tinThumbImg" alt="Butterly 3D Keepsake Cookie Tin" />
+          </div>
+          <div class="thumb-pair">
+            <button class="thumb-btn active" id="thumbTinBtn" aria-label="View 3D Cobalt Tin">
+              <img id="miniTinThumbImg" alt="Cobalt Tin" style="width:100%;height:100%;object-fit:contain;" />
+            </button>
+            <button class="thumb-btn" id="thumbCookiesBtn" aria-label="View Piped Cookies">
+              <div class="thumb-sprite" style="background-position: 0% 0%;"></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="hero-kicker" style="color:var(--cobalt);">Signature Royal Tin</span>
+          <h2 class="shop-title">Royal Cobalt Butter Tin</h2>
+          <div class="shop-price" id="tinPriceDisplay">$29.00</div>
+          <p class="shop-desc">
+            Embossed navy &amp; gold collectible steel tin filled with five signature shapes: vanilla swirl, sugar pretzel, Finnish round, currant crisp, and cocoa ring.
+          </p>
+
+          <div class="size-group">
+            <span class="cfg-label">Select Tin Size</span>
+            <div class="size-chips" id="sizeChips">
+              <button class="size-chip" data-size="150g" data-price="18">150g Petite</button>
+              <button class="size-chip active" data-size="300g" data-price="29">300g Classic</button>
+              <button class="size-chip" data-size="500g" data-price="42">500g Keepsake</button>
+            </div>
+          </div>
+
+          <div class="buy-row">
+            <div class="qty-box">
+              <button id="qtyMinusBtn" aria-label="Decrease quantity">−</button>
+              <span id="qtyValue">1</span>
+              <button id="qtyPlusBtn" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn-taste" id="tasteItBtn">Taste It — Add to Tin Bag</button>
+          </div>
+
+          <div class="bag-toast" id="bagToast"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 76" preserveAspectRatio="none">
+        <path
+          d="M0,28 C240,76 480,0 720,42 C960,84 1200,8 1440,36 L1440,76 L0,76 Z"
+          fill="#133DA0"
+        />
+      </svg>
+    </div>
+
+    <!-- SECTION 4: CLOSING -->
+    <section class="sec-footer" id="secFooter">
+      <h2 class="footer-h2 reveal">Keep the Tin.<br />Share the Crunch.</h2>
+      <p class="footer-script reveal">Baked fresh in small cobalt batches</p>
+      <div style="margin-top:28px;">
+        <button class="btn-discover" id="backToTopBtn">Spin Tin Again ↑</button>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Butterly Confectionery</span>
+        <span>32% Cultured Butter · Collectible Steel Tins</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+    import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
+
+    const URL_TIN_GLB =
+      'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261128_094623_3e4d44e9-080f-4a86-985b-fe6f2a70d62b.glb';
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Lenis & Section Navigation
+    const lenis =
+      typeof window.Lenis === 'function' && !reducedMotion
+        ? new window.Lenis({ duration: 1.15, smoothWheel: true })
+        : null;
+
+    function scrollToEl(el) {
+      if (!el) return;
+      if (lenis) lenis.scrollTo(el, { duration: 1.1 });
+      else el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+
+    document.getElementById('topHomeBtn').addEventListener('click', () => scrollToEl(document.getElementById('secHero')));
+    document.getElementById('navCraftBtn').addEventListener('click', () => scrollToEl(document.getElementById('secCraft')));
+    document.getElementById('heroDiscoverBtn').addEventListener('click', () => scrollToEl(document.getElementById('secShop')));
+    document.getElementById('backToTopBtn').addEventListener('click', () => scrollToEl(document.getElementById('secHero')));
+
+    // Reveal Observer
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.16 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
+
+    // 2. Interactive Configurator & Bag State
+    let selectedSize = '300g';
+    let unitPrice = 29;
+    let qty = 1;
+    let bagTotalCount = 0;
+
+    const tinPriceDisplay = document.getElementById('tinPriceDisplay');
+    const qtyValueEl = document.getElementById('qtyValue');
+    const bagBadgeCount = document.getElementById('bagBadgeCount');
+    const bagToast = document.getElementById('bagToast');
+
+    function syncPrice() {
+      tinPriceDisplay.textContent = `$${(unitPrice * qty).toFixed(2)}`;
+      qtyValueEl.textContent = String(qty);
+    }
+
+    document.getElementById('sizeChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.size-chip');
+      if (!btn) return;
+      document.querySelectorAll('.size-chip').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+      selectedSize = btn.dataset.size;
+      unitPrice = Number(btn.dataset.price);
+      syncPrice();
+    });
+
+    document.getElementById('qtyMinusBtn').addEventListener('click', () => {
+      qty = Math.max(1, qty - 1);
+      syncPrice();
+    });
+    document.getElementById('qtyPlusBtn').addEventListener('click', () => {
+      qty = Math.min(9, qty + 1);
+      syncPrice();
+    });
+
+    document.getElementById('tasteItBtn').addEventListener('click', () => {
+      bagTotalCount += qty;
+      bagBadgeCount.textContent = String(bagTotalCount);
+      bagToast.textContent = `Added ${qty}× ${selectedSize} Royal Cobalt Tin ($${(unitPrice * qty).toFixed(2)}) to your Tin Bag.`;
+      bagToast.classList.add('show');
+    });
+    document.getElementById('navBagBtn').addEventListener('click', () => {
+      scrollToEl(document.getElementById('secShop'));
+    });
+
+    // 3. Three.js Stage Setup + Decal Generator
+    await document.fonts.ready;
+    try {
+      await document.fonts.load('400 72px "Kaushan Script"');
+    } catch {}
+
+    const canvas = document.getElementById('tin-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.35, 5.2);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const keyLight = new THREE.DirectionalLight(0xfff6e5, 2.2);
+    keyLight.position.set(3, 5, 4);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x88b4ff, 1.4);
+    rimLight.position.set(-4, 2, -3);
+    scene.add(rimLight);
+
+    const tinPivot = new THREE.Group();
+    scene.add(tinPivot);
+
+    function createDecalTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 512, 512);
+
+      // Gold medallion crest
+      ctx.strokeStyle = '#F8C948';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(256, 256, 210, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFF8E7';
+      ctx.textAlign = 'center';
+      ctx.font = '400 94px "Kaushan Script", cursive';
+      ctx.fillText('Butterly', 256, 265);
+
+      ctx.fillStyle = '#F8C948';
+      ctx.font = '700 22px "DM Sans", sans-serif';
+      ctx.fillText('FRENCH CULTURED BUTTER', 256, 325);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+    const decalTex = createDecalTexture();
+
+    // Instant Sculpted Procedural Cobalt Tin Placeholder (visible immediately while 65MB GLB loads)
+    function buildProceduralTin() {
+      const g = new THREE.Group();
+      const blueMat = new THREE.MeshStandardMaterial({
+        color: 0x113894,
+        metalness: 0.72,
+        roughness: 0.22,
+      });
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf4c44e,
+        metalness: 0.85,
+        roughness: 0.2,
+      });
+      const cookieMat = new THREE.MeshStandardMaterial({
+        color: 0xe8b96b,
+        roughness: 0.65,
+      });
+
+      // Lower fluted tin cylinder
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.05, 0.74, 48), blueMat);
+      base.position.y = -0.18;
+      g.add(base);
+
+      // Gold rim bead
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(1.09, 0.032, 16, 48), goldMat);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = 0.2;
+      g.add(rim);
+
+      // Hinged/tilted lid revealing butter cookies
+      const lidGroup = new THREE.Group();
+      lidGroup.position.set(0, 0.22, -1.04);
+      lidGroup.rotation.x = -0.46;
+      const lidDisc = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.14, 48), blueMat);
+      lidDisc.position.set(0, 0.08, 1.04);
+      lidGroup.add(lidDisc);
+
+      // Apply Kaushan Script Decal onto the lid surface
+      const decalGeo = new DecalGeometry(
+        lidDisc,
+        new THREE.Vector3(0, 0.15, 0),
+        new THREE.Euler(-Math.PI / 2, 0, 0),
+        new THREE.Vector3(1.5, 1.5, 0.5)
+      );
+      const decalMesh = new THREE.Mesh(
+        decalGeo,
+        new THREE.MeshBasicMaterial({ map: decalTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })
+      );
+      lidGroup.add(decalMesh);
+      g.add(lidGroup);
+
+      // Visible swirled butter cookies nestled inside tin
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        const cMesh = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.09, 12, 24), cookieMat);
+        cMesh.rotation.x = Math.PI / 2;
+        cMesh.position.set(Math.cos(ang) * 0.52, 0.2, Math.sin(ang) * 0.52);
+        g.add(cMesh);
+      }
+
+      return g;
+    }
+
+    let activeTinModel = buildProceduralTin();
+    tinPivot.add(activeTinModel);
+
+    // Off-screen 160px thumbnail snapshot helper
+    function captureTinThumbnail() {
+      const thumbRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      thumbRenderer.setSize(320, 320);
+      thumbRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      thumbRenderer.outputColorSpace = THREE.SRGBColorSpace;
+      const tCam = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+      tCam.position.set(0, 1.5, 4.1);
+      tCam.lookAt(0, 0, 0);
+
+      const savedPos = tinPivot.position.clone();
+      const savedRot = tinPivot.rotation.clone();
+      const savedScale = tinPivot.scale.clone();
+
+      tinPivot.position.set(0, 0, 0);
+      tinPivot.rotation.set(0.25, -0.45, 0);
+      tinPivot.scale.setScalar(1);
+      thumbRenderer.render(scene, tCam);
+      const url = thumbRenderer.domElement.toDataURL('image/png');
+
+      tinPivot.position.copy(savedPos);
+      tinPivot.rotation.copy(savedRot);
+      tinPivot.scale.copy(savedScale);
+      thumbRenderer.dispose();
+
+      document.getElementById('tinThumbImg').src = url;
+      document.getElementById('miniTinThumbImg').src = url;
+      return url;
+    }
+
+    let cachedTinThumbUrl = captureTinThumbnail();
+
+    // Switch preview between Tin 3D Snapshot & Cookie Sprite
+    const mainPreviewFrame = document.getElementById('mainPreviewFrame');
+    document.getElementById('thumbTinBtn').addEventListener('click', () => {
+      document.getElementById('thumbTinBtn').classList.add('active');
+      document.getElementById('thumbCookiesBtn').classList.remove('active');
+      mainPreviewFrame.innerHTML = `<img id="tinThumbImg" src="${cachedTinThumbUrl}" alt="Butterly Tin" />`;
+    });
+    document.getElementById('thumbCookiesBtn').addEventListener('click', () => {
+      document.getElementById('thumbCookiesBtn').classList.add('active');
+      document.getElementById('thumbTinBtn').classList.remove('active');
+      mainPreviewFrame.innerHTML = `<div class="thumb-sprite" style="width:76%;height:76%;background-position:0% 0%;border-radius:50%;"></div>`;
+    });
+
+    // Stream full ~65MB GLB via GLTFLoader + MeshoptDecoder asynchronously
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    loader.load(
+      URL_TIN_GLB,
+      (gltf) => {
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        const normScale = 2.35 / maxDim;
+        model.scale.setScalar(normScale);
+        model.position.copy(center).multiplyScalar(-normScale);
+
+        // Apply subtle Decal onto largest flat mesh
+        let targetMesh = null;
+        model.traverse((child) => {
+          if (child.isMesh && !targetMesh) targetMesh = child;
+        });
+        if (targetMesh) {
+          try {
+            const decalGeo = new DecalGeometry(
+              targetMesh,
+              new THREE.Vector3(0, 0.25, 0),
+              new THREE.Euler(-Math.PI / 2, 0, 0),
+              new THREE.Vector3(0.85, 0.85, 0.85)
+            );
+            const decalOverlay = new THREE.Mesh(
+              decalGeo,
+              new THREE.MeshBasicMaterial({ map: decalTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })
+            );
+            model.add(decalOverlay);
+          } catch {}
+        }
+
+        tinPivot.remove(activeTinModel);
+        activeTinModel = model;
+        tinPivot.add(activeTinModel);
+        cachedTinThumbUrl = captureTinThumbnail();
+      },
+      undefined,
+      () => {
+        // Keep clean procedural tin seamlessly if CORS/network drops
+      }
+    );
+
+    // 4. Interactive Orbit Ring Dragging & Turntable Physics
+    const orbitTrack = document.getElementById('orbitTrack');
+    const orbitHandle = document.getElementById('orbitHandle');
+    let orbitTargetAngle = 0.45;
+    let orbitCurrentAngle = 0.45;
+    let dragging = false;
+    let lastClientX = 0;
+
+    orbitTrack.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastClientX = e.clientX;
+      orbitTrack.setPointerCapture(e.pointerId);
+    });
+    orbitTrack.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastClientX;
+      lastClientX = e.clientX;
+      orbitTargetAngle += dx * 0.015;
+    });
+    orbitTrack.addEventListener('pointerup', () => (dragging = false));
+    orbitTrack.addEventListener('pointercancel', () => (dragging = false));
+
+    document.getElementById('turnLeftBtn').addEventListener('click', () => {
+      orbitTargetAngle -= Math.PI / 2;
+    });
+    document.getElementById('turnRightBtn').addEventListener('click', () => {
+      orbitTargetAngle += Math.PI / 2;
+    });
+
+    function updateOrbitHandle(angle) {
+      const rx = 112;
+      const ry = 22;
+      const cx = 130 + Math.cos(angle) * rx;
+      const cy = 27 + Math.sin(angle) * ry;
+      orbitHandle.style.left = `${cx}px`;
+      orbitHandle.style.top = `${cy}px`;
+    }
+
+    // 5. Scroll-Interpolated Poses + Ribbon Marquee
+    const poses = [
+      { x: 0.92, y: 0.14, pitch: 0.42, roll: -0.14, scale: 1.05, alpha: 1 }, // Hero right
+      { x: 1.0, y: 0.06, pitch: 0.62, roll: 0.18, scale: 1.15, alpha: 1 },   // Craft section
+      { x: -1.1, y: -0.2, pitch: 0.35, roll: -0.08, scale: 0.72, alpha: 0 },  // Hidden behind Section 3 cream shop
+      { x: 0.0, y: 0.35, pitch: 0.5, roll: 0.0, scale: 0.85, alpha: 0 },     // Closing
+    ];
+
+    const ribbonTextPath = document.getElementById('ribbonTextPath');
+    let ribbonOffset = 0;
+
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener('resize', onResize);
+
+    let lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (lenis) lenis.raf(now);
+
+      // Marquee Ribbon Scroll
+      if (!reducedMotion) {
+        ribbonOffset = (ribbonOffset + dt * 4.2) % 28;
+        ribbonTextPath.setAttribute('startOffset', `-${ribbonOffset.toFixed(2)}%`);
+      }
+
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const f = p * (poses.length - 1);
+      const idx = Math.min(poses.length - 2, Math.floor(f));
+      const t = f - idx;
+      const a = poses[idx];
+      const b = poses[idx + 1];
+
+      const isMobile = window.innerWidth <= 820;
+      const targetX = isMobile ? 0 : THREE.MathUtils.lerp(a.x, b.x, t);
+      const targetY = isMobile ? THREE.MathUtils.lerp(-0.18, -0.3, t) : THREE.MathUtils.lerp(a.y, b.y, t);
+      const targetPitch = THREE.MathUtils.lerp(a.pitch, b.pitch, t);
+      const targetRoll = THREE.MathUtils.lerp(a.roll, b.roll, t);
+      const targetScale = (isMobile ? 0.68 : 1.0) * THREE.MathUtils.lerp(a.scale, b.scale, t);
+      const visAlpha = THREE.MathUtils.lerp(a.alpha, b.alpha, t);
+
+      if (!dragging && !reducedMotion) {
+        orbitTargetAngle += dt * 0.35;
+      }
+      orbitCurrentAngle += (orbitTargetAngle - orbitCurrentAngle) * (reducedMotion ? 1 : 0.1);
+      updateOrbitHandle(orbitCurrentAngle);
+
+      tinPivot.position.set(targetX, targetY, 0);
+      tinPivot.rotation.set(targetPitch, orbitCurrentAngle + p * 1.8, targetRoll);
+      tinPivot.scale.setScalar(targetScale * Math.max(0.001, visAlpha));
+      canvas.style.opacity = visAlpha.toFixed(2);
+
+      renderer.render(scene, camera);
+    }
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

@@ -201,7 +201,7 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
       className="mx-auto max-w-[1360px] px-[20px] md:px-[60px] pb-[88px] md:pb-[124px]"
     >
       {/* Part A: Approach & Promise */}
-      <div className="pt-[64px] md:pt-[88px] border-t border-[#111418]/10">
+      <div className="pt-[64px] md:pt-[88px] border-t border-[#000000]/10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -210,15 +210,15 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end"
         >
           <div className="lg:col-span-6">
-            <p className="text-[13px] font-medium tracking-[0.04em] text-[#111418]/50 mb-3">
+            <p className="text-[13px] font-medium tracking-[0.04em] text-[#000000]/50 mb-3">
               How We Market · Strategy, Creative &amp; Media Buying
             </p>
-            <h2 className="text-[32px] md:text-[46px] font-medium tracking-[-0.025em] leading-[1.06] text-[#111418] [text-wrap:balance]">
+            <h2 className="text-[32px] md:text-[46px] font-medium tracking-[-0.025em] leading-[1.06] text-[#000000] [text-wrap:balance]">
               We don&rsquo;t just run ads. We build full-funnel growth engines.
             </h2>
           </div>
 
-          <div className="lg:col-span-6 space-y-3 text-[15px] md:text-[16px] leading-[1.6] text-[#111418]/75">
+          <div className="lg:col-span-6 space-y-3 text-[15px] md:text-[16px] leading-[1.6] text-[#000000]/75">
             <p>
               At X.MAX, we unite performance ad creative, Meta &amp; Google media buying, technical
               SEO, and conversion-focused landing funnels to turn attention into qualified leads and sales.
@@ -227,7 +227,7 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
               Every asset is built around real buyer psychology—pairing rapid A/B hook testing with
               clean server-side tracking and transparent campaign attribution.
             </p>
-            <p className="text-[#111418] font-medium pt-1">
+            <p className="text-[#000000] font-medium pt-1">
               Our promise: scroll-stopping ad creative, disciplined media buying, and measurable ROI.
             </p>
           </div>
@@ -242,22 +242,22 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-[20px] bg-white border border-[#111418]/10 px-6 py-5 flex items-baseline justify-between gap-4"
+              className="rounded-[20px] bg-white border border-[#000000]/10 px-6 py-5 flex items-baseline justify-between gap-4"
             >
               <div>
-                <p className="text-[12px] font-mono text-[#ff5512] mb-1">0{i + 1}</p>
-                <h3 className="text-[19px] font-medium tracking-[-0.01em] text-[#111418]">
+                <p className="text-[12px] font-mono text-[#C50022] mb-1">0{i + 1}</p>
+                <h3 className="text-[19px] font-medium tracking-[-0.01em] text-[#000000]">
                   {pillar.title}
                 </h3>
               </div>
-              <p className="text-[14px] text-[#111418]/65 text-right">{pillar.caption}</p>
+              <p className="text-[14px] text-[#000000]/65 text-right">{pillar.caption}</p>
             </motion.div>
           ))}
         </div>
       </div>
 
       {/* Part B: 01. Our Workflow (6 Steps) */}
-      <div className="mt-16 pt-12 border-t border-[#111418]/10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+      <div className="mt-16 pt-12 border-t border-[#000000]/10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -265,17 +265,17 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-4"
         >
-          <p className="font-mono text-[13px] font-medium text-[#ff5512] mb-2">01. Our Workflow</p>
-          <h3 className="text-[26px] md:text-[32px] font-medium tracking-[-0.02em] leading-[1.12] text-[#111418]">
+          <p className="font-mono text-[13px] font-medium text-[#C50022] mb-2">01. Our Workflow</p>
+          <h3 className="text-[26px] md:text-[32px] font-medium tracking-[-0.02em] leading-[1.12] text-[#000000]">
             Six clear stages from brief to handover.
           </h3>
-          <p className="mt-3 text-[15px] leading-[1.6] text-[#111418]/70">
+          <p className="mt-3 text-[15px] leading-[1.6] text-[#000000]/70">
             A clear process keeps projects focused, collaborative and aligned with the approved
             scope.
           </p>
         </motion.div>
 
-        <div className="lg:col-span-8 bg-white rounded-[24px] border border-[#111418]/10 divide-y divide-[#111418]/10 overflow-hidden">
+        <div className="lg:col-span-8 bg-white rounded-[24px] border border-[#000000]/10 divide-y divide-[#000000]/10 overflow-hidden">
           {WORKFLOW_STEPS.map((item, idx) => (
             <motion.div
               key={item.step}
@@ -287,22 +287,22 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
                 delay: idx * 0.04,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="p-6 md:px-8 md:py-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-7 hover:bg-[#f4f7fb]/60 transition-colors"
+              className="p-6 md:px-8 md:py-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-7 hover:bg-[#F5F5F5]/60 transition-colors"
             >
               <div className="flex items-center gap-3 sm:w-[140px] shrink-0 pt-0.5">
-                <span className="font-mono text-[13px] font-semibold text-[#ff5512] tabular-nums">
+                <span className="font-mono text-[13px] font-semibold text-[#C50022] tabular-nums">
                   {item.step}
                 </span>
-                <span className="font-mono text-[12px] font-semibold tracking-[0.04em] text-[#111418]">
+                <span className="font-mono text-[12px] font-semibold tracking-[0.04em] text-[#000000]">
                   {item.phase}
                 </span>
               </div>
 
               <div className="flex-1">
-                <h4 className="text-[18px] font-medium tracking-[-0.01em] text-[#111418]">
+                <h4 className="text-[18px] font-medium tracking-[-0.01em] text-[#000000]">
                   {item.title}
                 </h4>
-                <p className="mt-1.5 text-[15px] leading-[1.55] text-[#111418]/70">
+                <p className="mt-1.5 text-[15px] leading-[1.55] text-[#000000]/70">
                   {item.detail}
                 </p>
                 {item.step === '04' && (
@@ -324,13 +324,13 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
       </div>
 
       {/* Part C: Interactive Switcher for 02. Technology Stack, 03. Why X.MAX */}
-      <div className="mt-16 pt-12 border-t border-[#111418]/10">
+      <div className="mt-16 pt-12 border-t border-[#000000]/10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-xl">
-            <p className="text-[13px] font-medium tracking-[0.04em] text-[#111418]/50 mb-2">
+            <p className="text-[13px] font-medium tracking-[0.04em] text-[#000000]/50 mb-2">
               Growth Stack &amp; Performance Craft
             </p>
-            <h3 className="text-[26px] md:text-[34px] font-medium tracking-[-0.02em] leading-[1.1] text-[#111418]">
+            <h3 className="text-[26px] md:text-[34px] font-medium tracking-[-0.02em] leading-[1.1] text-[#000000]">
               Conversion creative. Media buying. Measurable scale.
             </h3>
           </div>
@@ -353,7 +353,7 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
                   className={`relative whitespace-nowrap shrink-0 px-4 py-2 rounded-[10px] text-[13px] md:text-[14px] font-medium transition-colors cursor-pointer ${
-                    active ? 'text-[#111418]' : 'text-[#111418]/65 hover:text-[#111418]'
+                    active ? 'text-[#000000]' : 'text-[#000000]/65 hover:text-[#000000]'
                   }`}
                 >
                   {active && (
@@ -379,30 +379,30 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white rounded-[24px] border border-[#111418]/10 overflow-hidden"
+                className="bg-white rounded-[24px] border border-[#000000]/10 overflow-hidden"
               >
-                <div className="px-6 md:px-8 py-5 border-b border-[#111418]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <h4 className="text-[18px] font-medium text-[#111418]">
+                <div className="px-6 md:px-8 py-5 border-b border-[#000000]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <h4 className="text-[18px] font-medium text-[#000000]">
                     02. Our Technology Advantage
                   </h4>
-                  <p className="text-[13px] text-[#111418]/60">
+                  <p className="text-[13px] text-[#000000]/60">
                     Industry-standard tools selected for each project&rsquo;s deliverables and
                     production needs.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#111418]/8">
+                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#000000]/8">
                   {[TECH_TOOLS.slice(0, 3), TECH_TOOLS.slice(3)].map((column, colIdx) => (
-                    <ul key={colIdx} className="divide-y divide-[#111418]/8">
+                    <ul key={colIdx} className="divide-y divide-[#000000]/8">
                       {column.map((item) => (
                         <li
                           key={item.tool}
-                          className="group px-6 md:px-8 py-5 flex items-start gap-4 hover:bg-[#f4f7fb]/60 transition-colors"
+                          className="group px-6 md:px-8 py-5 flex items-start gap-4 hover:bg-[#F5F5F5]/60 transition-colors"
                         >
                           <SoftwareTileIcon code={item.code} bg={item.bg} fg={item.fg} size={44} />
                           <div className="min-w-0">
-                            <p className="text-[16px] font-medium text-[#111418]">{item.tool}</p>
-                            <p className="mt-1 text-[14px] leading-[1.55] text-[#111418]/65">
+                            <p className="text-[16px] font-medium text-[#000000]">{item.tool}</p>
+                            <p className="mt-1 text-[14px] leading-[1.55] text-[#000000]/65">
                               {item.usage}
                             </p>
                           </div>
@@ -421,29 +421,29 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white rounded-[24px] border border-[#111418]/10 overflow-hidden"
+                className="bg-white rounded-[24px] border border-[#000000]/10 overflow-hidden"
               >
-                <div className="px-6 md:px-8 py-5 border-b border-[#111418]/10">
-                  <h4 className="text-[18px] font-medium text-[#111418]">
+                <div className="px-6 md:px-8 py-5 border-b border-[#000000]/10">
+                  <h4 className="text-[18px] font-medium text-[#000000]">
                     03. Why Choose X.MAX?
                   </h4>
                 </div>
 
-                <ul className="divide-y divide-[#111418]/8">
+                <ul className="divide-y divide-[#000000]/8">
                   {WHY_XMAX.map((item, i) => (
                     <li
                       key={item.title}
                       className="px-6 md:px-8 py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6"
                     >
                       <div className="sm:w-[260px] shrink-0 flex items-baseline gap-3">
-                        <span className="font-mono text-[12px] text-[#ff5512] tabular-nums">
+                        <span className="font-mono text-[12px] text-[#C50022] tabular-nums">
                           0{i + 1}
                         </span>
-                        <span className="text-[16px] font-medium text-[#111418]">
+                        <span className="text-[16px] font-medium text-[#000000]">
                           {item.title}
                         </span>
                       </div>
-                      <p className="text-[15px] leading-[1.55] text-[#111418]/70">{item.detail}</p>
+                      <p className="text-[15px] leading-[1.55] text-[#000000]/70">{item.detail}</p>
                     </li>
                   ))}
                 </ul>
@@ -458,10 +458,10 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 rounded-[24px] bg-[#12151b] text-white p-7 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          className="mt-8 rounded-[24px] bg-[#000000] text-white p-7 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
         >
           <div className="max-w-2xl">
-            <p className="font-mono text-[12px] tracking-[0.04em] text-[#ff5512] mb-2">
+            <p className="font-mono text-[12px] tracking-[0.04em] text-[#C50022] mb-2">
               IDEAS INTO IMPACT · STOP THE SCROLL. LOWER CPA. SCALE ROAS.
             </p>
             <p className="text-[16px] md:text-[18px] leading-[1.55] text-white/90">
@@ -478,7 +478,7 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
             <button
               type="button"
               onClick={() => onNavigate('demos')}
-              className="whitespace-nowrap shrink-0 h-[46px] px-5 rounded-[12px] bg-white text-[#111418] hover:bg-white/90 text-[14px] font-medium transition-colors cursor-pointer shadow-sm"
+              className="whitespace-nowrap shrink-0 h-[46px] px-5 rounded-[12px] bg-white text-[#000000] hover:bg-white/90 text-[14px] font-medium transition-colors cursor-pointer shadow-sm"
             >
               Test Tools →
             </button>
@@ -494,7 +494,7 @@ export function HowWeWork({ onNavigate }: HowWeWorkProps) {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => onNavigate('quote')}
-              className="whitespace-nowrap shrink-0 inline-flex items-center gap-2 h-[46px] px-6 rounded-[12px] bg-[#ff5512] hover:bg-[#e5490b] text-white text-[14px] font-medium transition-colors cursor-pointer"
+              className="whitespace-nowrap shrink-0 inline-flex items-center gap-2 h-[46px] px-6 rounded-[12px] bg-[#C50022] hover:bg-[#A3001C] text-white text-[14px] font-medium transition-colors cursor-pointer"
             >
               Build Custom Quote
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -172,7 +172,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen flex flex-col bg-[#f4f7fb] text-[#111418]">
+      <div className="relative min-h-screen flex flex-col bg-[#FFFFFF] text-[#000000]">
         <Loader
           ready3D={ready3D}
           skip3DWait={currentRoute !== 'home'}

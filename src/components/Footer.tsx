@@ -33,13 +33,13 @@ export function Footer({ onNavigate }: FooterProps) {
     <footer
       id="footer"
       aria-label="X.MAX Site Footer"
-      className="bg-[#12151b] text-white border-t border-white/10"
+      className="bg-[#000000] text-white border-t border-white/10"
     >
       <div className="mx-auto max-w-[1360px] px-[20px] md:px-[60px] pt-14 md:pt-20 pb-10 md:pb-12">
         {/* Top Closing CTA Band */}
         <div className="pb-12 md:pb-14 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-2xl">
-            <p className="font-mono text-[12px] tracking-[0.08em] uppercase text-[#ff5512] mb-3">
+            <p className="font-mono text-[12px] tracking-[0.08em] uppercase text-[#C50022] mb-3">
               Start A Project · X.MAX 2026–27
             </p>
             <h2 className="text-[28px] sm:text-[36px] md:text-[44px] font-medium tracking-[-0.025em] leading-[1.08] text-white [text-wrap:balance]">
@@ -51,7 +51,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <button
               type="button"
               onClick={() => onNavigate('quote')}
-              className="whitespace-nowrap shrink-0 inline-flex items-center gap-2 h-[48px] px-6 rounded-[12px] bg-[#ff5512] text-white text-[14px] font-medium hover:bg-[#ff6a30] transition-colors cursor-pointer"
+              className="whitespace-nowrap shrink-0 inline-flex items-center gap-2 h-[48px] px-6 rounded-[12px] bg-[#C50022] text-white text-[14px] font-medium hover:bg-[#A3001C] transition-colors cursor-pointer"
             >
               Build Custom Quote
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={ROUTE_PATHS.home}
                   onClick={(e) => handleLink(e, 'home')}
-                  className="hover:text-[#ff5512] transition-colors"
+                  className="hover:text-[#C50022] transition-colors"
                 >
                   Home
                 </a>
@@ -113,7 +113,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={ROUTE_PATHS.demos}
                   onClick={(e) => handleLink(e, 'demos')}
-                  className="hover:text-[#ff5512] transition-colors font-medium text-white"
+                  className="hover:text-[#C50022] transition-colors font-medium text-white"
                 >
                   Test Tools (Apps UI)
                 </a>
@@ -122,7 +122,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={`${ROUTE_PATHS.home}#how-we-work`}
                   onClick={(e) => handleScrollToSection(e, 'how-we-work')}
-                  className="hover:text-[#ff5512] transition-colors"
+                  className="hover:text-[#C50022] transition-colors"
                 >
                   How We Work
                 </a>
@@ -131,7 +131,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={ROUTE_PATHS.pricing}
                   onClick={(e) => handleLink(e, 'pricing')}
-                  className="hover:text-[#ff5512] transition-colors"
+                  className="hover:text-[#C50022] transition-colors"
                 >
                   Individual Rates
                 </a>
@@ -140,7 +140,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={ROUTE_PATHS.packages}
                   onClick={(e) => handleLink(e, 'packages')}
-                  className="hover:text-[#ff5512] transition-colors"
+                  className="hover:text-[#C50022] transition-colors"
                 >
                   Bundled Packages
                 </a>
@@ -149,7 +149,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={ROUTE_PATHS.terms}
                   onClick={(e) => handleLink(e, 'terms')}
-                  className="hover:text-[#ff5512] transition-colors"
+                  className="hover:text-[#C50022] transition-colors"
                 >
                   Terms &amp; Charges
                 </a>
@@ -158,7 +158,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={ROUTE_PATHS.quote}
                   onClick={(e) => handleLink(e, 'quote')}
-                  className="hover:text-[#ff5512] transition-colors font-medium text-white"
+                  className="hover:text-[#C50022] transition-colors font-medium text-white"
                 >
                   Custom Quote
                 </a>
@@ -186,19 +186,19 @@ export function Footer({ onNavigate }: FooterProps) {
               <div>
                 <p className="text-[12px] text-white/50">Service Pillars</p>
                 <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-1 text-[13px] text-white/75">
-                  <a href="/pricing#graphic-design" className="hover:text-[#ff5512] transition-colors">
+                  <a href="/pricing#graphic-design" className="hover:text-[#C50022] transition-colors">
                     Ad Creatives
                   </a>
                   <span aria-hidden="true">·</span>
-                  <a href="/pricing#video-production" className="hover:text-[#ff5512] transition-colors">
+                  <a href="/pricing#video-production" className="hover:text-[#C50022] transition-colors">
                     Reels Ads
                   </a>
                   <span aria-hidden="true">·</span>
-                  <a href="/pricing#digital-marketing" className="hover:text-[#ff5512] transition-colors">
+                  <a href="/pricing#digital-marketing" className="hover:text-[#C50022] transition-colors">
                     Paid Ads &amp; SEO
                   </a>
                   <span aria-hidden="true">·</span>
-                  <a href="/pricing#website-development" className="hover:text-[#ff5512] transition-colors">
+                  <a href="/pricing#website-development" className="hover:text-[#C50022] transition-colors">
                     Conversion Funnels
                   </a>
                 </div>
@@ -208,7 +208,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href="/sitemap.xml"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#ff5512] transition-colors"
+                  className="hover:text-[#C50022] transition-colors"
                 >
                   sitemap.xml
                 </a>
@@ -217,7 +217,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href="/robots.txt"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#ff5512] transition-colors"
+                  className="hover:text-[#C50022] transition-colors"
                 >
                   robots.txt
                 </a>

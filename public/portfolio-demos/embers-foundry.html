@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Embers Foundry</title>
+  <style>
+    @font-face {
+      font-family: "Archivo Wide";
+      src: url("https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2") format("woff2");
+      font-weight: 300 600;
+      font-stretch: 62% 125%;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Onest";
+      src: url("https://fonts.gstatic.com/s/onest/v11/gNMKW3F-SZuj7xmf-HY.woff2") format("woff2");
+      font-weight: 400 500;
+      font-display: swap;
+    }
+
+    :root {
+      --deep: #121110;
+      --dark: #1F1815;
+      --accent: #5D3827;
+      --soft: #C5794B;
+      --light: #EDE3DA;
+      --u: min(calc(100vw / 1440), calc(100vh / 810));
+      --s: calc(100vw / 1440);
+      --mb: 0px;
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--deep);
+      color: var(--light);
+      font-family: "Onest", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { overscroll-behavior: none; }
+    a { color: inherit; text-decoration: none; }
+    button { background: none; border: none; color: inherit; font: inherit; cursor: pointer; }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--deep);
+    }
+
+    .plate, .cam {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform-origin: center;
+    }
+    .plate-s2 { opacity: 0; }
+    .cam { opacity: 0; pointer-events: none; }
+    .stage.cam-on .cam { opacity: 1; }
+    .stage.is-s2 .plate-s2 { opacity: 1; }
+
+    .shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(18, 17, 16, .72) 0%,
+        rgba(18, 17, 16, .18) 22%,
+        rgba(18, 17, 16, 0) 40%,
+        rgba(18, 17, 16, 0) 75%,
+        rgba(18, 17, 16, .35) 100%
+      );
+    }
+
+    .fg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(810 * var(--s));
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .word {
+      position: absolute;
+      left: calc(-44 * var(--s));
+      top: calc(452 * var(--s));
+      font-family: "Archivo Wide", sans-serif;
+      font-stretch: 125%;
+      font-weight: 600;
+      font-size: calc(340.6 * var(--s));
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--light);
+      white-space: nowrap;
+    }
+    .word > span {
+      display: inline-block;
+      transform: scaleX(1.05);
+      transform-origin: top left;
+    }
+    .word i {
+      display: inline-block;
+      font-style: normal;
+    }
+
+    .mounds {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: calc(810 * var(--s) * 0.64 + var(--mb));
+      object-fit: fill;
+      pointer-events: none;
+    }
+    .mound-l { clip-path: inset(0 50% 0 0); }
+    .mound-r { clip-path: inset(0 0 0 50%); }
+
+    /* Nav */
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      height: calc(86 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 calc(30 * var(--u)) 0 calc(26 * var(--u));
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      width: max(40px, calc(52 * var(--u)));
+    }
+    .logo svg { width: 100%; height: auto; display: block; }
+
+    .links {
+      list-style: none;
+      position: absolute;
+      left: calc(436 * var(--u));
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: calc(80 * var(--u));
+    }
+    .links li { overflow: hidden; }
+    .links a {
+      display: inline-block;
+      padding: 6px 0;
+      line-height: 14px;
+      font-size: max(11px, calc(12.5 * var(--u)));
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      opacity: .92;
+      transition: opacity .3s;
+    }
+    .links a:hover { opacity: .6; }
+
+    .menu-btn {
+      width: max(28px, calc(32 * var(--u)));
+      height: max(28px, calc(24 * var(--u)));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: max(6px, calc(9 * var(--u)));
+    }
+    .menu-btn span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--light);
+      transition: transform .3s ease, opacity .2s ease;
+    }
+    .menu-btn.is-open span:first-child { transform: translateY(4.5px) rotate(45deg); }
+    .menu-btn.is-open span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+    /* Glyph Column */
+    .glyphs {
+      position: absolute;
+      left: calc(32 * var(--u));
+      top: calc(211 * var(--u));
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: calc(13.8 * var(--u));
+      color: rgba(237, 227, 218, .8);
+    }
+    .glyphs svg {
+      width: max(11px, calc(17 * var(--u)));
+      height: auto;
+      display: block;
+    }
+
+    /* Hero section */
+    .h1 {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .h1 > * { pointer-events: auto; }
+    .stage.is-s2 .h1 { opacity: 0; pointer-events: none; }
+
+    .h1 h1 {
+      position: absolute;
+      left: calc(38 * var(--u));
+      top: calc(93 * var(--u));
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      font-family: "Archivo Wide", sans-serif;
+      font-stretch: 100%;
+      font-weight: 400;
+      font-size: calc(48.4 * var(--u));
+      line-height: 1.2;
+      letter-spacing: -0.012em;
+      word-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .h1 h1 span, .h1-body span { display: block; }
+
+    .h1-body {
+      position: absolute;
+      left: calc(1210 * var(--u));
+      top: calc(99 * var(--u));
+      width: calc(194 * var(--u));
+      overflow: hidden;
+      font-size: max(11px, calc(12.6 * var(--u)));
+      line-height: 1.36;
+      color: rgba(237, 227, 218, .86);
+    }
+
+    .vcard {
+      position: absolute;
+      left: calc(92 * var(--u));
+      top: calc(206 * var(--u));
+      width: calc(164 * var(--u));
+      height: calc(114 * var(--u));
+      border: 1px solid rgba(237, 227, 218, .18);
+      background-color: var(--dark);
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85");
+      background-size: 200% 200%;
+      background-position: 100% 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vcard::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 17, 16, .18);
+    }
+    #play {
+      position: relative;
+      z-index: 1;
+      width: max(16px, calc(26 * var(--u)));
+      height: auto;
+      display: block;
+    }
+
+    .captions {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(14 * var(--u));
+      height: calc(40 * var(--u));
+      pointer-events: none;
+    }
+    .cap {
+      position: absolute;
+      bottom: 0;
+      overflow: hidden;
+    }
+    .cap-1 { left: calc(37 * var(--u)); }
+    .cap-2 { left: calc(411 * var(--u)); }
+    .cap-3 { left: calc(786 * var(--u)); }
+    .cap-4 { left: calc(1173 * var(--u)); }
+    .mi {
+      display: flex;
+      align-items: center;
+      gap: calc(14 * var(--u));
+    }
+    .cap-num {
+      font-family: "Archivo Wide", sans-serif;
+      font-stretch: 104%;
+      font-weight: 300;
+      font-size: calc(33.3 * var(--u));
+      line-height: 1;
+    }
+    .cap-txt {
+      border-left: 1px solid rgba(237, 227, 218, .4);
+      padding-left: calc(12 * var(--u));
+      font-size: max(11px, calc(11.6 * var(--u)));
+      line-height: 1.3;
+      color: rgba(237, 227, 218, .82);
+    }
+
+    /* Section 2 */
+    .s2 {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .s2 h2, .s2-p, .s2-arrow, .cards a { opacity: 0; }
+    .stage.is-s2 .s2 { pointer-events: auto; }
+    .stage.is-s2 .s2 h2,
+    .stage.is-s2 .s2-p,
+    .stage.is-s2 .s2-arrow,
+    .stage.is-s2 .cards a { opacity: 1; }
+
+    .s2 h2 {
+      position: absolute;
+      left: calc(74 * var(--u));
+      top: calc(124 * var(--u));
+      font-family: "Archivo Wide", sans-serif;
+      font-stretch: 90%;
+      font-weight: 400;
+      font-size: calc(37.7 * var(--u));
+      line-height: calc(43 * var(--u));
+      text-transform: uppercase;
+    }
+    .s2-p {
+      position: absolute;
+      left: calc(74 * var(--u));
+      top: calc(289 * var(--u));
+      width: calc(246 * var(--u));
+      font-size: max(11px, calc(14.2 * var(--u)));
+      line-height: 1.5;
+      color: rgba(237, 227, 218, .86);
+    }
+    .s2-arrow {
+      position: absolute;
+      left: calc(73 * var(--u));
+      top: calc(472 * var(--u));
+      width: max(24px, calc(26 * var(--u)));
+      height: auto;
+    }
+    .cards {
+      position: absolute;
+      left: calc(704 * var(--u));
+      top: calc(480 * var(--u));
+      display: flex;
+      gap: calc(19 * var(--u));
+    }
+    .cards a {
+      position: relative;
+      display: block;
+      width: calc(216 * var(--u));
+      height: calc(246 * var(--u));
+      background: var(--dark);
+      border: 1px solid rgba(237, 227, 218, .12);
+      overflow: hidden;
+    }
+    .card-img {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85");
+      background-size: 200% 200%;
+      transition: transform .9s var(--ease-out);
+    }
+    .cards a:nth-child(1) .card-img { background-position: 0 0; }
+    .cards a:nth-child(2) .card-img { background-position: 100% 0; }
+    .cards a:nth-child(3) .card-img { background-position: 0 100%; }
+    .cards a:hover .card-img { transform: scale(1.05); }
+    .card-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(18, 17, 16, 0) 55%, rgba(18, 17, 16, .55) 100%);
+      pointer-events: none;
+    }
+    .cards span {
+      position: absolute;
+      left: calc(16 * var(--u));
+      bottom: calc(14 * var(--u));
+      font-size: max(11px, calc(16.5 * var(--u)));
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    /* Drawer / Film Modal */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(18, 17, 16, .92);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .drawer.open { display: flex; }
+    .drawer-inner {
+      max-width: 720px;
+      width: 100%;
+      border: 1px solid rgba(237, 227, 218, .2);
+      background: #181412;
+      padding: 28px;
+    }
+
+    /* Pre state */
+    .stage.pre .plate-h1 { transform: scale(1.3); }
+    .stage.pre .h1,
+    .stage.pre .links,
+    .stage.pre .menu-btn,
+    .stage.pre .glyphs,
+    .stage.pre .fg { opacity: 0; }
+
+    /* Scroll Indicator Button */
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      z-index: 12;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      opacity: .6;
+      padding: 4px 10px;
+    }
+    .scroll-cue:hover { opacity: 1; }
+
+    /* Small screens & portrait */
+    @media (max-width: 820px), (max-aspect-ratio: 1/1) {
+      :root {
+        --u: calc(100vw / 390);
+        --mb: 96px;
+      }
+      .shade {
+        background: linear-gradient(
+          to bottom,
+          rgba(18, 17, 16, .9) 0%,
+          rgba(18, 17, 16, .62) 30%,
+          rgba(18, 17, 16, .25) 48%,
+          rgba(18, 17, 16, 0) 60%,
+          rgba(18, 17, 16, .45) 100%
+        );
+      }
+      .nav {
+        height: auto;
+        padding: 16px 18px 0;
+        flex-wrap: wrap;
+      }
+      .logo { width: 42px; }
+      .menu-btn { width: 30px; height: 28px; gap: 7px; }
+      .links {
+        position: static;
+        transform: none;
+        width: 100%;
+        order: 3;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .links a { font-size: 11px; }
+      .glyphs {
+        left: 18px;
+        top: 94px;
+        flex-direction: row;
+        gap: 12px;
+      }
+      .glyphs svg { width: 13px; }
+      .h1 h1 {
+        left: 18px;
+        right: 18px;
+        top: 118px;
+        font-size: min(26px, 6.4vw);
+        line-height: 1.2;
+        white-space: normal;
+      }
+      .h1-body {
+        left: 18px;
+        top: calc(118px + 3 * 1.2 * min(26px, 6.4vw) + 14px);
+        width: min(300px, 60vw);
+        font-size: 12.5px;
+      }
+      .vcard {
+        left: auto;
+        right: 18px;
+        top: calc(118px + 3 * 1.2 * min(26px, 6.4vw) + 14px);
+        width: min(120px, 26vw);
+        height: min(84px, 18vw);
+      }
+      .fg { height: calc(100vw * 810 / 1440 + 192px); }
+      .captions {
+        left: 18px;
+        right: 18px;
+        bottom: 16px;
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .cap { position: static; }
+      .mi { gap: 10px; }
+      .cap-num { font-size: 22px; }
+      .cap-txt { font-size: 11px; padding-left: 8px; }
+      .s2 h2 {
+        left: 18px;
+        top: 118px;
+        font-size: min(24px, 6vw);
+        line-height: 1.28;
+      }
+      .s2-p {
+        left: 18px;
+        top: calc(118px + 3.84 * min(24px, 6vw) + 14px);
+        width: min(330px, calc(100vw - 36px));
+        font-size: 12.5px;
+      }
+      .cards {
+        left: 18px;
+        right: 18px;
+        top: auto;
+        bottom: 20px;
+        gap: 8px;
+      }
+      .cards a {
+        width: calc((100vw - 52px) / 3);
+        height: calc((100vw - 52px) / 3 * 246 / 216);
+      }
+      .cards span { font-size: 11px; left: 8px; bottom: 8px; }
+      .s2-arrow {
+        left: 18px;
+        top: auto;
+        bottom: calc((100vw - 52px) / 3 * 246 / 216 + 32px);
+      }
+    }
+
+    @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+      :root {
+        --u: calc(100vw / 760);
+        --mb: 76px;
+      }
+      .links {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: auto;
+        order: 0;
+        gap: 36px;
+        margin-top: 0;
+      }
+      .links a { font-size: 12px; }
+      .h1 h1 { top: 130px; font-size: min(40px, 5.4vw); }
+      .h1-body { width: 300px; font-size: 14px; }
+      .vcard { width: 200px; height: 140px; }
+      .fg { height: calc(100vw * 810 / 1440 + 152px); }
+      .captions { grid-template-columns: repeat(4, 1fr); }
+      .s2 h2 { font-size: min(34px, 4.6vw); }
+      .cards { gap: 14px; }
+      .cards a {
+        width: calc((100vw - 92px) / 3);
+        height: calc((100vw - 92px) / 3 * 246 / 216);
+      }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      :root {
+        --u: calc(100vh / 470);
+        --mb: 36px;
+      }
+      .links {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        gap: 22px;
+      }
+      .h1 h1 {
+        left: 24px;
+        top: 66px;
+        width: 58vw;
+        white-space: normal;
+        font-size: clamp(15px, 2.6vw, 22px);
+      }
+      .h1-body {
+        left: auto;
+        right: 24px;
+        top: 68px;
+        font-size: 11px;
+      }
+      .vcard, .glyphs, .s2-arrow { display: none; }
+      .captions {
+        bottom: 8px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 0 24px;
+      }
+      .cap { position: static; }
+      .fg { height: calc(100vw * 810 / 1440 + 36px); }
+      .cards {
+        left: auto;
+        right: 24px;
+        top: auto;
+        bottom: 16px;
+      }
+      .cards a {
+        width: min(150px, 15vw);
+        height: calc(min(150px, 15vw) * 246 / 216);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cards a .card-img { transition: none; }
+      .stage.is-s2 .fg { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage pre" id="stage">
+    <img
+      class="plate plate-h1"
+      id="plateH1"
+      alt="Embers Foundry courtyard straight-on"
+      fetchpriority="high"
+      decoding="async"
+      src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061107_c3030a30-c49e-4b74-be3f-c8a0750c193b.png&w=1344&q=85"
+    />
+    <img
+      class="plate plate-s2"
+      id="plateS2"
+      alt="Embers Foundry courtyard three-quarter"
+      decoding="async"
+      src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_af2262a5-c52c-472a-be3c-ccfbdf621c3a.png&w=1344&q=85"
+    />
+    <canvas class="cam" id="cam" width="1280" height="720"></canvas>
+    <div class="shade"></div>
+
+    <div class="fg" id="fg">
+      <div class="word" id="word">
+        <span>
+          <i>E</i><i>m</i><i>b</i><i>e</i><i>r</i><i>s</i>
+        </span>
+      </div>
+      <img
+        class="mounds mound-l"
+        id="moundL"
+        alt=""
+        crossorigin="anonymous"
+        src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85"
+      />
+      <img
+        class="mounds mound-r"
+        id="moundR"
+        alt=""
+        crossorigin="anonymous"
+        src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85"
+      />
+    </div>
+
+    <header class="nav">
+      <a href="#top" class="logo" aria-label="Embers Foundry home" id="logoLink">
+        <svg viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="26" stroke="#EDE3DA" stroke-width="1.6" />
+          <circle cx="28" cy="28" r="21" stroke="#EDE3DA" stroke-width="0.8" stroke-dasharray="1.5 3" />
+          <path d="M28 14 C32 20 35 25 33 32 C31 35 25 35 23 32 C21 26 25 20 28 14 Z" fill="#EDE3DA" />
+          <line x1="17" y1="41" x2="39" y2="41" stroke="#EDE3DA" stroke-width="1.6" stroke-linecap="round" />
+          <line x1="20" y1="45" x2="36" y2="45" stroke="#EDE3DA" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <ul class="links" id="navLinks">
+        <li><a href="#forges" data-go="s2">Forges</a></li>
+        <li><a href="#halls" data-go="s2">Halls</a></li>
+        <li><a href="#relics" data-go="s2">Relics</a></li>
+        <li><a href="#braziers" data-go="s2">Braziers</a></li>
+        <li><a href="#ashes" data-go="s2">Ashes</a></li>
+      </ul>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <div class="glyphs" id="glyphs" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none"><line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" stroke-width="1.3"/><line x1="4" y1="5" x2="12" y2="5" stroke="currentColor" stroke-width="1.3"/></svg>
+      <svg viewBox="0 0 16 16" fill="none"><polygon points="8,1 15,8 8,15 1,8" stroke="currentColor" stroke-width="1.3"/></svg>
+      <svg viewBox="0 0 16 16" fill="none"><line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.3"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.3"/></svg>
+      <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="3" r="1.1"/><circle cx="8" cy="13" r="1.1"/><circle cx="3" cy="8" r="1.1"/><circle cx="13" cy="8" r="1.1"/></svg>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="8" y1="1" x2="8" y2="15"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0.5 L9.8 6.2 L15.5 8 L9.8 9.8 L8 15.5 L6.2 9.8 L0.5 8 L6.2 6.2 Z"/></svg>
+      <svg viewBox="0 0 16 16" fill="none"><polygon points="8,2 14,14 2,14" stroke="currentColor" stroke-width="1.3"/><line x1="5" y1="10" x2="11" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+    </div>
+
+    <section class="h1" id="hero">
+      <h1 id="heroTitle"><span>Forging ancient fire into lasting wisdom.</span></h1>
+      <p class="h1-body" id="heroBody"><span>A timeless craft, where heat and patience shape something greater than metal.</span></p>
+      <a href="#film" class="vcard" id="vcard" aria-label="Play film">
+        <svg id="play" viewBox="0 0 24 24" fill="none">
+          <path d="M7 4 L19 12 L7 20 Z" stroke="#EDE3DA" stroke-width="1.4" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      <div class="captions">
+        <div class="cap cap-1"><div class="mi"><span class="cap-num">01</span><span class="cap-txt">Ancient techniques,<br/>modern purpose.</span></div></div>
+        <div class="cap cap-2"><div class="mi"><span class="cap-num">02</span><span class="cap-txt">Crafted by fire,<br/>refined by time.</span></div></div>
+        <div class="cap cap-3"><div class="mi"><span class="cap-num">03</span><span class="cap-txt">More than metal,<br/>enduring legacy.</span></div></div>
+        <div class="cap cap-4"><div class="mi"><span class="cap-num">04</span><span class="cap-txt">The forge lives<br/>in what we build.</span></div></div>
+      </div>
+
+      <button class="scroll-cue" id="toS2Btn" type="button">Scroll ↓</button>
+    </section>
+
+    <section class="s2" id="s2">
+      <h2 id="s2Title">Unveiling<br/>deep halls<br/>of the forge.</h2>
+      <p class="s2-p" id="s2Body">
+        Step into the heart of the foundry, where stone and fire work together. Here, ancient craftsmanship meets enduring purpose, and every corner holds a story of resilience, skill and the timeless pursuit of something lasting.
+      </p>
+      <svg class="s2-arrow" id="s2Arrow" viewBox="0 0 26 26" fill="none">
+        <line x1="3" y1="23" x2="23" y2="3" stroke="#EDE3DA" stroke-width="1.5" />
+        <polyline points="8,3 23,3 23,18" stroke="#EDE3DA" stroke-width="1.5" />
+      </svg>
+      <div class="cards" id="cards">
+        <a href="#hall" data-hall="Stone Forge Hall"><div class="card-img"></div><div class="card-grad"></div><span>Exploring</span></a>
+        <a href="#workshop" data-hall="Lantern Workshop"><div class="card-img"></div><div class="card-grad"></div><span>Exploring</span></a>
+        <a href="#anvil" data-hall="Molten Anvil"><div class="card-img"></div><div class="card-grad"></div><span>Exploring</span></a>
+      </div>
+      <button class="scroll-cue" id="toH1Btn" type="button">↑ Return to Courtyard</button>
+    </section>
+
+    <div class="drawer" id="drawer">
+      <div class="drawer-inner">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h3 id="drawerTitle" style="font-family:'Archivo Wide',sans-serif;text-transform:uppercase;font-size:20px;">Embers Foundry</h3>
+          <button type="button" id="closeDrawer" style="font-size:13px;border:1px solid rgba(237,227,218,.3);padding:6px 14px;">Close (Esc)</button>
+        </div>
+        <p id="drawerDesc" style="font-size:14px;line-height:1.6;color:rgba(237,227,218,.82);margin-bottom:18px;">
+          Camera-arc reel rendered at 24 fps from the central iron torii gate across the three-quarter stone hall.
+        </p>
+        <video id="filmPreview" controls muted playsinline style="width:100%;border:1px solid rgba(237,227,218,.18);display:none;" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261123_061238_19527355-b1cd-46dc-b72e-6eb7e0efd788.mp4"></video>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("stage");
+      const plateH1 = document.getElementById("plateH1");
+      const plateS2 = document.getElementById("plateS2");
+      const camCanvas = document.getElementById("cam");
+      const camCtx = camCanvas.getContext("2d");
+      const moundL = document.getElementById("moundL");
+      const moundR = document.getElementById("moundR");
+      const fg = document.getElementById("fg");
+      const word = document.getElementById("word");
+      const letters = Array.from(word.querySelectorAll("i"));
+      const navLinks = Array.from(document.querySelectorAll(".links a"));
+      const menuBtn = document.getElementById("menuBtn");
+      const glyphs = document.getElementById("glyphs");
+      const heroTitleSpan = document.querySelector("#heroTitle span");
+      const heroBodySpan = document.querySelector("#heroBody span");
+      const vcard = document.getElementById("vcard");
+      const playIcon = document.getElementById("play");
+      const capRows = Array.from(document.querySelectorAll(".cap .mi"));
+      const s2Title = document.getElementById("s2Title");
+      const s2Body = document.getElementById("s2Body");
+      const s2Arrow = document.getElementById("s2Arrow");
+      const s2Cards = Array.from(document.querySelectorAll("#cards a"));
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const QOUT = "cubic-bezier(.25,1,.5,1)";
+      const COUT = "cubic-bezier(.33,1,.68,1)";
+      const CIN = "cubic-bezier(.32,0,.67,0)";
+
+      let currentSection = 0; // 0 = hero, 1 = s2
+      let locked = true;
+      let activeAnimations = [];
+
+      const VIDEO_URL = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261123_061238_19527355-b1cd-46dc-b72e-6eb7e0efd788.mp4";
+      const frames = []; // { blob, t }
+      const bitmaps = new Map();
+      const inFlight = new Set();
+      let cacheReady = false;
+
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      // 5. Mounds clean-up
+      function cleanMounds() {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            try {
+              const c = document.createElement("canvas");
+              c.width = img.naturalWidth;
+              c.height = img.naturalHeight;
+              const ctx = c.getContext("2d");
+              ctx.drawImage(img, 0, 0);
+              const id = ctx.getImageData(0, 0, c.width, c.height);
+              const d = id.data;
+              for (let i = 0; i < d.length; i += 4) {
+                const a = d[i + 3];
+                if (a === 0) continue;
+                const r = d[i], g = d[i + 1], b = d[i + 2];
+                const m = Math.max(r, b);
+                const diff = (g - m) / 255;
+                if (diff > 0) {
+                  d[i + 3] = Math.round(a * (1 - smoothstep(0.10, 0.38, diff)));
+                  d[i + 1] = Math.min(g, Math.round(m * 0.96));
+                }
+              }
+              ctx.putImageData(id, 0, 0);
+              c.toBlob((blob) => {
+                if (!blob) return resolve();
+                const url = URL.createObjectURL(blob);
+                moundL.src = url;
+                moundR.src = url;
+                Promise.all([
+                  moundL.decode().catch(() => {}),
+                  moundR.decode().catch(() => {}),
+                ]).then(resolve);
+              }, "image/png");
+            } catch {
+              resolve();
+            }
+          };
+          img.onerror = resolve;
+          img.src = moundL.src;
+        });
+      }
+
+      // 6. Camera frame cache (rVFC capture fallback + scrubbing)
+      function startCameraCache() {
+        setTimeout(async () => {
+          try {
+            const v = document.createElement("video");
+            v.muted = true;
+            v.playsInline = true;
+            v.crossOrigin = "anonymous";
+            v.style.cssText = "position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;bottom:0;right:0;";
+            document.body.appendChild(v);
+            v.src = VIDEO_URL;
+            await v.play().catch(() => {});
+            const off = document.createElement("canvas");
+            off.width = 1280;
+            off.height = 720;
+            const octx = off.getContext("2d");
+
+            const capture = (_now, meta) => {
+              octx.drawImage(v, 0, 0, 1280, 720);
+              const t = meta?.mediaTime ?? v.currentTime;
+              off.toBlob((blob) => {
+                if (blob) {
+                  frames.push({ blob, t });
+                  if (frames.length > 20) cacheReady = true;
+                }
+              }, "image/jpeg", 0.86);
+              if (!v.ended && frames.length < 125) {
+                v.requestVideoFrameCallback(capture);
+              } else {
+                frames.sort((a, b) => a.t - b.t);
+                v.remove();
+              }
+            };
+            if ("requestVideoFrameCallback" in v) {
+              v.requestVideoFrameCallback(capture);
+            }
+          } catch {
+            cacheReady = false;
+          }
+        }, 1200);
+      }
+
+      function drawScrubFrame(p, dir) {
+        if (!cacheReady || frames.length === 0) return;
+        const target = Math.max(0, Math.min(frames.length - 1, Math.round(p * (frames.length - 1))));
+        for (let step = 0; step <= 6; step++) {
+          const idx = target + step * dir;
+          if (idx >= 0 && idx < frames.length && !bitmaps.has(idx) && !inFlight.has(idx) && inFlight.size < 4) {
+            inFlight.add(idx);
+            createImageBitmap(frames[idx].blob).then((bmp) => {
+              bitmaps.set(idx, bmp);
+              inFlight.delete(idx);
+              if (bitmaps.size > 24) {
+                for (const [k, b] of bitmaps.entries()) {
+                  if (Math.abs(k - target) > 10) {
+                    b.close();
+                    bitmaps.delete(k);
+                  }
+                }
+              }
+            }).catch(() => inFlight.delete(idx));
+          }
+        }
+        let drawIdx = target;
+        while (drawIdx >= 0 && !bitmaps.has(drawIdx)) drawIdx--;
+        if (drawIdx >= 0 && bitmaps.has(drawIdx)) {
+          camCtx.drawImage(bitmaps.get(drawIdx), 0, 0, 1280, 720);
+        }
+      }
+
+      function runCamera(forward, delay, duration) {
+        if (!cacheReady || reducedMotion) {
+          plateS2.animate(
+            [{ opacity: forward ? 0 : 1 }, { opacity: forward ? 1 : 0 }],
+            { delay, duration, easing: COUT, fill: "both" }
+          );
+          return;
+        }
+        setTimeout(() => {
+          stage.classList.add("cam-on");
+          const start = performance.now();
+          const tick = (now) => {
+            const x = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - x, 3);
+            const p = forward ? eased : 1 - eased;
+            drawScrubFrame(p, forward ? 1 : -1);
+            if (x < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              plateS2.style.opacity = forward ? "1" : "0";
+              if (!forward) stage.classList.remove("cam-on");
+            }
+          };
+          requestAnimationFrame(tick);
+        }, delay);
+      }
+
+      function anim(el, kf, opts) {
+        const a = el.animate(kf, { fill: "both", ...opts });
+        activeAnimations.push(a);
+        return a;
+      }
+
+      function commitAndClear() {
+        for (const a of activeAnimations) {
+          try { a.commitStyles(); } catch {}
+          try { a.cancel(); } catch {}
+        }
+        activeAnimations = [];
+      }
+
+      // 7. Load sequence
+      function playHeroIntro(baseOffset = 0, fullIntro = true) {
+        if (fullIntro) {
+          anim(plateH1, [{ transform: "scale(1.3)" }, { transform: "none" }], { delay: 0, duration: 1350, easing: QOUT });
+          navLinks.forEach((el, i) => {
+            anim(el, [{ transform: "translateY(-110%)" }, { transform: "none" }], { delay: 100 + i * 100, duration: 300, easing: COUT });
+          });
+          anim(menuBtn, [{ opacity: 0 }, { opacity: 1 }], { delay: 530, duration: 200, easing: "linear" });
+          anim(glyphs, [{ opacity: 0, transform: "translateX(10px)" }, { opacity: 1, transform: "none" }], { delay: 600, duration: 400, easing: COUT });
+        }
+
+        anim(moundR, [{ transform: "translateX(45%)" }, { transform: "none" }], { delay: baseOffset + 0, duration: 1700, easing: QOUT });
+        anim(moundL, [{ transform: "translateX(-45%)" }, { transform: "none" }], { delay: baseOffset + 40, duration: 1700, easing: QOUT });
+        anim(heroTitleSpan, [{ transform: "translateY(-100%)" }, { transform: "none" }], { delay: baseOffset + 390, duration: 950, easing: COUT });
+        anim(heroBodySpan, [{ transform: "translateY(100%)" }, { transform: "none" }], { delay: baseOffset + 450, duration: 900, easing: COUT });
+        anim(vcard, [{ opacity: 0 }, { opacity: 1 }], { delay: baseOffset + 570, duration: 260, easing: "linear" });
+        anim(playIcon, [{ opacity: 0 }, { opacity: 1 }], { delay: baseOffset + 970, duration: 230, easing: "linear" });
+
+        const letterDelays = [0, 100, 270, 240, 200, 370];
+        letters.forEach((l, i) => {
+          anim(l, [{ opacity: 0, transform: "translateY(0.06em)" }, { opacity: 1, transform: "none" }], {
+            delay: baseOffset + 630 + letterDelays[i],
+            duration: 450,
+            easing: COUT,
+          });
+        });
+
+        const capDelays = [730, 870, 970, 1000];
+        capRows.forEach((row, i) => {
+          anim(row, [{ transform: "translateY(100%)" }, { transform: "none" }], {
+            delay: baseOffset + capDelays[i],
+            duration: 220,
+            easing: COUT,
+          });
+        });
+      }
+
+      function buildS2Keyframes(forward) {
+        const frames55 = [];
+        for (let k = 0; k < 55; k++) {
+          const offset = k / 54;
+          const t = offset * 1.8;
+          let f = t < 0.47 ? 1 - 1.506 * t : 0.293 * Math.exp(-(t - 0.47) / 0.232);
+          if (k === 54) f = 0;
+          const frac = forward ? f : 1 - f;
+          frames55.push({
+            offset,
+            opacity: 1,
+            transform: `translateY(${frac * window.innerHeight}px)`,
+          });
+        }
+        return frames55;
+      }
+
+      function goToS2() {
+        if (locked || currentSection === 1) return;
+        if (reducedMotion) {
+          currentSection = 1;
+          stage.classList.add("is-s2");
+          return;
+        }
+        locked = true;
+        commitAndClear();
+
+        anim(heroTitleSpan, [{ transform: "none" }, { transform: "translateY(-100%)" }], { delay: 0, duration: 280, easing: CIN });
+        anim(heroBodySpan, [{ transform: "none" }, { transform: "translateY(100%)" }], { delay: 50, duration: 250, easing: CIN });
+        capRows.forEach((row, i) => {
+          anim(row, [{ transform: "none" }, { transform: "translateY(100%)" }], { delay: i * 20, duration: 260, easing: CIN });
+        });
+        anim(vcard, [{ opacity: 1 }, { opacity: 0 }], { delay: 350, duration: 130, easing: "linear" });
+
+        const D = fg.getBoundingClientRect().bottom - word.getBoundingClientRect().top + 8;
+        letters.forEach((l, i) => {
+          anim(l, [{ transform: "none" }, { transform: `translateY(${D}px)` }], { delay: i * 65, duration: 450, easing: CIN });
+        });
+        anim(moundL, [{ transform: "none" }, { transform: "translateX(-51%)" }], { delay: 20, duration: 560, easing: CIN });
+        anim(moundR, [{ transform: "none" }, { transform: "translateX(51%)" }], { delay: 150, duration: 450, easing: CIN });
+
+        const s2Kf = buildS2Keyframes(true);
+        anim(s2Title, s2Kf, { delay: 180 + 0, duration: 1800, easing: "linear" });
+        anim(s2Body, s2Kf, { delay: 180 + 100, duration: 1800, easing: "linear" });
+        anim(s2Arrow, s2Kf, { delay: 180 + 100, duration: 1800, easing: "linear" });
+        s2Cards.forEach((card, i) => {
+          anim(card, s2Kf, { delay: 180 + i * 150, duration: 1800, easing: "linear" });
+        });
+
+        runCamera(true, 550, 1700);
+        setTimeout(() => {
+          currentSection = 1;
+          stage.classList.add("is-s2");
+          locked = false;
+        }, 2300);
+      }
+
+      function goToH1() {
+        if (locked || currentSection === 0) return;
+        if (reducedMotion) {
+          currentSection = 0;
+          stage.classList.remove("is-s2");
+          return;
+        }
+        locked = true;
+        commitAndClear();
+        stage.classList.remove("is-s2");
+
+        const s2OutKf = buildS2Keyframes(false);
+        anim(s2Title, s2OutKf, { delay: 100, duration: 1800, easing: "linear" });
+        anim(s2Body, s2OutKf, { delay: 0, duration: 1800, easing: "linear" });
+        anim(s2Arrow, s2OutKf, { delay: 0, duration: 1800, easing: "linear" });
+        const cardLags = [300, 150, 0];
+        s2Cards.forEach((card, i) => {
+          anim(card, s2OutKf, { delay: cardLags[i], duration: 1800, easing: "linear" });
+        });
+
+        runCamera(false, 200, 1700);
+        playHeroIntro(800, false);
+
+        setTimeout(() => {
+          currentSection = 0;
+          locked = false;
+        }, 2300);
+      }
+
+      // Input handlers
+      window.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        if (Math.abs(e.deltaY) > 4) {
+          if (e.deltaY > 0) goToS2();
+          else goToH1();
+        }
+      }, { passive: false });
+
+      let touchStartY = 0;
+      window.addEventListener("touchstart", (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+      window.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        const dy = touchStartY - e.touches[0].clientY;
+        if (Math.abs(dy) > 30) {
+          if (dy > 0) goToS2();
+          else goToH1();
+        }
+      }, { passive: false });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") goToS2();
+        else if (e.key === "ArrowUp" || e.key === "PageUp") goToH1();
+        else if (e.key === "Escape") document.getElementById("drawer").classList.remove("open");
+      });
+
+      document.getElementById("toS2Btn").addEventListener("click", goToS2);
+      document.getElementById("toH1Btn").addEventListener("click", goToH1);
+      document.getElementById("logoLink").addEventListener("click", (e) => { e.preventDefault(); goToH1(); });
+      navLinks.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); goToS2(); }));
+
+      const drawer = document.getElementById("drawer");
+      const filmPreview = document.getElementById("filmPreview");
+      const drawerTitle = document.getElementById("drawerTitle");
+      const drawerDesc = document.getElementById("drawerDesc");
+
+      vcard.addEventListener("click", (e) => {
+        e.preventDefault();
+        drawerTitle.textContent = "Embers Foundry — Courtyard Camera Reel";
+        drawerDesc.textContent = "Five-second continuous camera arc from the straight-on iron torii gate to the three-quarter stone courtyard.";
+        filmPreview.style.display = "block";
+        filmPreview.play().catch(() => {});
+        drawer.classList.add("open");
+      });
+
+      s2Cards.forEach((c) => {
+        c.addEventListener("click", (e) => {
+          e.preventDefault();
+          filmPreview.style.display = "none";
+          filmPreview.pause();
+          drawerTitle.textContent = c.dataset.hall || "Foundry Hall";
+          drawerDesc.textContent = "Hand-forged copper, basalt stone columns, and molten iron craft built inside the deep halls of Embers Foundry.";
+          drawer.classList.add("open");
+        });
+      });
+
+      menuBtn.addEventListener("click", () => {
+        menuBtn.classList.toggle("is-open");
+        if (currentSection === 0) goToS2();
+        else goToH1();
+      });
+
+      document.getElementById("closeDrawer").addEventListener("click", () => {
+        filmPreview.pause();
+        drawer.classList.remove("open");
+      });
+
+      // Init sequence
+      if (reducedMotion) {
+        stage.classList.remove("pre");
+        stage.classList.add("rm");
+        locked = false;
+      } else {
+        let started = false;
+        const startIntro = () => {
+          if (started) return;
+          started = true;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            stage.classList.remove("pre");
+            playHeroIntro(0, true);
+            setTimeout(() => { locked = false; }, 1450);
+          }));
+        };
+        setTimeout(startIntro, 2500);
+        Promise.all([
+          document.fonts.ready.catch(() => {}),
+          plateH1.decode().catch(() => {}),
+          cleanMounds(),
+        ]).then(startIntro);
+        startCameraCache();
+      }
+    })();
+  </script>
+</body>
+</html>

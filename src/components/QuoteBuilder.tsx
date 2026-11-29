@@ -184,7 +184,7 @@ export function QuoteBuilder({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-[24px] md:rounded-[40px] bg-[#12151b] text-white p-5 sm:p-8 md:p-12 lg:p-14"
+        className="rounded-[24px] md:rounded-[40px] bg-[#000000] text-white p-5 sm:p-8 md:p-12 lg:p-14"
         style={{
           boxShadow:
             '0 40px 70px rgba(40,60,110,.22), 0 6px 14px rgba(20,30,60,.18)',
@@ -192,7 +192,7 @@ export function QuoteBuilder({
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
           <div className="max-w-xl">
-            <p className="text-[13px] font-medium tracking-[0.04em] text-[#ff5512] mb-2.5">
+            <p className="text-[13px] font-medium tracking-[0.04em] text-[#C50022] mb-2.5">
               Your Growth Targets. Transparent Pricing.
             </p>
             <h2 className="text-[30px] md:text-[44px] font-medium tracking-[-0.025em] leading-[1.06] [text-wrap:balance]">
@@ -218,7 +218,7 @@ export function QuoteBuilder({
                   onClick={handleCopySummary}
                   className="whitespace-nowrap shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-[11px] bg-white/10 hover:bg-white/15 text-[13px] font-medium text-white transition-colors cursor-pointer"
                 >
-                  {copied ? <Check className="w-4 h-4 text-[#ff5512]" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-[#C50022]" /> : <Copy className="w-4 h-4" />}
                   {copied ? 'Scope Copied' : 'Copy Scope'}
                 </motion.button>
                 <motion.button
@@ -250,7 +250,7 @@ export function QuoteBuilder({
                     <button
                       type="button"
                       onClick={() => onNavigate('pricing')}
-                      className="underline text-white hover:text-[#ff5512] cursor-pointer"
+                      className="underline text-white hover:text-[#C50022] cursor-pointer"
                     >
                       Rate Card
                     </button>{' '}
@@ -258,7 +258,7 @@ export function QuoteBuilder({
                     <button
                       type="button"
                       onClick={() => onNavigate('packages')}
-                      className="underline text-white hover:text-[#ff5512] cursor-pointer"
+                      className="underline text-white hover:text-[#C50022] cursor-pointer"
                     >
                       Bundled Package
                     </button>{' '}
@@ -277,7 +277,7 @@ export function QuoteBuilder({
                         className="flex items-center justify-between gap-4 rounded-[16px] bg-white/[0.06] px-5 py-4"
                       >
                         <div>
-                          <p className="text-[12px] font-mono text-[#ff5512] mb-0.5">
+                          <p className="text-[12px] font-mono text-[#C50022] mb-0.5">
                             Selected Bundle
                           </p>
                           <p className="text-[16px] font-medium text-white">
@@ -436,7 +436,7 @@ export function QuoteBuilder({
                   className="h-full rounded-[22px] bg-white/[0.06] border border-white/12 p-7 md:p-9 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="inline-flex items-center gap-2 text-[13px] font-mono text-[#ff5512]">
+                    <span className="inline-flex items-center gap-2 text-[13px] font-mono text-[#C50022]">
                       <Check className="w-4 h-4" aria-hidden="true" />
                       Quotation Request Prepared
                     </span>
@@ -509,7 +509,7 @@ export function QuoteBuilder({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Aarav Mehta"
-                        className="w-full h-[46px] px-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#ff5512] transition-colors"
+                        className="w-full h-[46px] px-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#C50022] transition-colors"
                       />
                     </div>
                     <div>
@@ -523,7 +523,7 @@ export function QuoteBuilder({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full h-[46px] px-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#ff5512] transition-colors"
+                        className="w-full h-[46px] px-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#C50022] transition-colors"
                       />
                     </div>
                   </div>
@@ -539,7 +539,7 @@ export function QuoteBuilder({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Optional"
-                        className="w-full h-[46px] px-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#ff5512] transition-colors"
+                        className="w-full h-[46px] px-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#C50022] transition-colors"
                       />
                     </div>
                     <div>
@@ -552,7 +552,7 @@ export function QuoteBuilder({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className="w-full h-[46px] px-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#ff5512] transition-colors"
+                        className="w-full h-[46px] px-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#C50022] transition-colors"
                       />
                     </div>
                   </div>
@@ -567,7 +567,7 @@ export function QuoteBuilder({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Share your target channels (Meta/Google/SEO), monthly ad spend, and launch timeline..."
-                      className="w-full p-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#ff5512] resize-none transition-colors"
+                      className="w-full p-4 rounded-[12px] bg-white/[0.07] border border-white/12 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#C50022] resize-none transition-colors"
                     />
                   </div>
 

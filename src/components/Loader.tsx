@@ -127,7 +127,7 @@ export function Loader({ ready3D, skip3DWait = false, onStartExit }: LoaderProps
     <div
       ref={overlayRef}
       aria-hidden="true"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[#F1ECEA] px-6"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-white px-6"
       style={{ clipPath: 'inset(0 0 0 0)' }}
     >
       <div ref={logoWrapRef} className="overflow-hidden">
@@ -137,9 +137,9 @@ export function Loader({ ready3D, skip3DWait = false, onStartExit }: LoaderProps
           className="h-[52px] w-[52px] md:h-[64px] md:w-[64px] lg:h-[calc(72*var(--u))] lg:w-[calc(72*var(--u))] object-contain select-none"
         />
       </div>
-      <p className="overflow-hidden font-medium tracking-[-0.01em] text-[#111418]/75 text-[18px] md:text-[22px] lg:text-[calc(26*var(--u))]">
+      <p className="overflow-hidden font-medium tracking-[-0.01em] text-[#000000]/80 text-[18px] md:text-[22px] lg:text-[calc(26*var(--u))]">
         <span ref={textRef} className="inline-block">
-          Ideas into impact.
+          Ideas into <span className="text-[#C50022]">impact.</span>
         </span>
       </p>
     </div>

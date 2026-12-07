@@ -882,7 +882,14 @@ export function HeroMotionSection({
               className="text-[14.5px] sm:text-[16.5px] md:text-[18px] leading-[1.45] tracking-[-0.01em] font-normal"
               style={{ color: '#52525B' }}
             >
-              Performance ad creatives, Meta &amp; Google Ads, high-retention Reels, and conversion funnels built to scale revenue.
+              X.Max is a digital marketing and creative agency in Bengaluru. We build performance ad creatives, run Meta &amp; Google Ads, and produce Reels and conversion funnels.
+              {' '}
+              <a
+                className="underline underline-offset-4 hover:text-white focus-visible:text-white"
+                href="https://www.google.com/maps/place/X.Max/data=!4m2!3m1!1s0x0:0xb87a591d5179610a"
+              >
+                Find X.Max on Google Maps
+              </a>
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
